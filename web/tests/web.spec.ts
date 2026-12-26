@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import evaluation from "../src/evaluation.json" with { type: "json" };
 import examples from "../src/examples.json" with { type: "json" };
 
 const [contract, , , certificate, holiday] = examples;
@@ -188,6 +189,35 @@ test("the text is shown when the page picture is missing", async ({ page }) => {
   await expect(page.locator("mark")).toContainText("5 (lima) tahun");
 });
 
+test("the evaluation shows every question, and opens with the keyboard", async ({ page }) => {
+  await page.goto("/evaluasi");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("22 dari 24 soal");
+  await expect(page.locator("details")).toHaveCount(evaluation.questions.length);
+  await expect(page.locator(".failures > li")).toHaveCount(3);
+  const [first] = evaluation.questions;
+  await page.locator("summary").first().focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    page
+      .locator("details")
+      .first()
+      .getByText(first?.key ?? ""),
+  ).toBeVisible();
+  await page.locator(".dots i").first().hover();
+  await expect(page.getByText(/detik: /)).toBeVisible();
+});
+
+test("every law in the collection links to its official PDF", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Tentang", exact: true }).click();
+  await expect(page).toHaveURL("/tentang");
+  const links = page.locator(".laws a");
+  await expect(links).toHaveCount(6);
+  for (const link of await links.all()) {
+    await expect(link).toHaveAttribute("href", /^https:\/\/jdih\.kemnaker\.go\.id\/.+\.pdf$/);
+  }
+});
+
 for (const width of [360, 768, 1440]) {
   test(`every state fits and is accessible at ${width}`, async ({ page }) => {
     const errors: string[] = [];
@@ -225,6 +255,11 @@ for (const width of [360, 768, 1440]) {
     await page.goto("/bandingkan");
     await expect(page.locator(".mark").first()).toBeVisible();
     await check("compare");
+    await page.goto("/evaluasi");
+    await page.locator("summary").first().click();
+    await check("evaluation");
+    await page.goto("/tentang");
+    await check("about");
     expect(errors).toEqual([]);
   });
 }

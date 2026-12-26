@@ -74,4 +74,4 @@ uv run --env-file .env python -m pasalkerja.answer.evaluate
 uv run --env-file .env python -m pasalkerja.answer.injection
 ```
 
-The first makes 60 requests and takes about five minutes. Replies are kept in `build/replies`; delete that folder to ask again.
+The first makes 60 requests and takes about five minutes. Replies are kept in `build/replies`; delete that folder to ask again. The web page `/evaluasi` shows both runs, question by question.

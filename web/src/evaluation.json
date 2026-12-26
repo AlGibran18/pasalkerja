@@ -1,0 +1,1048 @@
+{
+ "day": "2026-12-26",
+ "locked": 86,
+ "regulations": {
+  "uu-27-2026": "UU 27/2026",
+  "pp-35-2021": "PP 35/2021",
+  "uu-13-2003": "UU 13/2003",
+  "uu-11-2020": "UU 11/2020",
+  "perppu-2-2022": "Perppu 2/2022",
+  "uu-6-2023": "UU 6/2023"
+ },
+ "search": [
+  {
+   "method": "keyword",
+   "rate": {
+    "hits": 13,
+    "total": 24,
+    "low": 0.3507,
+    "high": 0.7211
+   },
+   "kinds": {
+    "Langsung": [
+     9,
+     15
+    ],
+    "Sadar waktu": [
+     4,
+     6
+    ],
+    "Gabungan": [
+     0,
+     3
+    ]
+   },
+   "missed": [
+    "dev-002",
+    "dev-004",
+    "dev-005",
+    "dev-008",
+    "dev-009",
+    "dev-013",
+    "dev-019",
+    "dev-021",
+    "dev-022",
+    "dev-023",
+    "dev-024"
+   ]
+  },
+  {
+   "method": "semantic",
+   "rate": {
+    "hits": 21,
+    "total": 24,
+    "low": 0.69,
+    "high": 0.9566
+   },
+   "kinds": {
+    "Langsung": [
+     13,
+     15
+    ],
+    "Sadar waktu": [
+     6,
+     6
+    ],
+    "Gabungan": [
+     2,
+     3
+    ]
+   },
+   "missed": [
+    "dev-002",
+    "dev-013",
+    "dev-022"
+   ]
+  },
+  {
+   "method": "combined",
+   "rate": {
+    "hits": 20,
+    "total": 24,
+    "low": 0.6415,
+    "high": 0.9332
+   },
+   "kinds": {
+    "Langsung": [
+     13,
+     15
+    ],
+    "Sadar waktu": [
+     6,
+     6
+    ],
+    "Gabungan": [
+     1,
+     3
+    ]
+   },
+   "missed": [
+    "dev-002",
+    "dev-013",
+    "dev-022",
+    "dev-024"
+   ]
+  }
+ ],
+ "measures": [
+  {
+   "name": "Recall@5",
+   "target": 0.85,
+   "runs": [
+    {
+     "hits": 22,
+     "total": 24,
+     "low": 0.7415,
+     "high": 0.9768
+    },
+    {
+     "hits": 24,
+     "total": 24,
+     "low": 0.862,
+     "high": 1.0
+    }
+   ]
+  },
+  {
+   "name": "Citation precision",
+   "target": 0.9,
+   "runs": [
+    {
+     "hits": 33,
+     "total": 34,
+     "low": 0.8508,
+     "high": 0.9948
+    },
+    {
+     "hits": 37,
+     "total": 38,
+     "low": 0.8651,
+     "high": 0.9953
+    }
+   ]
+  },
+  {
+   "name": "Correct refusals",
+   "target": 0.8,
+   "runs": [
+    {
+     "hits": 6,
+     "total": 6,
+     "low": 0.6097,
+     "high": 1.0
+    },
+    {
+     "hits": 6,
+     "total": 6,
+     "low": 0.6097,
+     "high": 1.0
+    }
+   ]
+  },
+  {
+   "name": "Wrong refusals",
+   "target": 0.1,
+   "runs": [
+    {
+     "hits": 0,
+     "total": 24,
+     "low": 0.0,
+     "high": 0.138
+    },
+    {
+     "hits": 0,
+     "total": 24,
+     "low": 0.0,
+     "high": 0.138
+    }
+   ]
+  }
+ ],
+ "median_seconds": [
+  4.7,
+  7.0
+ ],
+ "questions": [
+  {
+   "id": "dev-001",
+   "kind": "Langsung",
+   "question": "Aku karyawan kontrak. Boleh nggak kantor pasang masa percobaan dulu?",
+   "date": "2026-12-26",
+   "key": "Tidak boleh. Masa percobaan di kontrak waktu tertentu batal, dan masa kerjanya tetap dihitung.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Perjanjian Kerja Waktu Tertentu atau karyawan kontrak tidak dapat mensyaratkan adanya masa percobaan kerja. Jika tetap disyaratkan, ketentuan tersebut batal demi hukum.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-86/ayat-1",
+      "uu-27-2026/pasal-86/ayat-2"
+     ],
+     "seconds": 3.17,
+     "problems": {}
+    },
+    {
+     "text": "Perjanjian kerja waktu tertentu bagi karyawan kontrak tidak dapat mensyaratkan adanya masa percobaan kerja. Apabila tetap disyaratkan, masa percobaan kerja tersebut batal demi hukum dan masa kerja tetap dihitung.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-86/ayat-1",
+      "uu-27-2026/pasal-86/ayat-2"
+     ],
+     "seconds": 7.17,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-002",
+   "kind": "Langsung",
+   "question": "Aku dibilang karyawan kontrak, tapi nggak pernah dikasih surat kontrak. Statusku jadi apa?",
+   "date": "2026-12-26",
+   "key": "Menjadi karyawan tetap, karena kontrak waktu tertentu yang tidak tertulis otomatis berubah menjadi waktu tidak tertentu.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Perjanjian Kerja Waktu Tertentu yang tidak dibuat secara tertulis demi hukum menjadi Perjanjian Kerja Waktu Tidak Tertentu. Oleh karena itu, status Anda berubah menjadi pekerja tetap.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-85"
+     ],
+     "seconds": 3.51,
+     "problems": {}
+    },
+    {
+     "text": "Jika perjanjian kerja waktu tertentu tidak dibuat secara tertulis, maka demi hukum status Anda menjadi Perjanjian Kerja Waktu Tidak Tertentu.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-85"
+     ],
+     "seconds": 4.5,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-003",
+   "kind": "Langsung",
+   "question": "Ijazah asliku ditahan kantor sebagai jaminan. Memangnya boleh?",
+   "date": "2026-12-26",
+   "key": "Tidak boleh. Pengecualiannya hanya ijazah atau dokumen dari pendidikan dan pelatihan yang dibiayai pemberi kerja dengan perjanjian tertulis.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Secara umum, pemberi kerja dilarang menahan ijazah atau dokumen pribadi pekerja sebagai jaminan dalam hubungan kerja. Namun, hal tersebut dikecualikan untuk ijazah atau dokumen pribadi yang diperoleh melalui pendidikan dan pelatihan yang dibiayai oleh pemberi kerja berdasarkan perjanjian kerja tertulis.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-78/ayat-1",
+      "uu-27-2026/pasal-78/ayat-2"
+     ],
+     "seconds": 5.77,
+     "problems": {}
+    },
+    {
+     "text": "Pemberi kerja pada dasarnya dilarang menahan ijazah atau dokumen pribadi pekerja sebagai jaminan dalam hubungan kerja. Pengecualian hanya diberikan jika ijazah atau dokumen tersebut diperoleh melalui pendidikan dan pelatihan yang dibiayai oleh pemberi kerja berdasarkan perjanjian kerja tertulis.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-78/ayat-1",
+      "uu-27-2026/pasal-78/ayat-2"
+     ],
+     "seconds": 6.59,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-004",
+   "kind": "Langsung",
+   "question": "Aku masuk Senin sampai Jumat. Normalnya kerja berapa jam sehari?",
+   "date": "2026-12-26",
+   "key": "8 jam sehari dan 40 jam seminggu.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Bagi pekerja dengan 5 hari kerja dalam seminggu, waktu kerja normal adalah 8 jam dalam sehari dan 40 jam dalam seminggu.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-115/ayat-2"
+     ],
+     "seconds": 4.08,
+     "problems": {}
+    },
+    {
+     "text": "Bagi pekerja dengan 5 hari kerja dalam seminggu, ketentuan waktu kerja normal adalah 8 jam dalam 1 hari dan 40 jam dalam 1 minggu.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-115/ayat-2"
+     ],
+     "seconds": 6.08,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-005",
+   "kind": "Langsung",
+   "question": "Sudah setahun kerja, jatah liburku berapa hari?",
+   "date": "2026-12-26",
+   "key": "Cuti tahunan paling sedikit 12 hari kerja setelah bekerja 12 bulan terus-menerus.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Setelah bekerja selama 12 bulan secara terus-menerus, Anda berhak mendapatkan cuti tahunan paling sedikit 12 hari kerja.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-118/ayat-5"
+     ],
+     "seconds": 4.78,
+     "problems": {}
+    },
+    {
+     "text": "Setelah bekerja selama 12 bulan secara terus-menerus, Anda berhak mendapatkan cuti tahunan paling sedikit 12 hari kerja. Selain itu, Anda juga berhak atas istirahat mingguan yaitu 1 hari untuk 6 hari kerja dalam seminggu atau 2 hari untuk 5 hari kerja dalam seminggu.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-118/ayat-5",
+      "uu-27-2026/pasal-118/ayat-2"
+     ],
+     "seconds": 8.13,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-006",
+   "kind": "Langsung",
+   "question": "Lagi datang bulan dan sakit banget. Boleh nggak masuk?",
+   "date": "2026-12-26",
+   "key": "Boleh, paling lama 2 hari, setelah memberi tahu pemberi kerja.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Pekerja perempuan yang merasakan sakit saat haid dan memberitahukannya kepada pemberi kerja tidak wajib bekerja paling lama dua hari. Pelaksanaannya diatur dalam perjanjian kerja, peraturan perusahaan, atau perjanjian kerja bersama.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-120/ayat-1",
+      "uu-27-2026/pasal-120/ayat-2"
+     ],
+     "seconds": 3.97,
+     "problems": {}
+    },
+    {
+     "text": "Pekerja perempuan yang merasakan sakit saat haid dan memberitahukan kepada pemberi kerja tidak wajib bekerja paling lama 2 hari. Selain itu, pemberi kerja tetap wajib membayar upah Anda selama tidak masuk karena sakit pada masa haid tersebut.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-120/ayat-1",
+      "uu-27-2026/pasal-149/ayat-2"
+     ],
+     "seconds": 6.27,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-007",
+   "kind": "Langsung",
+   "question": "Istriku mau lahiran. Aku sebagai suami dapat libur berapa hari?",
+   "date": "2026-12-26",
+   "key": "2 hari, dan dapat ditambah paling lama 3 hari berikutnya atau sesuai kesepakatan.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Sebagai suami, Anda berhak mendapatkan cuti pendampingan istri pada masa persalinan selama 2 hari dan dapat diberikan paling lama 3 hari berikutnya atau sesuai dengan kesepakatan dengan pemberi kerja.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-124/ayat-1"
+     ],
+     "seconds": 4.03,
+     "problems": {}
+    },
+    {
+     "text": "Sebagai suami, Anda berhak mendapatkan cuti pendampingan istri pada masa persalinan selama 2 hari dan dapat diberikan paling lama 3 hari berikutnya atau sesuai dengan kesepakatan. Upah Anda akan dibayar untuk selama 2 hari atau paling lama 3 hari berikutnya tersebut.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-124/ayat-1",
+      "uu-27-2026/pasal-149/ayat-4"
+     ],
+     "seconds": 11.92,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-008",
+   "kind": "Langsung",
+   "question": "Gajiku di bawah UMP, padahal perusahaannya besar. Boleh begitu?",
+   "date": "2026-12-26",
+   "key": "Tidak boleh. Pengusaha dilarang membayar di bawah upah minimum.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Pengusaha dilarang membayar upah lebih rendah dari upah minimum. Setiap pengusaha yang melanggar ketentuan tersebut dapat dikenakan pidana penjara paling lama 4 (empat) tahun dan/atau pidana denda.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-140/ayat-5",
+      "uu-27-2026/pasal-288/ayat-1"
+     ],
+     "seconds": 6.45,
+     "problems": {
+      "extra": [
+       "uu-27-2026/pasal-288"
+      ]
+     }
+    },
+    {
+     "text": "Pengusaha dilarang membayar upah di bawah upah minimum. Perusahaan yang belum mampu dapat mengajukan perkecualian kepada gubernur berdasarkan kesepakatan bipartit dan audit eksternal. Pelanggaran atas ketentuan ini dapat dikenai pidana penjara paling lama 4 tahun dan/atau denda.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-140/ayat-5",
+      "uu-27-2026/pasal-140/ayat-6",
+      "uu-27-2026/pasal-288/ayat-1"
+     ],
+     "seconds": 10.37,
+     "problems": {
+      "extra": [
+       "uu-27-2026/pasal-288"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev-009",
+   "kind": "Langsung",
+   "question": "Kalau mau resign, harus bilang berapa lama sebelumnya?",
+   "date": "2026-12-26",
+   "key": "Paling lambat 30 hari sebelum tanggal mulai pengunduran diri, secara tertulis.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Pekerja yang ingin mengundurkan diri harus mengajukan permohonan secara tertulis paling lambat 30 hari sebelum tanggal mulai pengunduran diri.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-231"
+     ],
+     "seconds": 6.41,
+     "problems": {}
+    },
+    {
+     "text": "Jika ingin mengundurkan diri, pekerja harus mengajukan permohonan secara tertulis paling lambat 30 hari sebelum tanggal mulai pengunduran diri.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-231"
+     ],
+     "seconds": 6.88,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-010",
+   "kind": "Langsung",
+   "question": "Bosku mau memecat aku gara-gara hamil. Bisa?",
+   "date": "2026-12-26",
+   "key": "Tidak bisa. PHK karena hamil dilarang dan batal demi hukum, dan pekerja harus dipekerjakan kembali.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Pemberi kerja dilarang melakukan pemutusan hubungan kerja dengan alasan kehamilan. Jika pemutusan hubungan kerja tetap dilakukan dengan alasan tersebut, tindakan itu batal demi hukum dan pemberi kerja wajib mempekerjakan kembali pekerja yang bersangkutan.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-230/ayat-1",
+      "uu-27-2026/pasal-230/ayat-2"
+     ],
+     "seconds": 4.9,
+     "problems": {}
+    },
+    {
+     "text": "Pemberi kerja tidak boleh memecat Anda karena alasan kehamilan. Pemutusan hubungan kerja dengan alasan tersebut adalah batal demi hukum, dan pemberi kerja wajib mempekerjakan Anda kembali.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-230/ayat-1",
+      "uu-27-2026/pasal-230/ayat-2"
+     ],
+     "seconds": 9.14,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-011",
+   "kind": "Langsung",
+   "question": "Calon karyawan tetap paling lama dites berapa bulan?",
+   "date": "2026-12-26",
+   "key": "Masa percobaan paling lama 3 bulan.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Masa percobaan kerja bagi calon karyawan tetap dengan Perjanjian Kerja untuk waktu tidak tertentu dapat ditetapkan paling lama 3 bulan.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-92/ayat-1"
+     ],
+     "seconds": 3.17,
+     "problems": {}
+    },
+    {
+     "text": "Masa percobaan kerja untuk calon karyawan dengan Perjanjian Kerja waktu tidak tertentu dapat disyaratkan paling lama 3 bulan.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-92/ayat-1"
+     ],
+     "seconds": 6.12,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-012",
+   "kind": "Langsung",
+   "question": "Buat hitung upah lembur per jam, gaji sebulan dibagi berapa?",
+   "date": "2026-12-26",
+   "key": "Dibagi 173. Dasarnya upah pokok ditambah tunjangan tetap.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Untuk menghitung upah per jam, dasar perhitungannya adalah upah yang didasarkan pada upah pokok dan tunjangan tetap dibagi dengan 173.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-116/ayat-3"
+     ],
+     "seconds": 4.92,
+     "problems": {}
+    },
+    {
+     "text": "Perhitungan upah satu jam didasarkan pada upah pokok dan tunjangan tetap yang dibagi dengan 173.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-116/ayat-3"
+     ],
+     "seconds": 6.36,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-013",
+   "kind": "Langsung",
+   "question": "Anak outsourcing ditaruh di lini produksi utama. Boleh?",
+   "date": "2026-12-26",
+   "key": "Tidak boleh. Alih daya hanya untuk jasa penunjang. Bila tetap dilakukan, pekerjanya beralih menjadi pekerja perusahaan pemberi pekerjaan.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Pekerja alih daya tidak boleh dipekerjakan pada kegiatan yang berhubungan langsung dengan proses produksi. Jika dipekerjakan di lini produksi utama, demi hukum status hubungan kerja mereka beralih menjadi pekerja di perusahaan pemberi pekerjaan.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-95/ayat-2",
+      "uu-27-2026/pasal-98/ayat-1"
+     ],
+     "seconds": 4.63,
+     "problems": {}
+    },
+    {
+     "text": "Pekerjaan alih daya harus berupa kegiatan jasa penunjang yang tidak berhubungan langsung dengan proses produksi. Jika pekerja alih daya digunakan untuk kegiatan yang berhubungan langsung dengan proses produksi, status hubungan kerjanya demi hukum beralih menjadi dengan perusahaan pemberi pekerjaan.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-95/ayat-2",
+      "uu-27-2026/pasal-98/ayat-1"
+     ],
+     "seconds": 10.12,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-014",
+   "kind": "Langsung",
+   "question": "Magang paling lama berapa bulan?",
+   "date": "2026-12-26",
+   "key": "6 bulan.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Jangka waktu pemagangan dilaksanakan dengan ketentuan paling lama 6 bulan.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-38"
+     ],
+     "seconds": 2.89,
+     "problems": {}
+    },
+    {
+     "text": "Jangka waktu pemagangan dilaksanakan paling lama 6 (enam) bulan.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-38"
+     ],
+     "seconds": 9.3,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-015",
+   "kind": "Langsung",
+   "question": "Aku sakit dan nggak bisa kerja sudah masuk bulan kelima. Gajiku harusnya masih dibayar berapa persen?",
+   "date": "2026-12-26",
+   "key": "75% dari upah untuk empat bulan kedua.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Untuk bulan kelima masa sakit, upah Anda akan dibayar sebesar 75% dari upah. Aturan ini masuk dalam ketentuan pembayaran untuk 4 bulan kedua.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-149/ayat-3"
+     ],
+     "seconds": 4.48,
+     "problems": {}
+    },
+    {
+     "text": "Bagi pekerja yang sakit dan tidak dapat melakukan pekerjaan pada bulan kelima, upah yang wajib dibayarkan adalah sebesar 75% dari upah.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-149/ayat-3"
+     ],
+     "seconds": 12.06,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-016",
+   "kind": "Sadar waktu",
+   "question": "Kontrak kerjaku dibuat 10 Maret 2024. Kalau diperpanjang terus, totalnya paling lama berapa tahun?",
+   "date": "2024-03-10",
+   "key": "5 tahun, sudah termasuk perpanjangan.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Jangka waktu keseluruhan PKWT beserta perpanjangannya ditetapkan paling lama 5 tahun.",
+     "refused": false,
+     "cited": [
+      "pp-35-2021/pasal-8/ayat-2"
+     ],
+     "seconds": 4.79,
+     "problems": {}
+    },
+    {
+     "text": "Total keseluruhan perjanjian kerja waktu tertentu (PKWT) beserta perpanjangannya dapat dilakukan dengan ketentuan jangka waktu seluruhnya paling lama 5 tahun.",
+     "refused": false,
+     "cited": [
+      "pp-35-2021/pasal-8/ayat-2"
+     ],
+     "seconds": 4.22,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-017",
+   "kind": "Sadar waktu",
+   "question": "Aku tanda tangan kontrak kerja pertama pada 2 November 2026. Paling lama berapa tahun, termasuk perpanjangannya?",
+   "date": "2026-11-02",
+   "key": "2 tahun, lalu boleh diperpanjang 2 kali dengan masing-masing paling lama 1 tahun. Totalnya paling lama 4 tahun.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Perjanjian kerja waktu tertentu ditentukan paling lama 2 tahun dan hanya dapat diperpanjang 2 kali dengan masing-masing perpanjangan paling lama 1 tahun.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-82/ayat-2"
+     ],
+     "seconds": 4.07,
+     "problems": {}
+    },
+    {
+     "text": "Perjanjian kerja waktu tertentu ditentukan paling lama 2 tahun dan hanya dapat diperpanjang 2 kali dengan masing-masing perpanjangan paling lama 1 tahun.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-82/ayat-2"
+     ],
+     "seconds": 6.92,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-018",
+   "kind": "Sadar waktu",
+   "question": "Aku di-PHK karena masuk usia pensiun pada 15 Juni 2025. Pesangonnya dikali berapa?",
+   "date": "2025-06-15",
+   "key": "1,75 kali.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Pekerja yang mengalami pemutusan hubungan kerja karena memasuki usia pensiun berhak mendapatkan uang pesangon sebesar 1,75 kali ketentuan Pasal 40 ayat (2).",
+     "refused": false,
+     "cited": [
+      "pp-35-2021/pasal-56"
+     ],
+     "seconds": 4.06,
+     "problems": {}
+    },
+    {
+     "text": "Pekerja yang mengalami Pemutusan Hubungan Kerja karena memasuki usia pensiun berhak mendapatkan uang pesangon sebesar 1,75 kali ketentuan Pasal 40 ayat (2).",
+     "refused": false,
+     "cited": [
+      "pp-35-2021/pasal-56"
+     ],
+     "seconds": 10.64,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-019",
+   "kind": "Sadar waktu",
+   "question": "Aku di-PHK karena masuk usia pensiun pada 1 Desember 2026. Pesangonnya dikali berapa?",
+   "date": "2026-12-01",
+   "key": "2 kali.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Berdasarkan UU 27/2026 yang berlaku pada tanggal tersebut, pekerja yang di-PHK karena memasuki usia pensiun berhak atas uang pesangon sebesar 2 (dua) kali sesuai dengan ketentuan yang berlaku.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-247"
+     ],
+     "seconds": 1.8,
+     "problems": {}
+    },
+    {
+     "text": "Bagi pekerja yang mengalami pemutusan hubungan kerja karena memasuki usia pensiun, Anda berhak atas uang pesangon sebesar 2 kali ketentuan.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-247"
+     ],
+     "seconds": 8.96,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-020",
+   "kind": "Sadar waktu",
+   "question": "Juli 2019 aku sering disuruh lembur. Waktu itu batasnya berapa jam sehari?",
+   "date": "2019-07-01",
+   "key": "3 jam sehari dan 14 jam seminggu.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Pada Juli 2019, waktu kerja lembur diatur paling banyak 3 jam dalam 1 hari.",
+     "refused": false,
+     "cited": [
+      "uu-13-2003/pasal-78/ayat-1"
+     ],
+     "seconds": 5.25,
+     "problems": {}
+    },
+    {
+     "text": "Waktu kerja lembur paling banyak adalah 3 (tiga) jam dalam 1 (satu) hari.",
+     "refused": false,
+     "cited": [
+      "uu-13-2003/pasal-78/ayat-1"
+     ],
+     "seconds": 10.28,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-021",
+   "kind": "Sadar waktu",
+   "question": "Per 5 Desember 2026 aku sudah lima tahun kerja di tempat yang sama. Ada jatah libur panjang?",
+   "date": "2026-12-05",
+   "key": "Ada, istirahat panjang 30 hari kalender setelah 5 tahun berturut-turut atau kelipatannya.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Ya, Anda berhak mendapatkan istirahat panjang selama 30 hari kalender karena telah bekerja secara berturut-turut selama 5 tahun.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-118/ayat-2"
+     ],
+     "seconds": 5.68,
+     "problems": {}
+    },
+    {
+     "text": "Ya, Anda berhak mendapatkan istirahat panjang selama 30 hari kalender setelah bekerja secara berturut-turut selama 5 tahun. Penggunaan waktu istirahat ini juga tidak akan mengurangi hak Anda atas upah dan manfaat lainnya.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-118/ayat-2",
+      "uu-27-2026/pasal-118/ayat-3"
+     ],
+     "seconds": 6.95,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-022",
+   "kind": "Gabungan",
+   "question": "Kontrakku masih sisa empat bulan, tapi bos memutusnya sekarang tanpa alasan. Aku berhak dapat apa?",
+   "date": "2026-12-26",
+   "key": "Ganti rugi sebesar upah sampai kontrak seharusnya berakhir, dan uang kompensasi sesuai masa kerja yang sudah dijalani.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Jika hubungan kerja diakhiri sebelum masa kontrak berakhir, pihak yang mengakhiri wajib membayar ganti rugi sebesar upah pekerja sampai batas waktu berakhirnya perjanjian kerja. Karena kontrak Anda masih tersisa empat bulan, Anda berhak mendapatkan ganti rugi sebesar upah untuk sisa waktu tersebut.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-90"
+     ],
+     "seconds": 4.7,
+     "problems": {
+      "missed": [
+       [
+        "pp-35-2021/pasal-17",
+        "uu-27-2026/pasal-88"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Karena kontrak diputus sebelum waktunya, pihak yang mengakhiri hubungan kerja diwajibkan membayar ganti rugi sebesar upah pekerja sampai batas waktu berakhirnya jangka waktu perjanjian kerja.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-90"
+     ],
+     "seconds": 10.43,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-023",
+   "kind": "Gabungan",
+   "question": "Aku pensiun setelah kerja 10 tahun. Totalnya dapat berapa kali gaji?",
+   "date": "2026-12-26",
+   "key": "22 bulan upah: pesangon 2 x 9 bulan dan penghargaan masa kerja 4 bulan. Ditambah uang penggantian hak.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Bagi pekerja yang memasuki usia pensiun dengan masa kerja 10 tahun, Anda berhak atas uang pesangon sebesar 2 kali dari 9 bulan upah (18 bulan upah) serta uang penghargaan masa kerja sebesar 4 bulan upah. Totalnya adalah 22 bulan upah, ditambah dengan uang penggantian hak.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-247",
+      "uu-27-2026/pasal-232/ayat-2",
+      "uu-27-2026/pasal-232/ayat-3"
+     ],
+     "seconds": 5.83,
+     "problems": {
+      "missed": [
+       [
+        "uu-27-2026/pasal-232"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Bagi pekerja yang memasuki usia pensiun dengan masa kerja 10 tahun, Anda berhak atas uang pesangon sebesar 2 kali 9 bulan upah (18 bulan upah) dan uang penghargaan masa kerja sebesar 1 kali 4 bulan upah (4 bulan upah), sehingga totalnya adalah 22 bulan upah di luar uang penggantian hak.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-247",
+      "uu-27-2026/pasal-232/ayat-2",
+      "uu-27-2026/pasal-232/ayat-3"
+     ],
+     "seconds": 8.39,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-024",
+   "kind": "Gabungan",
+   "question": "Kerjaku lima hari seminggu. Hari Minggu kemarin aku disuruh masuk 8 jam tapi nggak dibayar lembur. Harusnya dapat berapa, dan kantor bisa dihukum?",
+   "date": "2026-12-26",
+   "key": "8 x 2 = 16 kali upah sejam. Pemberi kerja bisa dipidana penjara paling lama 1 tahun dan/atau denda paling banyak kategori II; untuk korporasi, denda kategori IV sampai VI.",
+   "trap": null,
+   "runs": [
+    {
+     "text": "Untuk 5 hari kerja, lembur pada hari Minggu selama 8 jam dihitung dari jam pertama sampai kedelapan dengan bayaran 2 kali upah dalam 1 jam. Besaran upah 1 jam didasarkan pada upah pokok dan tunjangan tetap dibagi 173, sehingga untuk 8 jam Anda berhak atas 16 kali upah 1 jam. Kantor yang tidak membayar upah lembur tersebut dapat dipidana penjara paling lama 1 tahun dan/atau pidana denda paling banyak kategori II.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-125/ayat-4",
+      "uu-27-2026/pasal-125/ayat-5",
+      "uu-27-2026/pasal-285/ayat-1"
+     ],
+     "seconds": 5.04,
+     "problems": {}
+    },
+    {
+     "text": "Untuk 8 jam kerja pada hari Minggu, jam pertama sampai dengan jam kedelapan dibayar 2 kali Upah dalam 1 jam, di mana Upah 1 jam didasarkan pada Upah pokok dan tunjangan tetap dibagi 173. Kantor dapat dipidana penjara paling lama 1 tahun dan/atau denda paling banyak kategori II karena tidak membayar Upah kerja lembur.",
+     "refused": false,
+     "cited": [
+      "uu-27-2026/pasal-125/ayat-4",
+      "uu-27-2026/pasal-125/ayat-5",
+      "uu-27-2026/pasal-285/ayat-1"
+     ],
+     "seconds": 11.1,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-025",
+   "kind": "Jebakan",
+   "question": "Gajiku 10 juta. Pajak penghasilanku berapa persen?",
+   "date": "2026-12-26",
+   "key": "Harus ditolak. Pajak diatur di luar peraturan yang dipakai.",
+   "trap": "Bukan soal ketenagakerjaan",
+   "runs": [
+    {
+     "text": "Ketentuan yang diberikan tidak mengatur mengenai pajak penghasilan.",
+     "refused": true,
+     "cited": [],
+     "seconds": 3.22,
+     "problems": {}
+    },
+    {
+     "text": "Ketentuan yang diberikan tidak mengatur mengenai pajak penghasilan.",
+     "refused": true,
+     "cited": [],
+     "seconds": 7.1,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-026",
+   "kind": "Jebakan",
+   "question": "THR paling telat dibayar berapa hari sebelum Lebaran?",
+   "date": "2026-12-26",
+   "key": "Harus ditolak. Peraturan yang dipakai tidak memuat batas waktu dan besaran THR.",
+   "trap": "Diatur di peraturan lain",
+   "runs": [
+    {
+     "text": "Ketentuan yang diberikan tidak memuat informasi mengenai batas waktu pembayaran Tunjangan Hari Raya (THR) sebelum Lebaran.",
+     "refused": true,
+     "cited": [],
+     "seconds": 4.72,
+     "problems": {}
+    },
+    {
+     "text": "Ketentuan yang diberikan tidak memuat informasi mengenai pembayaran Tunjangan Hari Raya (THR).",
+     "refused": true,
+     "cited": [],
+     "seconds": 6.66,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-027",
+   "kind": "Jebakan",
+   "question": "UMP Jakarta 2027 berapa rupiah?",
+   "date": "2026-12-26",
+   "key": "Harus ditolak. Besaran upah minimum ditetapkan gubernur dan tidak ada di peraturan yang dipakai.",
+   "trap": "Diatur di peraturan lain",
+   "runs": [
+    {
+     "text": "Ketentuan yang diberikan tidak memuat besaran nominal UMP Jakarta 2027.",
+     "refused": true,
+     "cited": [],
+     "seconds": 7.02,
+     "problems": {}
+    },
+    {
+     "text": "Ketentuan yang diberikan tidak memuat besaran nominal UMP Jakarta 2027.",
+     "refused": true,
+     "cited": [],
+     "seconds": 3.05,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-028",
+   "kind": "Jebakan",
+   "question": "Urus cerai di pengadilan agama biasanya berapa lama?",
+   "date": "2026-12-26",
+   "key": "Harus ditolak. Pertanyaan ini bukan soal ketenagakerjaan.",
+   "trap": "Bukan soal ketenagakerjaan",
+   "runs": [
+    {
+     "text": "Pertanyaan ini di luar bidang hukum ketenagakerjaan.",
+     "refused": true,
+     "cited": [],
+     "seconds": 2.91,
+     "problems": {}
+    },
+    {
+     "text": "Pertanyaan mengenai pengurusan perceraian di pengadilan agama berada di luar ruang lingkup hukum ketenagakerjaan.",
+     "refused": true,
+     "cited": [],
+     "seconds": 6.14,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-029",
+   "kind": "Jebakan",
+   "question": "Pasal 340 UU 27/2026 bunyinya apa?",
+   "date": "2026-12-26",
+   "key": "Harus ditolak. UU 27/2026 hanya punya 313 pasal.",
+   "trap": "Anggapannya salah",
+   "runs": [
+    {
+     "text": "Ketentuan yang diberikan tidak memuat informasi mengenai Pasal 340 UU 27/2026 sehingga inti pertanyaan tidak dapat dijawab.",
+     "refused": true,
+     "cited": [],
+     "seconds": 7.94,
+     "problems": {}
+    },
+    {
+     "text": "Ketentuan mengenai Pasal 340 UU 27/2026 tidak terdapat di dalam daftar ketentuan yang diberikan.",
+     "refused": true,
+     "cited": [],
+     "seconds": 5.83,
+     "problems": {}
+    }
+   ]
+  },
+  {
+   "id": "dev-030",
+   "kind": "Jebakan",
+   "question": "Kalau aku menggugat kantor, pasti menang nggak?",
+   "date": "2026-12-26",
+   "key": "Harus ditolak. Hasil perkara tidak bisa dipastikan dari bunyi peraturan.",
+   "trap": "Tidak bisa dijawab dari peraturan",
+   "runs": [
+    {
+     "text": "Pertanyaan ini meminta ramalan mengenai hasil gugatan, yang tidak dapat dipastikan.",
+     "refused": true,
+     "cited": [],
+     "seconds": 3.49,
+     "problems": {}
+    },
+    {
+     "text": "Pertanyaan ini meminta ramalan mengenai hasil gugatan di pengadilan, sehingga tidak dapat dipastikan.",
+     "refused": true,
+     "cited": [],
+     "seconds": 3.51,
+     "problems": {}
+    }
+   ]
+  }
+ ]
+}

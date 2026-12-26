@@ -1,6 +1,6 @@
 {
   "files": {
-    "includes": ["**", "!dist", "!src/examples.json", "!test-results"]
+    "includes": ["**", "!dist", "!src/examples.json", "!src/evaluation.json", "!test-results"]
   },
   "formatter": {
     "indentStyle": "space",

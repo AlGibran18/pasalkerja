@@ -61,6 +61,8 @@ The page is built with React and served by the API itself, so it needs no second
 
 ![The page with a question, a timeline of the laws, the answer, and the marked lines in the official PDF](images/ask.png)
 
+The evaluation page reads `web/src/evaluation.json`. `uv run python -m pasalkerja.evaluation.summary` makes that file from the results in `eval/`, and a test fails when the two differ.
+
 The text under the scans is misread in places, so quotes are matched word by word with room for mistakes. In a test on three quotes from every paragraph, 98% could be marked. The rest get no mark, because a wrong one would mislead. Then the page says so and offers the text of the article.
 
 To work on the page, start the API and then, with [Node.js](https://nodejs.org) 24:

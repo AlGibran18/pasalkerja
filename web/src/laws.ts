@@ -26,5 +26,17 @@ export const ROWS: Period[][] = [
   .map((row) => row.sort((a, b) => a.from - b.from))
   .sort((a, b) => (a[0]?.from ?? 0) - (b[0]?.from ?? 0));
 
+const NAMES = new Map(sources.map((law) => [law.id, law.regulation]));
+
+/** "uu-6-2023/pasal-88a/ayat-7" becomes "UU 6/2023 Pasal 88A ayat (7)". */
+export function placeOf(id: string): string {
+  const [law = "", article = "", paragraph] = id.split("/");
+  return place({
+    regulation: NAMES.get(law) ?? law,
+    article: article.replace("pasal-", "").toUpperCase(),
+    paragraph: paragraph ? Number(paragraph.replace("ayat-", "")) : null,
+  });
+}
+
 export const place = ({ regulation, article, paragraph }: Omit<Provision, "text">): string =>
   `${regulation} Pasal ${article}${paragraph === null ? "" : ` ayat (${paragraph})`}`;

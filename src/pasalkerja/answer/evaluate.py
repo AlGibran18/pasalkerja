@@ -57,6 +57,7 @@ def line(result: Result, answer: Answer) -> str:
     row = asdict(result) | {
         "text": answer.text,
         "quotes": [citation.quote for citation in answer.citations],
+        "seconds": round(answer.seconds, 2),
     }
     return json.dumps(row, ensure_ascii=False) + "\n"
 

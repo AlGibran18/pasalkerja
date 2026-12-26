@@ -4,6 +4,9 @@
 
 - Add a web page with the answer beside the official PDF, where the quoted lines are marked.
 - Compare the answers to one question on two dates.
+- Show the evaluation on the web, with every question, both answers, and what went wrong, taken from the result files.
+- Explain how it works, which laws it holds, and what it cannot do.
+- Save the response time with every evaluated answer.
 - Send the marked lines, the whole article, and the provisions that were checked before a refusal with each answer.
 - Refuse broken characters and requests over 16 kB, and stop sending a wrong request back.
 
