@@ -3,11 +3,11 @@
 uv run python -m pasalkerja.evaluation.review
 """
 
-import json
 from html import escape
 from pathlib import Path
 
 from pasalkerja.corpus.build import load_records
+from pasalkerja.corpus.rulings import load_rulings
 from pasalkerja.evaluation.questions import (
     EVAL_DIR,
     KINDS,
@@ -24,26 +24,20 @@ SETS = {"dev": "Pengembangan", "locked": "Terkunci"}
 
 def load_law() -> dict[str, dict[str, str]]:
     """Return the text and origin of every record the key can point to."""
-    law = {
-        record.id: {
-            "text": record.text,
-            "name": record.regulation,
-            "link": f"{source.url}#page={record.source_page}",
-            "page": str(record.source_page),
-            "note": source.status_note or "",
-        }
-        for source in load_sources()
-        for record in load_records(source.id)
-    }
-    for line in (EVAL_DIR / "older_laws.jsonl").read_text(encoding="utf-8").splitlines():
-        item = json.loads(line)
-        law[item["id"]] = {
-            "text": item["text"],
-            "name": item["regulation"],
-            "link": f"{item['url']}#page={item['page']}",
-            "page": str(item["page"]),
-            "note": item["note"] or "",
-        }
+    law = {}
+    for source in load_sources():
+        for record in load_records(source.id):
+            ruling = load_rulings().get(record.id)
+            notes = [record.status_note or ""]
+            if ruling:
+                notes.append(f"{ruling.name}, sejak {ruling.effective_from}: {ruling.meaning}")
+            law[record.id] = {
+                "text": record.text,
+                "name": record.regulation,
+                "link": f"{source.url}#page={record.source_page}",
+                "page": str(record.source_page),
+                "note": " ".join(notes).strip(),
+            }
     return law
 
 

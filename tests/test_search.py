@@ -5,12 +5,15 @@ import pytest
 
 from pasalkerja.cli import main
 from pasalkerja.corpus.build import Record, load_records
+from pasalkerja.corpus.rulings import load_rulings
 from pasalkerja.evaluation.questions import load_questions
 from pasalkerja.search import compare
-from pasalkerja.search.engine import METHODS, SearchEngine, fuse
+from pasalkerja.search.engine import METHODS, SearchEngine, fuse, in_force
 from pasalkerja.search.keyword import KeywordIndex
 from pasalkerja.search.passages import LIMIT, build_passages, pack
 from pasalkerja.sources import load_sources
+
+DAY = "2026-12-26"
 
 
 @pytest.fixture(scope="module")
@@ -56,7 +59,7 @@ def test_fusion_uses_only_the_order() -> None:
 
 @pytest.mark.parametrize("method", METHODS)
 def test_search_returns_distinct_articles(engine: SearchEngine, method: str) -> None:
-    hits = engine.search("Uang pesangon dan uang penghargaan masa kerja", method)
+    hits = engine.search("Uang pesangon dan uang penghargaan masa kerja", DAY, method)
     articles = {(hit.record.regulation, hit.record.article) for hit in hits}
     assert len(hits) == len(articles) == 5
     assert [hit.score for hit in hits] == sorted((hit.score for hit in hits), reverse=True)
@@ -64,7 +67,7 @@ def test_search_returns_distinct_articles(engine: SearchEngine, method: str) -> 
 
 def test_unknown_method_is_refused(engine: SearchEngine) -> None:
     with pytest.raises(ValueError, match="unknown search method"):
-        engine.search("upah", "magic")
+        engine.search("upah", DAY, "magic")
 
 
 def test_saved_results_match_the_questions() -> None:
@@ -79,15 +82,93 @@ def test_check_fails_when_recall_falls(
 ) -> None:
     monkeypatch.setattr(compare, "SearchEngine", lambda: engine)
     monkeypatch.setattr("sys.argv", ["compare", "--check"])
-    with pytest.raises(SystemExit, match="semantic: Recall@5 fell from 15 to 9"):
+    with pytest.raises(SystemExit, match="semantic: Recall@5 fell from 21 to 13"):
         compare.main()
 
 
-def test_search_command_shows_the_article_and_page(
-    engine: SearchEngine, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
+def test_every_date_has_one_version_of_each_article(records: list[Record]) -> None:
+    """On any day, an article of Law 13/2003 comes from the original or one amending law."""
+    for day in ("2003-03-25", "2020-11-01", "2020-11-02", "2022-12-30", "2023-03-31", "2026-10-27"):
+        versions: dict[str, set[str]] = {}
+        for record in records:
+            if in_force(record, day) and record.regulation != "PP 35/2021":
+                versions.setdefault(record.article, set()).add(record.regulation)
+        assert all(len(regulations) == 1 for regulations in versions.values()), day
+        assert "UU 27/2026" not in set().union(*versions.values())
+        assert {"1", "59", "156", "193"} <= versions.keys()
+    regulations = {record.regulation for record in records if in_force(record, "2026-10-28")}
+    assert regulations == {"UU 27/2026", "PP 35/2021"}
+
+
+@pytest.mark.parametrize("method", METHODS)
+@pytest.mark.parametrize("day", ["2019-02-05", "2021-06-01", "2023-01-15", "2024-03-10", DAY])
+def test_search_returns_only_law_in_force(engine: SearchEngine, method: str, day: str) -> None:
+    hits = engine.search("Berapa lama perjanjian kerja waktu tertentu?", day, method)
+    assert len(hits) == 5
+    assert all(in_force(hit.record, day) for hit in hits)
+
+
+def test_the_court_ruling_counts_from_its_own_date(engine: SearchEngine) -> None:
+    question = "jangka waktu selesainya suatu pekerjaan tertentu tidak melebihi 5 (lima) tahun"
+
+    def notes(day: str) -> list[str]:
+        hits = engine.search(question, day, top=50)
+        return [
+            note
+            for hit in hits
+            if hit.record.id == "uu-6-2023/pasal-56/ayat-3"
+            for note in hit.notes
+        ]
+
+    assert notes("2024-10-30") == []
+    assert "paling lama 5 (lima) tahun" in notes("2024-10-31")[0]
+
+
+def test_every_ruling_points_to_an_existing_paragraph(records: list[Record]) -> None:
+    assert len(load_rulings()) == 21
+    assert load_rulings().keys() <= {record.id for record in records}
+
+
+def test_regulation_35_carries_a_warning_under_the_new_law(engine: SearchEngine) -> None:
+    def notes(day: str) -> set[str]:
+        hits = engine.search("Uang kompensasi pekerja PKWT", day, top=20)
+        return {note for hit in hits if hit.record.regulation == "PP 35/2021" for note in hit.notes}
+
+    assert notes("2026-10-27") == set()
+    assert "sepanjang tidak bertentangan" in "".join(notes("2026-10-28"))
+
+
+def test_nothing_is_found_before_the_oldest_law(engine: SearchEngine) -> None:
+    assert engine.search("upah", "2003-03-24") == []
+
+
+@pytest.fixture
+def command(engine: SearchEngine, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("pasalkerja.search.engine.SearchEngine", lambda: engine)
-    main(["search", "masa percobaan"])
+
+
+@pytest.mark.usefixtures("command")
+def test_search_command_uses_the_date(capsys: pytest.CaptureFixture[str]) -> None:
+    main(["search", "masa percobaan", "--date", "2026-11-01"])
     output = capsys.readouterr().out
-    assert output.startswith("1. PP 35/2021 Pasal 12 ayat (2), halaman 10\n")
+    assert "1. PP 35/2021 Pasal 12 ayat (2), halaman PDF 10\n" in output
+    assert "Catatan: Berlaku sepanjang tidak bertentangan" in output
     assert output.endswith("not legal advice.\n")
+    main(["search", "masa percobaan"])
+    assert capsys.readouterr().out.startswith("Tanpa tanggal kejadian, dipakai aturan hari ini")
+
+
+@pytest.mark.usefixtures("command")
+def test_an_ongoing_contract_shows_both_rules(capsys: pytest.CaptureFixture[str]) -> None:
+    main(["search", "perpanjangan jangka waktu", "--date", "2025-07-01", "--ongoing"])
+    output = capsys.readouterr().out
+    assert output.startswith("Belum pasti")
+    assert output.count("== Aturan yang berlaku pada") == 2
+    assert output.index("2025-07-01 ==") < output.index("UU 27/2026 Pasal")
+
+
+@pytest.mark.parametrize("arguments", [["--date", "2025-02-30"], ["--ongoing"]])
+def test_wrong_dates_are_refused(arguments: list[str]) -> None:
+    with pytest.raises(SystemExit) as stop:
+        main(["search", "upah", *arguments])
+    assert stop.value.code == 2
