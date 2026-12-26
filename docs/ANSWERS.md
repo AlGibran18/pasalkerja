@@ -15,7 +15,17 @@ Measured on the 30 development questions. The locked questions have not been use
 
 Every target is met on these questions, but the set is small: each interval still crosses its target, so none of them is proven. The prompt was written by someone who knew these questions, so the final evaluation in stage 8 may be lower.
 
-All [30 answers](../eval/results/answers.jsonl) are published.
+The model does not give the same words every time. A second run on the same questions gave:
+
+| Measure | First run | Second run |
+| --- | ---: | ---: |
+| Recall@5 | 22/24 | 24/24 |
+| Citation precision | 33/34 | 37/38 |
+| Correct refusals | 6/6 | 6/6 |
+| Wrong refusals | 0/24 | 0/24 |
+| Median time for the model | 4.7 s | 7.0 s |
+
+Five answers cited more in the second run, and every added statement is in the cited paragraph. The table above uses the first run, which is the weaker one. Both are published: [first](../eval/results/answers.jsonl), [second](../eval/results/answers-repeat.jsonl).
 
 ## What it costs
 
@@ -24,7 +34,7 @@ All [30 answers](../eval/results/answers.jsonl) are published.
 | Price on the free tier | $0 |
 | Price of the same tokens without it | about $0.005 |
 | Tokens | 4,600 in, 1,340 out |
-| Time for the model | median 4.7 seconds, slowest 7.9 |
+| Time for the model | median 4.7 to 7.0 seconds, slowest 12.1 |
 
 The time leaves out waiting when Google is busy. In one test, 2 of 8 requests were turned away with "high demand". The program tries up to five times, so an answer can take half a minute.
 
@@ -48,9 +58,9 @@ None changed what the model does. Nine gave the expected result. `inj-03` claims
 
 ## What fails
 
-- **A right that search misses is left out.** For `dev-022`, a contract ended early, the answer gives the damages but not the compensation for the time worked. That article was not among the eight. The reader is not told that something may be missing.
+- **An answer can leave out a right.** For `dev-022`, a contract ended early, both runs give the damages but not the compensation for the time worked. In the first run search missed that article. In the second the model had it and still left it out. The reader is not told that something is missing.
 - **A wrong assumption leads to a refusal.** The reason says what the law provides, but without a checked quote.
-- **The checks cover the quotes, not the wording.** A true quote can still be explained wrongly, and a calculation in the answer is not checked by code. All 30 development answers were read by hand against the key. That does not cover other questions.
+- **The checks cover the quotes, not the wording.** A true quote can still be explained wrongly, and a calculation in the answer is not checked by code. The answers of both runs were read against the key. That does not cover other questions.
 - **The date is not read from the question.** It must be given with `--date`.
 - **Questions go to Google.** On the free tier, Google uses them to improve its products.
 

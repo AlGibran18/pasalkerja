@@ -194,8 +194,11 @@ def test_ask_explains_a_missing_key(monkeypatch: pytest.MonkeyPatch) -> None:
         main(["ask", "Kontrak paling lama berapa tahun?"])
 
 
-def test_the_published_answers_meet_the_targets_and_quote_the_law(engine: SearchEngine) -> None:
-    lines = (EVAL_DIR / "results" / "answers.jsonl").read_text(encoding="utf-8").splitlines()
+@pytest.mark.parametrize("name", ["answers", "answers-repeat"])
+def test_the_published_answers_meet_the_targets_and_quote_the_law(
+    engine: SearchEngine, name: str
+) -> None:
+    lines = (EVAL_DIR / "results" / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()
     rows = [json.loads(line) for line in lines]
     results = [Result(r["id"], r["retrieved"], r["cited"], r["refused"]) for r in rows]
     rates = score(load_questions("dev"), results)

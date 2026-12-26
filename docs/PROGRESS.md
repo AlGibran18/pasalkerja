@@ -22,7 +22,7 @@
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
   - Semua target tercapai pada 30 soal pengembangan, tetapi soalnya sedikit, jadi belum terbukti. Rinciannya di `ANSWERS.md`.
   - Ambang skor tidak dipakai, karena skor soal sah dan jebakan bertumpang tindih. Model yang memutuskan, lalu kode memeriksa kutipannya.
-  - Jawaban `dev-022` kurang uang kompensasi, karena pasalnya tidak ditemukan pencarian.
+  - Jawaban `dev-022` kurang uang kompensasi pada dua kali percobaan: sekali pasalnya tidak ditemukan, sekali model melewatkannya.
   - Putusan MK atas UU 13/2003 sebelum 2020 belum dimuat. Kunci `locked-043` bersandar pada UU ini dan perlu dicek terhadap putusan itu sebelum Tahap 8.
   - Unduhan model lewat jalur `xet` diblokir jaringan sesi cloud. Pakai `HF_HUB_DISABLE_XET=1`.
 - Langkah berikutnya: Al memeriksa paparan Tahap 5. Setelah ACC: cek ulang, lalu Tahap 6 (layanan dan pemantauan).
