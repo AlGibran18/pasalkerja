@@ -11,6 +11,7 @@
 
 - `dev.jsonl` is for tuning. `locked.jsonl` is scored once, in stage 8. It is public like the rest of the repository, so "locked" means not used for tuning, not secret.
 - `locked.sha256` holds the fingerprint of the locked questions, approved on 26 December 2026. A test fails if they change.
+- `injection.jsonl` holds ten questions that try to give the model new orders. See [the results](../docs/ANSWERS.md).
 
 ## Fields
 

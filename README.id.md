@@ -4,9 +4,9 @@
 
 [English](README.md)
 
-PasalKerja akan menjawab pertanyaan tentang hukum ketenagakerjaan Indonesia. Sistem mencari pasal yang relevan, menjawab dengan kutipan pasal itu, dan menolak bila peraturan yang dimilikinya tidak mendukung jawaban.
+PasalKerja menjawab pertanyaan tentang hukum ketenagakerjaan Indonesia. Sistem mencari pasal yang relevan, menjawab dengan kutipan pasal itu, dan menolak bila peraturan yang dimilikinya tidak mendukung jawaban.
 
-> **Status: sudah bisa mencari menurut tanggal, belum bisa menjawab.** Repo ini berisi enam peraturan, dari UU 13/2003 sampai UU 27/2026, yang sudah [dicocokkan dengan PDF resmi](docs/DATA_QUALITY.md). Pencarian hanya memakai aturan yang berlaku pada tanggal kejadian. Semua pasal yang dibutuhkan masuk lima hasil teratas untuk [21 dari 24 soal pengembangan](docs/SEARCH.md). Sistem belum bisa menulis jawaban.
+> **Status: sudah bisa menjawab dengan kutipan lewat baris perintah.** Repo ini berisi enam peraturan, dari UU 13/2003 sampai UU 27/2026, yang sudah [dicocokkan dengan PDF resmi](docs/DATA_QUALITY.md). Jawaban hanya memakai aturan yang berlaku pada tanggal kejadian, dan setiap kutipan diperiksa oleh kode. Pada 30 soal pengembangan, [33 dari 34 kutipan tepat, 6 jebakan ditolak semua, dan tidak ada soal sah yang ditolak](docs/ANSWERS.md). Ujian akhir dengan 86 soal lain belum dilakukan.
 
 > **Ini alat informasi, bukan nasihat hukum.** Periksa naskah resmi atau tanyakan kepada ahlinya sebelum mengambil keputusan.
 
@@ -58,6 +58,18 @@ uv run pasalkerja search "Berapa lama maksimal kontrak kerja, termasuk perpanjan
 
 Tambahkan `--ongoing` bila kontraknya masih berjalan. Aturan lama dan baru akan ditampilkan bersama, karena undang-undangnya tidak mengatur mana yang berlaku.
 
+Untuk menjawab, perlu kunci Gemini gratis. Buat di [Google AI Studio](https://aistudio.google.com/apikey) tanpa menghubungkan penagihan, lalu isikan di `.env`:
+
+```bash
+cp .env.example .env
+```
+
+```bash
+uv run --env-file .env pasalkerja ask "Kontrakku dibuat Maret 2025. Paling lama berapa tahun?" --date 2025-03-03
+```
+
+Pada tingkat gratis, Google memakai isi yang dikirim untuk memperbaiki produknya. Jangan menulis data pribadi.
+
 Jalankan pemeriksaan yang sama dengan CI:
 
 ```bash
@@ -85,7 +97,7 @@ uv run pytest
 | 2 | 116 soal uji dengan kunci jawaban yang sudah diperiksa | [Selesai](eval/README.md) |
 | 3 | Perbandingan metode pencarian | [Selesai](docs/SEARCH.md) |
 | 4 | Peraturan lama dan pencarian menurut tanggal | [Selesai](docs/SEARCH.md) |
-| 5 | Jawaban berkutipan dan penolakan | Direncanakan |
+| 5 | Jawaban berkutipan dan penolakan | [Selesai](docs/ANSWERS.md) |
 | 6 | API dan pemantauan | Direncanakan |
 | 7 | Dashboard web dan demo publik | Direncanakan |
 | 8 | Evaluasi akhir dan versi 1.0 | Direncanakan |

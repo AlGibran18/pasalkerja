@@ -102,7 +102,14 @@ class SearchEngine:
 
         Without a day, every version of every law is searched. Only the comparison uses that.
         """
-        scores = self.score(question, day, method)
+        return self.rank(self.score(question, day, method), day, top)
+
+    def search_all(self, questions: Sequence[str], day: str, top: int = 5) -> list[Hit]:
+        """Search for several wordings of one question, and rank by their average similarity."""
+        scores = [self.score(question, day, "semantic") for question in questions]
+        return self.rank(np.mean(scores, axis=0), day, top)
+
+    def rank(self, scores: NDArray[np.float64], day: str | None, top: int) -> list[Hit]:
         hits: dict[tuple[str, str], Hit] = {}
         for index in np.argsort(-scores, kind="stable"):
             if np.isinf(scores[index]) or len(hits) == top:

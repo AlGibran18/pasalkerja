@@ -4,9 +4,9 @@
 
 [Bahasa Indonesia](README.id.md)
 
-PasalKerja will answer questions about Indonesian labor law. It finds the relevant articles, answers with citations to them, and refuses when the law it holds does not support an answer.
+PasalKerja answers questions about Indonesian labor law. It finds the relevant articles, answers with citations to them, and refuses when the law it holds does not support an answer.
 
-> **Status: search by date works, no answers yet.** The repository holds six regulations, from Law 13/2003 to Law 27/2026, [checked against the official PDFs](docs/DATA_QUALITY.md). Search uses only the law in force on the date of the event. It finds every needed article in its first five results for [21 of 24 development questions](docs/SEARCH.md). It cannot write answers yet.
+> **Status: answers with citations work on the command line.** The repository holds six regulations, from Law 13/2003 to Law 27/2026, [checked against the official PDFs](docs/DATA_QUALITY.md). Answers use only the law in force on the date of the event, and code checks every quote. On 30 development questions, [33 of 34 citations were right, all 6 traps were refused, and no valid question was](docs/ANSWERS.md). The final test on 86 other questions is still to come.
 
 > **This is an information tool, not legal advice.** Check the official text or ask a professional before you act on it.
 
@@ -58,6 +58,18 @@ uv run pasalkerja search "Berapa lama maksimal kontrak kerja, termasuk perpanjan
 
 Add `--ongoing` when the contract is still running. Search then shows the old and the new rule, because the law does not say which one applies.
 
+Answers need a free Gemini key. Create one in [Google AI Studio](https://aistudio.google.com/apikey) without linking a billing account, then put it in `.env`:
+
+```bash
+cp .env.example .env
+```
+
+```bash
+uv run --env-file .env pasalkerja ask "Kontrakku dibuat Maret 2025. Paling lama berapa tahun?" --date 2025-03-03
+```
+
+On the free tier, Google uses what you send to improve its products, so do not type personal data.
+
 Run the same checks as CI:
 
 ```bash
@@ -85,7 +97,7 @@ uv run pytest
 | 2 | 116 test questions with reviewed answers | [Done](eval/README.md) |
 | 3 | Search methods compared | [Done](docs/SEARCH.md) |
 | 4 | Older laws and search by date | [Done](docs/SEARCH.md) |
-| 5 | Cited answers and refusals | Planned |
+| 5 | Cited answers and refusals | [Done](docs/ANSWERS.md) |
 | 6 | API and monitoring | Planned |
 | 7 | Web dashboard and public demo | Planned |
 | 8 | Final evaluation and version 1.0 | Planned |

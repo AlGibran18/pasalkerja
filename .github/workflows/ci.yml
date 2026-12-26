@@ -29,6 +29,7 @@ jobs:
       # The commands below are the ones in the README. A test keeps the two in step.
       - run: uv sync
       - run: uv run pasalkerja --version
+      - run: cp .env.example .env
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy
