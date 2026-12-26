@@ -1,0 +1,33 @@
+[project]
+name = "pasalkerja"
+version = "0.1.0"
+description = "Question answering over Indonesian labor law, with dated rules, cited articles, and refusals."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Al Gibran" }]
+dependencies = []
+
+[project.scripts]
+pasalkerja = "pasalkerja.cli:main"
+
+[dependency-groups]
+dev = ["mypy==2.5.0", "pytest==9.2.0", "ruff==0.17.8"]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.mypy]
+files = ["src", "tests"]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
