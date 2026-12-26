@@ -87,7 +87,7 @@ On 4 CPU cores, a search takes about 60 ms after loading. Turning all passages i
 - The date must be given with `--date`. Search does not read it from the question.
 - A rule from Regulation 35/2021 can rank above the new law. For `dev-019`, on dismissal at retirement age, it comes first although Law 27/2026 has its own article. The note warns about this, but does not decide which one applies.
 - The older the date, the less is covered: ministerial decrees and regulations before 2021 are not included.
-- Search always returns five articles, also for questions the law does not cover. Refusals come in stage 5.
+- Search always returns five articles, also for questions the law does not cover. The step that [writes the answer](ANSWERS.md) decides whether to refuse.
 
 ## Repeat the comparison
 

@@ -1,8 +1,8 @@
 # Progress
 
 - Tahap sekarang: 5
-- Status: dikerjakan
-- PR terakhir: peraturan lama dan tanggal kejadian (`phase-4/time-aware`)
+- Status: menunggu ACC hasil
+- PR terakhir: jawaban berkutipan dan penolakan (`phase-5/answers`)
 - Keputusan Al:
   - 26 Desember 2026: rencana dan hasil Tahap 0 disetujui, Tahap 1 dimulai.
   - `PLAN.md` masuk repo tanpa email, dengan koreksi dari PDF resmi.
@@ -17,10 +17,12 @@
   - Sebelum mulai tahap baru, hasil tahap sebelumnya dicek ulang dari salinan bersih.
 - Masalah terbuka:
   - Pada tingkat gratis, Google memakai isi pertanyaan untuk memperbaiki produknya. Demo publik harus memperingatkan pengguna agar tidak menulis data pribadi.
-  - Batas harian Gemini gratis tidak diumumkan resmi (laporan pihak ketiga: sekitar 500 permintaan per hari) dan bisa berubah.
-  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.3.0` sudah terbit; `v0.4.0` dan `v0.5.0` menunggu.
+  - Tingkat gratis dibatasi 15 permintaan per menit (dari pesan galat Google), dan kadang menolak karena sibuk. Batas harian tidak diumumkan resmi (laporan pihak ketiga: sekitar 500 permintaan) dan bisa berubah.
+  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.4.0` sudah terbit; `v0.5.0` menunggu.
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
-  - Recall@5 terbaik 88% (21 dari 24), tetapi rentangnya 69% sampai 96%, jadi target 85% belum terbukti tercapai. Rinciannya di `SEARCH.md`.
+  - Semua target tercapai pada 30 soal pengembangan, tetapi soalnya sedikit, jadi belum terbukti. Rinciannya di `ANSWERS.md`.
+  - Ambang skor tidak dipakai, karena skor soal sah dan jebakan bertumpang tindih. Model yang memutuskan, lalu kode memeriksa kutipannya.
+  - Jawaban `dev-022` kurang uang kompensasi, karena pasalnya tidak ditemukan pencarian.
   - Putusan MK atas UU 13/2003 sebelum 2020 belum dimuat. Kunci `locked-043` bersandar pada UU ini dan perlu dicek terhadap putusan itu sebelum Tahap 8.
   - Unduhan model lewat jalur `xet` diblokir jaringan sesi cloud. Pakai `HF_HUB_DISABLE_XET=1`.
-- Langkah berikutnya: Tahap 5: jawaban berkutipan dan penolakan. Al perlu menyetujui model bahasa, anggaran, dan kunci API.
+- Langkah berikutnya: Al memeriksa paparan Tahap 5. Setelah ACC: cek ulang, lalu Tahap 6 (layanan dan pemantauan).
