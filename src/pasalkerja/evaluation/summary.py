@@ -17,6 +17,7 @@ from pasalkerja.evaluation.questions import (
     TRAP_REASONS,
     Question,
     article_of,
+    check_lock,
     load_questions,
 )
 from pasalkerja.evaluation.score import TOP, Rate, Result, found_all, score
@@ -25,7 +26,8 @@ from pasalkerja.sources import load_sources
 
 RESULTS = EVAL_DIR / "results"
 PAGE_DATA = EVAL_DIR.parent / "web" / "src" / "evaluation.json"
-RUNS = ("answers.jsonl", "answers-repeat.jsonl")
+FINAL = "final-answers.jsonl"  # the locked questions, asked once
+DEVELOPMENT = "answers.jsonl"  # the weaker of the two runs
 # From section 5 of docs/PLAN.md. The last one is an upper limit.
 TARGETS = {
     "Recall@5": 0.85,
@@ -64,8 +66,13 @@ def problems(question: Question, row: dict[str, Any]) -> dict[str, Any]:
     return found
 
 
+def measure(questions: Sequence[Question], run: dict[str, dict[str, Any]]) -> dict[str, Rate]:
+    results = [Result(r["id"], r["retrieved"], r["cited"], r["refused"]) for r in run.values()]
+    return score(questions, results)
+
+
 def compare(questions: Sequence[Question]) -> list[dict[str, Any]]:
-    saved = json.loads((RESULTS / "search.json").read_text(encoding="utf-8"))
+    saved = json.loads((RESULTS / "final-search.json").read_text(encoding="utf-8"))
     methods = []
     for method, found in saved.items():
         hits = {q.id: found_all(q, found[q.id]) for q in questions}
@@ -85,32 +92,25 @@ def compare(questions: Sequence[Question]) -> list[dict[str, Any]]:
 
 
 def summary() -> dict[str, Any]:
-    questions = load_questions("dev")
-    names = {source.id: source.regulation for source in load_sources()}
-    runs = [read_run(name) for name in RUNS]
-    scores = [
-        score(
-            questions,
-            [Result(r["id"], r["retrieved"], r["cited"], r["refused"]) for r in run.values()],
-        )
-        for run in runs
-    ]
+    check_lock()
+    questions, development = load_questions("locked"), load_questions("dev")
+    run = read_run(FINAL)
+    final, before = measure(questions, run), measure(development, read_run(DEVELOPMENT))
     return {
         "day": TODAY,
-        "locked": len(load_questions("locked")),
-        "regulations": names,
+        "development": len(development),
+        "regulations": {source.id: source.regulation for source in load_sources()},
         "search": compare([question for question in questions if question.kind in TESTED]),
         "measures": [
             {
                 "name": name,
                 "target": target,
-                "runs": [rate(run[name]) for run in scores],
+                "final": rate(final[name]),
+                "development": rate(before[name]),
             }
             for name, target in TARGETS.items()
         ],
-        "median_seconds": [
-            round(median(row["seconds"] for row in run.values()), 1) for run in runs
-        ],
+        "median_seconds": round(median(row["seconds"] for row in run.values()), 1),
         "questions": [
             {
                 "id": question.id,
@@ -119,16 +119,11 @@ def summary() -> dict[str, Any]:
                 "date": question.date or TODAY,
                 "key": question.answer,
                 "trap": TRAP_REASONS.get(question.trap_reason or ""),
-                "runs": [
-                    {
-                        "text": run[question.id]["text"],
-                        "refused": run[question.id]["refused"],
-                        "cited": run[question.id]["cited"],
-                        "seconds": run[question.id]["seconds"],
-                        "problems": problems(question, run[question.id]),
-                    }
-                    for run in runs
-                ],
+                "text": run[question.id]["text"],
+                "refused": run[question.id]["refused"],
+                "cited": run[question.id]["cited"],
+                "seconds": run[question.id]["seconds"],
+                "problems": problems(question, run[question.id]),
             }
             for question in questions
         ],
