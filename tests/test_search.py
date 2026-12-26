@@ -189,3 +189,8 @@ def test_wrong_input_is_refused(
 def test_a_future_date_carries_a_warning(capsys: pytest.CaptureFixture[str]) -> None:
     main(["search", "upah", "--date", "2999-01-01"])
     assert capsys.readouterr().out.startswith("Tanggalnya belum tiba.")
+
+
+def test_a_law_without_an_end_holds_on_the_last_possible_day() -> None:
+    record = next(r for r in load_records("uu-27-2026") if r.effective_to is None)
+    assert in_force(record, "9999-12-31")
