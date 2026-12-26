@@ -28,7 +28,7 @@ class Hit:
 
 
 def in_force(record: Record, day: str | None) -> bool:
-    return day is None or record.effective_from <= day <= (record.effective_to or "9999")
+    return day is None or record.effective_from <= day <= (record.effective_to or "9999-12-31")
 
 
 def notes_on(record: Record, day: str | None) -> list[str]:

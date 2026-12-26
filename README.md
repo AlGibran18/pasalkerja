@@ -10,6 +10,8 @@ PasalKerja answers questions about Indonesian labor law. It finds the relevant a
 
 > **This is an information tool, not legal advice.** Check the official text or ask a professional before you act on it.
 
+**[Open the demo](https://algibran18.github.io/pasalkerja/)**: 19 questions with stored answers for five periods of the law, without an account. To ask your own question, [run it yourself](#quick-start).
+
 ![The page with a question, a timeline of the laws, the answer, and the marked lines in the official PDF](docs/images/ask.png)
 
 ## The problem

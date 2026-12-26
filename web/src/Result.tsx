@@ -1,9 +1,11 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import type { Answer } from "./api";
+import type { Answer, Reviewed } from "./api";
 import { longDate } from "./dates";
+import { DEMO } from "./demo";
 import { place } from "./laws";
 import { Source } from "./Source";
 
+const STORED = DEMO ? ". Jawaban tersimpan" : ". Contoh jawaban tersimpan";
 const STEPS = ["Mencari pasal yang berlaku", "Menulis jawaban", "Mencocokkan kutipan"];
 
 /** The steps are timed by the usual pace. The API does not report its progress. */
@@ -28,6 +30,15 @@ export function Waiting() {
           </li>
         ))}
       </ol>
+    </div>
+  );
+}
+
+export function Missing({ message }: { message: string }) {
+  return (
+    <div role="status">
+      <p className="caption">Belum ada jawaban</p>
+      <h2 className="answer">{message}</h2>
     </div>
   );
 }
@@ -68,7 +79,7 @@ export function Checked({ answer }: { answer: Answer }) {
   );
 }
 
-type Props = { answer: Answer; stored: boolean; children?: ReactNode };
+type Props = { answer: Reviewed; stored: boolean; children?: ReactNode };
 
 /** The answer on the left, and the law it rests on beside it. */
 export function Result({ answer, stored, children }: Props) {
@@ -87,8 +98,9 @@ export function Result({ answer, stored, children }: Props) {
           {answer.refused
             ? `Tidak ada dasar yang cukup pada ${longDate(answer.date)}`
             : `Menurut aturan pada ${longDate(answer.date)}`}
-          {stored && ". Contoh jawaban tersimpan"}
+          {stored && STORED}
         </p>
+        {answer.warning && <p className="warning">{answer.warning}</p>}
         <h2 className={answer.text.length > 150 ? "answer long" : "answer"}>{answer.text}</h2>
         {answer.refused ? (
           <p className="aside">
@@ -126,7 +138,7 @@ export function Result({ answer, stored, children }: Props) {
 }
 
 /** One of two answers that stand side by side. */
-export function Half({ answer, stored = false }: { answer: Answer; stored?: boolean }) {
+export function Half({ answer, stored = false }: { answer: Reviewed; stored?: boolean }) {
   return (
     <article className="half">
       <header>
@@ -135,9 +147,10 @@ export function Half({ answer, stored = false }: { answer: Answer; stored?: bool
           {answer.refused
             ? "Tidak ada dasar yang cukup"
             : [...new Set(answer.citations.map(place))].join(", ")}
-          {stored && ". Contoh jawaban tersimpan"}
+          {stored && STORED}
         </p>
       </header>
+      {answer.warning && <p className="warning">{answer.warning}</p>}
       <h3 className={answer.text.length > 150 ? "answer long" : "answer"}>{answer.text}</h3>
       <div>
         {answer.citations.map((citation) => (

@@ -4,6 +4,7 @@ import { AskError, ask, type Reply } from "./api";
 export type Asked = { question: string; date: string; ongoing: boolean };
 export type State =
   | { status: "empty" }
+  | { status: "missing"; message: string }
   | { status: "loading"; asked: Asked }
   | { status: "failed"; asked: Asked; message: string }
   | { status: "done"; asked: Asked; reply: Reply; stored: boolean };

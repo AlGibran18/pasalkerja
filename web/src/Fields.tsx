@@ -1,5 +1,6 @@
 import { type FormEvent, type ReactNode, useId, useState } from "react";
 import { isDay, longDate } from "./dates";
+import { ENTRIES } from "./demo";
 import type { EXAMPLES } from "./examples";
 
 export const isQuestion = (text: string) => /[\p{L}\p{N}]/u.test(text);
@@ -105,6 +106,78 @@ export function DateField(props: {
       />
       {/* Browsers write 03/10 as 3 October or as 10 March, depending on their language. */}
       <p id={`${id}-long`}>{isDay(props.value) ? longDate(props.value) : "Belum diisi"}</p>
+    </div>
+  );
+}
+
+const SHORTCUTS = 5;
+const RUN_IT = "https://github.com/AlGibran18/pasalkerja#quick-start";
+
+/** In the demo a question is chosen, not typed. Its answer follows at once. */
+export function QuestionPicker(props: {
+  question: string;
+  onQuestion: (question: string) => void;
+  children: ReactNode;
+}) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const choose = (question: string) => {
+    setOpen(false);
+    props.onQuestion(question);
+  };
+  return (
+    <div className="band">
+      <div className="ask">
+        <div>
+          <p className="label">Pertanyaan</p>
+          <p className="chosen" aria-live="polite">
+            {props.question}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="main"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Tutup daftar" : "Ganti pertanyaan"}
+        </button>
+      </div>
+      <ul className="choices" id={id} hidden={!open}>
+        {ENTRIES.map(({ question }) => (
+          <li key={question}>
+            <button
+              type="button"
+              aria-pressed={question === props.question}
+              onClick={() => choose(question)}
+            >
+              {question}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="examples">
+        <span id={`${id}-examples`}>Contoh:</span>
+        <ul aria-labelledby={`${id}-examples`}>
+          {ENTRIES.slice(0, SHORTCUTS).map(({ label, question }) => (
+            <li key={label}>
+              <button
+                type="button"
+                aria-pressed={question === props.question}
+                onClick={() => choose(question)}
+              >
+                {label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className="demo">
+        Demo ini berisi {ENTRIES.length} pertanyaan dengan jawaban yang sudah disimpan. Untuk
+        bertanya bebas, <a href={RUN_IT}>jalankan programnya sendiri</a>.
+      </p>
+      {props.children}
     </div>
   );
 }

@@ -109,6 +109,10 @@ nav a[aria-current] {
 label {
   font-weight: 500;
 }
+.label {
+  font-weight: 500;
+}
+.chosen,
 textarea {
   display: block;
   width: 100%;
@@ -142,6 +146,34 @@ textarea::placeholder {
 }
 .main:hover {
   background: #3a3a38;
+}
+.choices {
+  columns: 2;
+  column-gap: 48px;
+  padding: 14px 0 6px;
+}
+.choices[hidden] {
+  display: none;
+}
+.choices li {
+  break-inside: avoid;
+}
+.choices button {
+  width: 100%;
+  padding: 10px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  text-align: left;
+  font-weight: 500;
+}
+.choices button:hover,
+.choices button[aria-pressed="true"] {
+  font-weight: 700;
+}
+.demo {
+  margin-bottom: 20px;
+  font-size: 15px;
 }
 .problem {
   font-weight: 700;
@@ -541,6 +573,13 @@ mark {
 }
 
 /* Two answers side by side */
+.warning {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
 .note {
   grid-column: 1 / -1;
   padding: 24px var(--side);
@@ -897,6 +936,9 @@ footer p {
   nav {
     gap: 18px;
     font-size: 15px;
+  }
+  .choices {
+    columns: 1;
   }
   .row {
     grid-template-columns: minmax(0, 1fr);

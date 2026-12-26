@@ -3,9 +3,11 @@ import { AboutPage } from "./AboutPage";
 import { AskPage } from "./AskPage";
 import { ComparePage } from "./ComparePage";
 import { today } from "./dates";
+import { DEMO } from "./demo";
 import { EvaluationPage } from "./EvaluationPage";
 import { EXAMPLES, storedAnswer } from "./examples";
 import { NEW_LAW } from "./laws";
+import { address, currentPath } from "./paths";
 import { useAnswer } from "./useAnswer";
 
 export type Draft = {
@@ -27,7 +29,7 @@ const stored = (answer: typeof OLD) =>
   EXAMPLE && answer ? storedAnswer(EXAMPLE.question, answer) : ({ status: "empty" } as const);
 
 export function App() {
-  const [path, setPath] = useState(window.location.pathname);
+  const [path, setPath] = useState(currentPath());
   const [draft, setDraft] = useState<Draft>({
     question: EXAMPLE?.question ?? "",
     date: OLD?.date ?? today(),
@@ -41,7 +43,7 @@ export function App() {
   const change = (part: Partial<Draft>) => setDraft((old) => ({ ...old, ...part }));
 
   useEffect(() => {
-    const follow = () => setPath(window.location.pathname);
+    const follow = () => setPath(currentPath());
     window.addEventListener("popstate", follow);
     return () => window.removeEventListener("popstate", follow);
   }, []);
@@ -52,7 +54,7 @@ export function App() {
   }, [page]);
 
   const go = (next: string) => {
-    window.history.pushState(null, "", next);
+    window.history.pushState(null, "", address(next));
     setPath(next);
     window.scrollTo(0, 0);
   };
@@ -64,6 +66,13 @@ export function App() {
 
   /** Bring the answer on the page along, and ask only for the other date. */
   const compare = () => {
+    if (DEMO) {
+      const { date } = draft;
+      const old = date < NEW_LAW.from;
+      change({ pair: old ? [date, today()] : [draft.pair[0], date] });
+      go("/bandingkan");
+      return;
+    }
     const { state } = answer;
     if (state.status === "done" && state.reply.answers.length === 1) {
       const { question, date } = state.asked;
@@ -83,14 +92,14 @@ export function App() {
   return (
     <>
       <header className="top">
-        <a href="/" className="name" onClick={(event) => follow(event, "/")}>
+        <a href={address("/")} className="name" onClick={(event) => follow(event, "/")}>
           PasalKerja
         </a>
         <nav aria-label="Halaman">
           {PAGES.map((entry) => (
             <a
               key={entry.path}
-              href={entry.path}
+              href={address(entry.path)}
               aria-current={entry === page ? "page" : undefined}
               onClick={(event) => follow(event, entry.path)}
             >
@@ -109,8 +118,10 @@ export function App() {
       )}
       <footer>
         <p>
-          Alat informasi, bukan nasihat hukum. Pertanyaan dikirim ke Google dan dipakai untuk
-          memperbaiki produknya, jadi jangan menulis nama atau data pribadi.
+          Alat informasi, bukan nasihat hukum.{" "}
+          {DEMO
+            ? "Demo ini tidak mengirim atau menyimpan apa pun yang kamu pilih."
+            : "Pertanyaan dikirim ke Google dan dipakai untuk memperbaiki produknya, jadi jangan menulis nama atau data pribadi."}
         </p>
         <a href="https://github.com/AlGibran18/pasalkerja">Kode sumber</a>
       </footer>
