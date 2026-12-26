@@ -7,7 +7,12 @@ requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Al Gibran" }]
-dependencies = []
+dependencies = [
+    "huggingface-hub>=2.8,<3",
+    "numpy>=2.5,<3",
+    "onnxruntime>=1.32,<2",
+    "tokenizers>=1.0.1,<2",
+]
 
 [project.scripts]
 pasalkerja = "pasalkerja.cli:main"
@@ -34,6 +39,10 @@ strict = true
 [[tool.mypy.overrides]]
 module = "pymupdf"
 follow_imports = "skip"
+
+[[tool.mypy.overrides]]
+module = "onnxruntime"
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
