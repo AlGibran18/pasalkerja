@@ -18,6 +18,7 @@ DOCUMENTS = (
     "docs/DATA_QUALITY.md",
     "docs/SEARCH.md",
     "docs/ANSWERS.md",
+    "docs/SERVICE.md",
     "eval/README.md",
 )
 

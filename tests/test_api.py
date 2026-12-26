@@ -1,0 +1,161 @@
+import json
+import logging
+from collections.abc import Iterator
+from typing import Any
+
+import pytest
+from fastapi.testclient import TestClient
+from prometheus_client import REGISTRY
+from test_answer import DAY, LIMIT, QUOTE, Script
+
+from pasalkerja.answer.answer import MAX_QUESTION, Answerer
+from pasalkerja.answer.llm import LLMError
+from pasalkerja.api import MINUTE_LIMIT, VISITOR_LIMIT, Limiter, Limits, create_app
+from pasalkerja.search.engine import SearchEngine
+
+QUESTION = "Kontrak paling lama berapa tahun?"
+BODY = {"question": QUESTION, "date": DAY}
+
+
+class Clock:
+    now = 0.0
+
+    def __call__(self) -> float:
+        return self.now
+
+
+@pytest.fixture(scope="module")
+def engine() -> SearchEngine:
+    return SearchEngine()
+
+
+@pytest.fixture
+def script() -> Script:
+    return Script(citations=[{"id": LIMIT, "quote": QUOTE}])
+
+
+@pytest.fixture
+def clock() -> Clock:
+    return Clock()
+
+
+@pytest.fixture
+def client(engine: SearchEngine, script: Script, clock: Clock) -> Iterator[TestClient]:
+    with TestClient(create_app(lambda: Answerer(engine, script), Limits(clock))) as client:
+        yield client
+
+
+def count(name: str, **labels: str) -> float:
+    return REGISTRY.get_sample_value(name, labels) or 0
+
+
+def test_an_answer_carries_its_source(client: TestClient) -> None:
+    before = count("pasalkerja_answers_total", outcome="answered")
+    response = client.post("/ask", json=BODY)
+    assert response.status_code == 200
+    reply = response.json()
+    assert reply["disclaimer"] == "Ini alat informasi, bukan nasihat hukum."
+    [answer] = reply["answers"]
+    assert (answer["date"], answer["refused"], answer["text"]) == (DAY, False, "Dua tahun.")
+    [citation] = answer["citations"]
+    assert citation["id"] == LIMIT
+    assert (citation["article"], citation["paragraph"], citation["page"]) == ("82", 2, 37)
+    assert QUOTE in citation["text"]
+    assert count("pasalkerja_answers_total", outcome="answered") == before + 1
+
+
+def test_a_running_contract_gets_both_rules(client: TestClient) -> None:
+    body = {"question": QUESTION, "date": "2025-03-03", "ongoing": True}
+    reply = client.post("/ask", json=body).json()
+    assert reply["note"].startswith("Belum pasti")
+    assert len(reply["answers"]) == 2
+
+
+def test_a_held_answer_is_counted_apart(client: TestClient, script: Script) -> None:
+    script.data["citations"] = [{"id": "karangan pengguna", "quote": QUOTE}]
+    before = count("pasalkerja_answers_total", outcome="held")
+    [answer] = client.post("/ask", json=BODY).json()["answers"]
+    assert answer["refused"]
+    assert answer["text"].startswith("Jawaban ditahan")
+    assert count("pasalkerja_answers_total", outcome="held") == before + 1
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {},
+        {"question": " ?! "},
+        {"question": "a" * (MAX_QUESTION + 1)},
+        {"question": QUESTION, "date": "2025-02-30"},
+        {"question": QUESTION, "date": 5},
+        {"question": QUESTION, "ongoing": True},
+        {"question": QUESTION, "tanggal": DAY},
+    ],
+)
+def test_wrong_requests_never_reach_the_model(
+    client: TestClient, script: Script, body: dict[str, Any]
+) -> None:
+    assert client.post("/ask", json=body).status_code == 422
+    assert script.messages == []
+
+
+def test_the_log_and_metrics_hold_nothing_personal(
+    client: TestClient, script: Script, caplog: pytest.LogCaptureFixture
+) -> None:
+    secret = "Namaku Rahasia Sekali, 08123456789"
+    script.data["answer"] = secret
+    script.data["citations"] = [{"id": secret, "quote": secret}]
+    with caplog.at_level(logging.DEBUG, logger="pasalkerja.api"):
+        client.post("/ask", json={"question": secret, "date": DAY})
+    entries = [json.loads(line) for line in caplog.messages if line.startswith("{")]
+    assert [entry["outcome"] for entry in entries] == ["held"]
+    everything = caplog.text + client.get("/metrics").text
+    assert not [word for word in ("Rahasia", "08123", "testclient") if word in everything]
+
+
+def test_a_visitor_waits_after_too_many_questions(client: TestClient, clock: Clock) -> None:
+    limit, period = VISITOR_LIMIT
+    codes = [client.post("/ask", json=BODY).status_code for _ in range(limit + 1)]
+    assert codes == [200] * limit + [429]
+    response = client.post("/ask", json=BODY)
+    assert int(response.headers["Retry-After"]) == period + 1
+    clock.now = period
+    assert client.post("/ask", json=BODY).status_code == 200
+
+
+def test_all_visitors_share_the_quota_of_the_model() -> None:
+    limits = Limits(Clock())
+    assert [limits.take(f"visitor {n}", 1) for n in range(MINUTE_LIMIT[0])] == [None] * 7
+    blocked = limits.take("another visitor", 1)
+    assert blocked is not None and blocked[0] == "minute"
+
+
+def test_the_wait_is_long_enough_for_two_answers() -> None:
+    clock = Clock()
+    limiter = Limiter(3, 60, clock)
+    for clock.now in (0, 10, 20):
+        limiter.spend("a", 1)
+    assert limiter.wait("a", 1) == 40
+    assert limiter.wait("a", 2) == 50
+    clock.now = 100
+    assert limiter.wait("a", 3) == 0
+    assert limiter.used == {}  # old addresses are forgotten
+
+
+def test_a_failing_model_gives_a_plain_message(
+    client: TestClient, script: Script, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def fail(*_: object) -> None:
+        raise LLMError("the model answered with HTTP 503")
+
+    monkeypatch.setattr(script, "ask", fail)
+    before = count("pasalkerja_answers_total", outcome="error")
+    response = client.post("/ask", json=BODY)
+    assert (response.status_code, response.json()["detail"][:12]) == (503, "Model sedang")
+    assert count("pasalkerja_answers_total", outcome="error") == before + 1
+
+
+def test_the_service_starts_without_a_key() -> None:
+    with TestClient(create_app(lambda: None)) as client:
+        assert client.get("/health").json()["can_answer"] is False
+        assert client.post("/ask", json=BODY).status_code == 503
