@@ -28,9 +28,11 @@ The rise from 83% in version 0.4.0 comes from adding the six time-aware question
 | | Without the date | With the date |
 | --- | ---: | ---: |
 | Questions with every needed article in the first five | 21/24 | 21/24 |
-| Questions whose first result was not in force on the date | 10/24 | 0/24 |
+| Questions whose first result was not in force on the date | 7 to 10 of 24 | 0/24 |
 
-The date does not find more articles. It removes outdated ones, which would otherwise come first in ten questions.
+The date does not find more articles. It removes outdated ones, which would otherwise come first in seven to ten questions.
+
+That count depends on the processor. The 8-bit model rounds differently on different machines, and versions of an article that are nearly the same can then swap places. Two CI machines gave 10 and 7. The Recall@5 figures were the same on both.
 
 Some results carry a note:
 
@@ -85,7 +87,7 @@ On 4 CPU cores, a search takes about 60 ms after loading. Turning all passages i
 - The date must be given with `--date`. Search does not read it from the question.
 - A rule from Regulation 35/2021 can rank above the new law. For `dev-019`, on dismissal at retirement age, it comes first although Law 27/2026 has its own article. The note warns about this, but does not decide which one applies.
 - The older the date, the less is covered: ministerial decrees and regulations before 2021 are not included.
-- Search always returns five articles, also for questions the law does not cover. Refusals come in stage 5.
+- Search always returns five articles, also for questions the law does not cover. The step that [writes the answer](ANSWERS.md) decides whether to refuse.
 
 ## Repeat the comparison
 

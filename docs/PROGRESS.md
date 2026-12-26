@@ -1,8 +1,8 @@
 # Progress
 
-- Tahap sekarang: 4
-- Status: disetujui
-- PR terakhir: peraturan lama dan tanggal kejadian (`phase-4/time-aware`)
+- Tahap sekarang: 5
+- Status: menunggu ACC hasil
+- PR terakhir: jawaban berkutipan dan penolakan (`phase-5/answers`)
 - Keputusan Al:
   - 26 Desember 2026: rencana dan hasil Tahap 0 disetujui, Tahap 1 dimulai.
   - `PLAN.md` masuk repo tanpa email, dengan koreksi dari PDF resmi.
@@ -13,10 +13,16 @@
   - Sesi cloud memakai environment `pasalkerja` yang boleh mengunduh model dari Hugging Face.
   - Hasil Tahap 3 disetujui, Tahap 4 dimulai. Indeks disimpan di berkas, tanpa PostgreSQL.
   - Hasil Tahap 4 disetujui, Tahap 5 dimulai dengan usulan model bahasa dan anggaran.
+  - Anggaran proyek nol. Al menyerahkan pilihan model gratis ke Claude; dipakai Gemini 3.5 Flash-Lite.
+  - Sebelum mulai tahap baru, hasil tahap sebelumnya dicek ulang dari salinan bersih.
 - Masalah terbuka:
-  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.3.0` sudah terbit; `v0.4.0` dan `v0.5.0` menunggu.
+  - Pada tingkat gratis, Google memakai isi pertanyaan untuk memperbaiki produknya. Demo publik harus memperingatkan pengguna agar tidak menulis data pribadi.
+  - Tingkat gratis dibatasi 15 permintaan per menit (dari pesan galat Google), dan kadang menolak karena sibuk. Batas harian tidak diumumkan resmi (laporan pihak ketiga: sekitar 500 permintaan) dan bisa berubah.
+  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.5.0` sudah terbit.
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
-  - Recall@5 terbaik 88% (21 dari 24), tetapi rentangnya 69% sampai 96%, jadi target 85% belum terbukti tercapai. Rinciannya di `SEARCH.md`.
+  - Semua target tercapai pada 30 soal pengembangan, tetapi soalnya sedikit, jadi belum terbukti. Rinciannya di `ANSWERS.md`.
+  - Ambang skor tidak dipakai, karena skor soal sah dan jebakan bertumpang tindih. Model yang memutuskan, lalu kode memeriksa kutipannya.
+  - Jawaban `dev-022` kurang uang kompensasi pada dua kali percobaan: sekali pasalnya tidak ditemukan, sekali model melewatkannya.
   - Putusan MK atas UU 13/2003 sebelum 2020 belum dimuat. Kunci `locked-043` bersandar pada UU ini dan perlu dicek terhadap putusan itu sebelum Tahap 8.
   - Unduhan model lewat jalur `xet` diblokir jaringan sesi cloud. Pakai `HF_HUB_DISABLE_XET=1`.
-- Langkah berikutnya: Tahap 5: jawaban berkutipan dan penolakan. Al perlu menyetujui model bahasa, anggaran, dan kunci API.
+- Langkah berikutnya: Al memeriksa paparan Tahap 5. Setelah ACC: cek ulang, lalu Tahap 6 (layanan dan pemantauan).

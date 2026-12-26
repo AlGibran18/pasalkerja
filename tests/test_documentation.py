@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1]
+SKIPPED = ("git clone", "cd ", "uv run --env-file .env ")
 READMES = ("README.md", "README.id.md")
 DOCUMENTS = (
     *READMES,
@@ -16,6 +17,7 @@ DOCUMENTS = (
     "data/README.md",
     "docs/DATA_QUALITY.md",
     "docs/SEARCH.md",
+    "docs/ANSWERS.md",
     "eval/README.md",
 )
 
@@ -42,12 +44,12 @@ def test_both_readmes_give_the_same_commands() -> None:
 
 
 def test_ci_runs_every_readme_command() -> None:
-    """CI checks out the code itself, so cloning is the only step it skips."""
+    """CI checks out the code itself, and it has no key for the commands that need .env."""
     workflow = [
         line.strip().removeprefix("- run: ")
         for line in read(".github/workflows/ci.yml").splitlines()
     ]
-    steps = [line for line in commands("README.md") if not line.startswith(("git clone", "cd "))]
+    steps = [line for line in commands("README.md") if not line.startswith(SKIPPED)]
     assert steps
     assert [step for step in steps if step not in workflow] == []
 

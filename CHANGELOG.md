@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0
+
+Answers. PasalKerja now answers questions, or refuses and says why.
+
+- Add `pasalkerja ask`, which answers with quotes from the law and the page of the official PDF.
+- Hold back an answer when a quote is not in the cited paragraph.
+- Search with the question and with a version in legal terms.
+- Publish the answers to the 30 development questions and the results of ten attempts to mislead the model.
+- Refuse an empty question instead of returning unrelated articles.
+- Warn when `--date` lies in the future, and explain a wrong date.
+- Keep the saved index intact when a search is stopped while writing it.
+
 ## 0.5.0
 
 Search by date. PasalKerja still cannot answer questions.

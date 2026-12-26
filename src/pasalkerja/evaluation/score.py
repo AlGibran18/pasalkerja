@@ -120,7 +120,11 @@ def main() -> None:
     if options.locked:
         check_lock()
     text = options.results.read_text(encoding="utf-8")
-    results = [Result(**json.loads(line)) for line in text.splitlines()]
+    # A results file may hold more, such as the wording of the answer.
+    results = [
+        Result(row["id"], row["retrieved"], row["cited"], row["refused"])
+        for row in map(json.loads, text.splitlines())
+    ]
     print(report(load_questions("locked" if options.locked else "dev"), results))
 
 

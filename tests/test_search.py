@@ -167,8 +167,25 @@ def test_an_ongoing_contract_shows_both_rules(capsys: pytest.CaptureFixture[str]
     assert output.index("2025-07-01 ==") < output.index("UU 27/2026 Pasal")
 
 
-@pytest.mark.parametrize("arguments", [["--date", "2025-02-30"], ["--ongoing"]])
-def test_wrong_dates_are_refused(arguments: list[str]) -> None:
+@pytest.mark.parametrize(
+    ("arguments", "message"),
+    [
+        (["upah", "--date", "2025-02-30"], "is not a date"),
+        (["upah", "--ongoing"], "needs --date"),
+        (["", "--date", "2025-02-28"], "question is empty"),
+        ([" ?! "], "question is empty"),
+    ],
+)
+def test_wrong_input_is_refused(
+    arguments: list[str], message: str, capsys: pytest.CaptureFixture[str]
+) -> None:
     with pytest.raises(SystemExit) as stop:
-        main(["search", "upah", *arguments])
+        main(["search", *arguments])
     assert stop.value.code == 2
+    assert message in capsys.readouterr().err
+
+
+@pytest.mark.usefixtures("command")
+def test_a_future_date_carries_a_warning(capsys: pytest.CaptureFixture[str]) -> None:
+    main(["search", "upah", "--date", "2999-01-01"])
+    assert capsys.readouterr().out.startswith("Tanggalnya belum tiba.")

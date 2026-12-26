@@ -44,6 +44,7 @@ Siklus setiap tahap:
 3. **Kerjakan** sampai semua syarat lulus tahap itu terpenuhi.
 4. **Paparkan hasil** dengan format di bawah, sekaligus rencana tahap berikutnya.
 5. **Berhenti dan tunggu lagi.** Satu ACC berarti dua hal: PR tahap ini boleh di-merge, dan tahap berikutnya boleh dimulai.
+6. **Cek ulang sebelum mulai tahap baru.** Pasang proyek dari salinan bersih, jalankan semua tes, coba masukan yang aneh, dan baca ulang kodenya. Perbaiki yang salah dan laporkan ke Al sebelum menambah fitur.
 
 Bila Al meminta revisi, perbaiki lalu paparkan lagi. Jangan mengerjakan tahap berikutnya sambil menunggu.
 
@@ -64,7 +65,7 @@ Pakai bahasa yang mudah dipahami. Jelaskan istilah baru saat pertama kali muncul
 ACC tahap tidak mencakup hal berikut. Tanyakan secara terpisah:
 
 - Layanan berbayar atau yang meminta kartu kredit
-- Pilihan LLM dan anggaran bulanannya
+- Pilihan LLM dan anggaran bulanannya. Anggaran proyek ini nol, jadi hanya layanan gratis tanpa kartu kredit
 - Membuat akun, memasang kunci API, atau deploy ke publik
 - Menghapus data, menulis ulang riwayat Git, atau force push
 - Mengubah target, set uji, atau ruang lingkup yang sudah disetujui
@@ -186,7 +187,7 @@ flowchart LR
 | Kata kunci | BM25 |
 | Semantik | Model embedding multibahasa terbuka yang sanggup jalan di CPU |
 | Gabungan | Reciprocal Rank Fusion; tidak dipakai karena kalah dari semantik saja di Tahap 3 |
-| LLM | Lewat satu antarmuka agar mudah diganti; dipilih di Tahap 5 |
+| LLM | Gemini 3.5 Flash-Lite, tingkat gratis; lewat satu antarmuka agar mudah diganti |
 | API dan tampilan | FastAPI dan React |
 | Operasi | Docker Compose, GitHub Actions, Prometheus, Grafana |
 
