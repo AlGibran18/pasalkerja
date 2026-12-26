@@ -115,3 +115,10 @@ def test_contract_limits_read_from_the_official_pages() -> None:
     assert texts["uu-27-2026/pasal-311"].endswith("\ndicabut dan dinyatakan tidak berlaku.")
     assert "\ni. tanda tangan para pihak dalam PKWT." in texts["pp-35-2021/pasal-13"]
     assert "masa kerja/12 x 1 (satu) bulan Upah" in texts["pp-35-2021/pasal-16/ayat-1"]
+
+
+def test_no_stray_punctuation(records: list[Record]) -> None:
+    for record in records:
+        for text in (record.text, record.elucidation):
+            assert not re.search(r"\s[.,;:)]", text), record.id
+            assert text.count("(") == text.count(")"), record.id

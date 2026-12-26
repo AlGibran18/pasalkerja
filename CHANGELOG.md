@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+The question set. PasalKerja still cannot answer questions.
+
+- Add 116 questions with an answer key, 86 of them locked until the final evaluation, with their SHA-256 on record.
+- Add a scorer with 95% confidence intervals and a page for reviewing the key.
+- Repair two stray punctuation marks in Law 27/2026.
+
 ## 0.2.0
 
 The text of Law 27/2026 and Regulation 35/2021, one record per paragraph. PasalKerja still cannot answer questions.

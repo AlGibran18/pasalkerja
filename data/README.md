@@ -4,7 +4,7 @@
 
 Both PDFs are page scans with a hidden text layer. That layer has many reading errors, for example `2O2A` where the page shows 2023. The text therefore comes from a new OCR run, and the hidden layer only serves as a second reading to compare with.
 
-`ocr/` holds both readings of every page. [`corrections.json`](corrections.json) lists the errors that no rule can repair safely. Each entry was checked against the page image.
+`ocr/` holds both readings of every page. [`corrections.json`](corrections.json) lists the errors that no rule can repair safely. Each entry was checked against the page image. A `¶` in front of a line marks a sentence that closes a whole list.
 
 To repeat the OCR, install Tesseract with its Indonesian data and run:
 

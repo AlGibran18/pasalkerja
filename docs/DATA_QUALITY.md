@@ -23,6 +23,10 @@ The sample still found two layout errors, which were then repaired everywhere:
 - In Article 227, the sentence that closes the list was joined to its last item. This changes the legal meaning, so every list was checked and 17 places in Law 27/2026 and three in Regulation 35/2021 were corrected. One was Article 311, where "dicabut dan dinyatakan tidak berlaku" seemed to cover only item b.
 - In Article 21 of Regulation 35/2021, a space was missing after "(delapan)".
 
+The elucidation was sampled separately, from articles where it says more than "Cukup jelas". All 14 match the page images: Law 27/2026 Articles 9, 16, 19, 34, 70, 111, 129, 146, 157, 195 and Regulation 35/2021 Articles 10, 23, 42, 58.
+
+A later scan for stray punctuation found two more errors in Law 27/2026, a missing bracket in Article 121(3) and a dot in Article 156(1). Both are repaired, and a test now looks for such marks.
+
 ## Reading errors
 
 | Printed | Read as | Repaired by |
@@ -36,7 +40,7 @@ The sample still found two layout errors, which were then repaired everywhere:
 | (1), (6) | `(4)`, `(56)` | Correction, found by the order check |
 | masa kerja/12 x 1 bulan Upah | `masa kerja x 1 bulan Upah` and a stray `12` | Correction |
 
-[`corrections.json`](../data/corrections.json) holds 49 corrections: 29 reading errors and 20 closing sentences.
+[`corrections.json`](../data/corrections.json) holds 51 corrections: 31 reading errors and 20 closing sentences.
 
 ## Automatic checks
 
@@ -65,6 +69,5 @@ These run in CI:
 ## Known limits
 
 - Article and paragraph references have no spelled-out number. If both readings share an error there and the wrong target exists, no check notices it.
-- The elucidation went through the same cleaning, but the random sample covers only the law itself.
 - Separate sentences in the elucidation are not always kept as separate paragraphs.
 - Whether Regulation 35/2021 conflicts with Law 27/2026 is a legal question. The data marks the whole regulation as `conditional` and does not decide it per article.
