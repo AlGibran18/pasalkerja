@@ -8,7 +8,14 @@ import pytest
 
 ROOT = Path(__file__).parents[1]
 READMES = ("README.md", "README.id.md")
-DOCUMENTS = (*READMES, "CHANGELOG.md", "docs/PLAN.md", "docs/PROGRESS.md", "data/README.md")
+DOCUMENTS = (
+    *READMES,
+    "CHANGELOG.md",
+    "docs/PLAN.md",
+    "docs/PROGRESS.md",
+    "data/README.md",
+    "docs/DATA_QUALITY.md",
+)
 
 
 def read(path: str) -> str:

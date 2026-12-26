@@ -6,7 +6,7 @@
 
 PasalKerja akan menjawab pertanyaan tentang hukum ketenagakerjaan Indonesia. Sistem mencari pasal yang relevan, menjawab dengan kutipan pasal itu, dan menolak bila peraturan yang dimilikinya tidak mendukung jawaban.
 
-> **Status: baru fondasi.** Paket bisa dipasang dan pemeriksaannya berjalan, tetapi belum bisa menjawab pertanyaan. Repo ini belum berisi data hukum, pencarian, atau hasil evaluasi.
+> **Status: data siap, belum bisa menjawab.** Repo ini berisi naskah UU 27/2026 dan PP 35/2021 yang sudah dicocokkan dengan PDF resmi. Pencarian dan hasil evaluasi belum ada.
 
 > **Ini alat informasi, bukan nasihat hukum.** Periksa naskah resmi atau tanyakan kepada ahlinya sebelum mengambil keputusan.
 
@@ -67,8 +67,8 @@ uv run pytest
 | Tahap | Hasil | Status |
 | --- | --- | --- |
 | 0 | Fondasi proyek dan CI | Selesai |
-| 1 | UU 27/2026 dan PP 35/2021 dipecah per pasal dan dicocokkan dengan PDF resmi | Berikutnya |
-| 2 | 100 soal uji dengan kunci jawaban yang sudah diperiksa | Direncanakan |
+| 1 | UU 27/2026 dan PP 35/2021 dipecah per pasal dan dicocokkan dengan PDF resmi | [Selesai](docs/DATA_QUALITY.md) |
+| 2 | 100 soal uji dengan kunci jawaban yang sudah diperiksa | Berikutnya |
 | 3 | Perbandingan metode pencarian | Direncanakan |
 | 4 | Peraturan lama dan jawaban menurut tanggal | Direncanakan |
 | 5 | Jawaban berkutipan dan penolakan | Direncanakan |

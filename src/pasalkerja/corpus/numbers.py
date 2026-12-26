@@ -12,7 +12,7 @@ UNITS = {
     )
 }
 MULTIPLIERS = {"puluh": 10, "ratus": 100}
-SCALES = {"ribu": 1_000, "juta": 1_000_000, "miliar": 1_000_000_000}
+SCALES = {"ribu": 1_000, "juta": 1_000_000, "miliar": 10**9, "triliun": 10**12}
 
 SPELLED = re.compile(r"(?P<figure>\S+)\s\((?P<words>[a-z]+(?:\s[a-z]+)*)\)")
 
@@ -41,11 +41,12 @@ def number_conflicts(text: str) -> list[str]:
     conflicts = []
     for match in SPELLED.finditer(text):
         words = match["words"]
-        value = spelled_number(words.removesuffix(" persen").removesuffix(" rupiah"))
-        if value is None:
+        parts = words.removesuffix(" persen").removesuffix(" rupiah").split(" koma ")
+        values = [spelled_number(part) for part in parts]
+        if None in values:
             continue
         figure = match["figure"].removeprefix("Rp").removesuffix(",00").replace(".", "")
-        expected = f"{value}%" if words.endswith(" persen") else str(value)
+        expected = ",".join(map(str, values)) + ("%" if words.endswith(" persen") else "")
         if figure != expected:
             conflicts.append(match[0])
     return conflicts

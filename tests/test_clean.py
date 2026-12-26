@@ -22,6 +22,7 @@ SOURCE_IDS = [source.id for source in load_sources()]
     ("read", "printed"),
     [
         ("(l) Dalam hal", "(1) Dalam hal"),
+        ("b. 8 (delapan)jam", "b. 8 (delapan) jam"),
         ("(S5) Ketentuan", "(5) Ketentuan"),
         ("(4 Penentuan", "(4) Penentuan"),
         ("pada ayat (S5) dikenai", "pada ayat (5) dikenai"),

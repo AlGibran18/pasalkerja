@@ -1,10 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
+
+The text of Law 27/2026 and Regulation 35/2021, one record per paragraph. PasalKerja still cannot answer questions.
 
 - Add the official PDFs of Law 27/2026 and Regulation 35/2021 with their URL, download date, and SHA-256.
 - Read every page with OCR and repair reading errors with tested rules and a list of corrections checked against the page images.
 - Split both regulations into 938 records, one per paragraph, with their elucidation, dates, status, and PDF page.
+- Compare 25 random articles with the page images, repair closing sentences of lists, and publish the [data quality report](docs/DATA_QUALITY.md).
 
 ## 0.1.0
 

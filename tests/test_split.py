@@ -66,6 +66,12 @@ def test_list_items_and_compounds_are_joined_correctly() -> None:
     assert text == "peraturan perundang-undangan berupa:\na. satu;\nb. dua saja."
 
 
+def test_sentence_that_closes_a_list_gets_its_own_line() -> None:
+    assert join_lines(["berupa:", "a. satu; dan", "b. dua,", "¶ dicabut."]) == (
+        "berupa:\na. satu; dan\nb. dua,\ndicabut."
+    )
+
+
 def test_stored_records_match_the_code(source: Source, records: list[Record]) -> None:
     assert to_jsonl(build_records(source)) == to_jsonl(records)
 
@@ -106,4 +112,6 @@ def test_contract_limits_read_from_the_official_pages() -> None:
         "masing-masing perpanjangan paling lama 1 (satu) tahun."
     )
     assert texts["pp-35-2021/pasal-8/ayat-1"].endswith("paling lama 5 (lima) tahun.")
+    assert texts["uu-27-2026/pasal-311"].endswith("\ndicabut dan dinyatakan tidak berlaku.")
+    assert "\ni. tanda tangan para pihak dalam PKWT." in texts["pp-35-2021/pasal-13"]
     assert "masa kerja/12 x 1 (satu) bulan Upah" in texts["pp-35-2021/pasal-16/ayat-1"]
