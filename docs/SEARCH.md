@@ -28,9 +28,11 @@ The rise from 83% in version 0.4.0 comes from adding the six time-aware question
 | | Without the date | With the date |
 | --- | ---: | ---: |
 | Questions with every needed article in the first five | 21/24 | 21/24 |
-| Questions whose first result was not in force on the date | 10/24 | 0/24 |
+| Questions whose first result was not in force on the date | 7 to 10 of 24 | 0/24 |
 
-The date does not find more articles. It removes outdated ones, which would otherwise come first in ten questions.
+The date does not find more articles. It removes outdated ones, which would otherwise come first in seven to ten questions.
+
+That count depends on the processor. The 8-bit model rounds differently on different machines, and versions of an article that are nearly the same can then swap places. Two CI machines gave 10 and 7. The Recall@5 figures were the same on both.
 
 Some results carry a note:
 
