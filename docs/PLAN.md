@@ -119,7 +119,7 @@ Simpan di `~/.claude/settings.json`, atau gabungkan ke isi yang sudah ada. Di se
 | UU 6/2023 Cipta Kerja, Pasal 80 huruf a dan Pasal 81 dalam lampiran | Bagian ini dicabut (Pasal 311) | Tahap 4 |
 | PP 36/2021 Pengupahan, diubah PP 51/2023 dan PP 49/2025 | Perlu dicek | Setelah v1.0 |
 
-> **Baru sebagian yang diverifikasi.** Tanggal pengundangan serta Pasal 82 ayat (2), 300–309, 310, 311, dan 313 UU 27/2026 sudah dibaca dari PDF JDIH Kemnaker pada 26 Desember 2026. Status dan nomor pasal lainnya masih dari sumber sekunder. Cocokkan sisanya di Tahap 1, lalu perbaiki file ini bila ada yang keliru.
+> **Sudah diverifikasi ke naskah resmi** untuk UU 27/2026 dan PP 35/2021; hasilnya ada di [DATA_QUALITY.md](DATA_QUALITY.md). Status peraturan lain di tabel ini masih dari sumber sekunder dan diperiksa di Tahap 4.
 
 Tempat mencari naskah resmi:
 
@@ -141,7 +141,7 @@ Sumber sekunder yang sudah dibaca:
 
 - **Tanggal pengundangan.** Sudah dipastikan: 28 Oktober 2026 (PDF halaman 128).
 - **Lama PKWT.** Dulu paling lama 5 tahun termasuk perpanjangan (Pasal 8 PP 35/2021). Pasal 82 ayat (2) UU 27/2026 menetapkan 2 tahun, ditambah paling banyak dua perpanjangan yang masing-masing paling lama 1 tahun. Ini kandidat contoh utama untuk demo.
-- **Aturan peralihan.** Pasal 300 sampai 309. Sudah dibaca: tidak ada aturan khusus untuk PKWT yang sedang berjalan.
+- **Aturan peralihan.** Pasal 300 sampai 306 (Bab XXII), ditambah Pasal 307 sampai 309 di bab penutup. Sudah dibaca: tidak ada aturan khusus untuk PKWT yang sedang berjalan.
 
 ### Bentuk data
 
@@ -181,7 +181,7 @@ flowchart LR
 | Bagian | Pilihan awal |
 | --- | --- |
 | Bahasa | Python 3.12 |
-| Baca PDF | PyMuPDF; OCR hanya bila teks bawaannya buruk |
+| Baca PDF | Tesseract (OCR), karena teks bawaan PDF buruk; teks bawaan jadi pembanding lewat PyMuPDF |
 | Penyimpanan | PostgreSQL + pgvector |
 | Kata kunci | BM25 |
 | Semantik | Model embedding multibahasa terbuka yang sanggup jalan di CPU |
