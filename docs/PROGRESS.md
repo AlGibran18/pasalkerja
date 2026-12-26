@@ -1,7 +1,7 @@
 # Progress
 
-- Tahap sekarang: 4
-- Status: disetujui
+- Tahap sekarang: 5
+- Status: dikerjakan
 - PR terakhir: peraturan lama dan tanggal kejadian (`phase-4/time-aware`)
 - Keputusan Al:
   - 26 Desember 2026: rencana dan hasil Tahap 0 disetujui, Tahap 1 dimulai.
@@ -13,7 +13,11 @@
   - Sesi cloud memakai environment `pasalkerja` yang boleh mengunduh model dari Hugging Face.
   - Hasil Tahap 3 disetujui, Tahap 4 dimulai. Indeks disimpan di berkas, tanpa PostgreSQL.
   - Hasil Tahap 4 disetujui, Tahap 5 dimulai dengan usulan model bahasa dan anggaran.
+  - Anggaran proyek nol. Al menyerahkan pilihan model gratis ke Claude; dipakai Gemini 3.5 Flash-Lite.
+  - Sebelum mulai tahap baru, hasil tahap sebelumnya dicek ulang dari salinan bersih.
 - Masalah terbuka:
+  - Pada tingkat gratis, Google memakai isi pertanyaan untuk memperbaiki produknya. Demo publik harus memperingatkan pengguna agar tidak menulis data pribadi.
+  - Batas harian Gemini gratis tidak diumumkan resmi (laporan pihak ketiga: sekitar 500 permintaan per hari) dan bisa berubah.
   - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.3.0` sudah terbit; `v0.4.0` dan `v0.5.0` menunggu.
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
   - Recall@5 terbaik 88% (21 dari 24), tetapi rentangnya 69% sampai 96%, jadi target 85% belum terbukti tercapai. Rinciannya di `SEARCH.md`.
