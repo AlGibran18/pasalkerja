@@ -98,4 +98,4 @@ The picture shows 20 development questions, 6 of them traps, asked at a normal p
 | Waktu jawab | From request to answer, including the wait when Google is busy |
 | Harga tanpa tingkat gratis | What the tokens would cost. The real cost is $0 |
 
-Prometheus estimates the times from ranges, so they are approximate.
+Counts are exact. Times are estimated from ranges, so p95 in particular is approximate: with few answers it can be higher than the slowest one.

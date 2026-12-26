@@ -17,6 +17,7 @@ done
 grep --quiet '"1"\]' <<<"$up"
 
 fetch localhost:3000/api/dashboards/uid/pasalkerja | grep --quiet '"title":"PasalKerja"'
-fetch --json '{"queries":[{"refId":"A","datasource":{"uid":"prometheus"},"expr":"up","instant":true}],"from":"now-5m","to":"now"}' \
-  localhost:3000/api/ds/query | grep --quiet '"values"'
+# This also fails when Prometheus does not know "anchored", which the dashboard needs.
+fetch --json '{"queries":[{"refId":"A","datasource":{"uid":"prometheus"},"expr":"increase(pasalkerja_answers_total[5m] anchored)","instant":true}],"from":"now-5m","to":"now"}' \
+  localhost:3000/api/ds/query | grep --quiet '"outcome":"refused"'
 echo "The API, Prometheus, and Grafana work together."

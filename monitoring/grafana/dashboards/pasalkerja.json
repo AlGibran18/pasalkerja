@@ -32,7 +32,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "round(sum(increase(pasalkerja_answers_total[$__range])))",
+          "expr": "round(sum(increase(pasalkerja_answers_total[$__range] anchored)))",
           "legendFormat": "",
           "instant": true
         }
@@ -81,7 +81,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(increase(pasalkerja_answers_total{outcome=~\"refused|held\"}[$__range])) / (sum(increase(pasalkerja_answers_total{outcome!=\"error\"}[$__range])) > 0)",
+          "expr": "sum(increase(pasalkerja_answers_total{outcome=~\"refused|held\"}[$__range] anchored)) / (sum(increase(pasalkerja_answers_total{outcome!=\"error\"}[$__range] anchored)) > 0)",
           "legendFormat": "",
           "instant": true
         }
@@ -130,7 +130,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "histogram_quantile(0.5, sum by (le) (increase(pasalkerja_answer_seconds_bucket[$__range])))",
+          "expr": "histogram_quantile(0.5, sum by (le) (increase(pasalkerja_answer_seconds_bucket[$__range] anchored)))",
           "legendFormat": "",
           "instant": true
         }
@@ -179,7 +179,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(increase(pasalkerja_list_price_dollars_total[$__range]))",
+          "expr": "sum(increase(pasalkerja_list_price_dollars_total[$__range] anchored))",
           "legendFormat": "",
           "instant": true
         }
@@ -228,7 +228,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "round(sum(increase(pasalkerja_answers_total{outcome=\"answered\"}[$__interval])))",
+          "expr": "round(sum(increase(pasalkerja_answers_total{outcome=\"answered\"}[$__interval] anchored)))",
           "legendFormat": "Dijawab",
           "interval": "1m"
         },
@@ -238,7 +238,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "round(sum(increase(pasalkerja_answers_total{outcome=\"refused\"}[$__interval])))",
+          "expr": "round(sum(increase(pasalkerja_answers_total{outcome=\"refused\"}[$__interval] anchored)))",
           "legendFormat": "Ditolak",
           "interval": "1m"
         },
@@ -248,7 +248,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "round(sum(increase(pasalkerja_answers_total{outcome=\"held\"}[$__interval])))",
+          "expr": "round(sum(increase(pasalkerja_answers_total{outcome=\"held\"}[$__interval] anchored)))",
           "legendFormat": "Ditahan pemeriksa",
           "interval": "1m"
         },
@@ -258,7 +258,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "round(sum(increase(pasalkerja_answers_total{outcome=\"error\"}[$__interval])))",
+          "expr": "round(sum(increase(pasalkerja_answers_total{outcome=\"error\"}[$__interval] anchored)))",
           "legendFormat": "Model gagal",
           "interval": "1m"
         }
@@ -377,7 +377,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "histogram_quantile(0.5, sum by (le) (increase(pasalkerja_answer_seconds_bucket[5m])))",
+          "expr": "histogram_quantile(0.5, sum by (le) (increase(pasalkerja_answer_seconds_bucket[5m] anchored)))",
           "legendFormat": "Median"
         },
         {
@@ -386,7 +386,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "histogram_quantile(0.95, sum by (le) (increase(pasalkerja_answer_seconds_bucket[5m])))",
+          "expr": "histogram_quantile(0.95, sum by (le) (increase(pasalkerja_answer_seconds_bucket[5m] anchored)))",
           "legendFormat": "p95"
         }
       ],
@@ -468,7 +468,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "round(sum(increase(pasalkerja_tokens_total{direction=\"input\"}[$__interval])))",
+          "expr": "round(sum(increase(pasalkerja_tokens_total{direction=\"input\"}[$__interval] anchored)))",
           "legendFormat": "Masuk",
           "interval": "1m"
         },
@@ -478,7 +478,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "round(sum(increase(pasalkerja_tokens_total{direction=\"output\"}[$__interval])))",
+          "expr": "round(sum(increase(pasalkerja_tokens_total{direction=\"output\"}[$__interval] anchored)))",
           "legendFormat": "Keluar",
           "interval": "1m"
         }
@@ -568,7 +568,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "round(sum(increase(pasalkerja_limited_total{limit=\"visitor\"}[$__interval])))",
+          "expr": "round(sum(increase(pasalkerja_limited_total{limit=\"visitor\"}[$__interval] anchored)))",
           "legendFormat": "Per pengunjung",
           "interval": "1m"
         },
@@ -578,7 +578,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "round(sum(increase(pasalkerja_limited_total{limit=\"minute\"}[$__interval])))",
+          "expr": "round(sum(increase(pasalkerja_limited_total{limit=\"minute\"}[$__interval] anchored)))",
           "legendFormat": "Per menit",
           "interval": "1m"
         },
@@ -588,7 +588,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "round(sum(increase(pasalkerja_limited_total{limit=\"day\"}[$__interval])))",
+          "expr": "round(sum(increase(pasalkerja_limited_total{limit=\"day\"}[$__interval] anchored)))",
           "legendFormat": "Per hari",
           "interval": "1m"
         }
