@@ -111,7 +111,7 @@ uv run pytest
 | 4 | Older laws and search by date | [Done](docs/SEARCH.md) |
 | 5 | Cited answers and refusals | [Done](docs/ANSWERS.md) |
 | 6 | API and monitoring | [Done](docs/SERVICE.md) |
-| 7 | Web dashboard and public demo | In progress |
+| 7 | Web dashboard and public demo | [Done](https://algibran18.github.io/pasalkerja/) |
 | 8 | Final evaluation and version 1.0 | Planned |
 
 The [full plan](docs/PLAN.md) and the [progress notes](docs/PROGRESS.md) are in Indonesian. Released changes are in the [changelog](CHANGELOG.md).

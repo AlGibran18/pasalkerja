@@ -111,7 +111,7 @@ uv run pytest
 | 4 | Peraturan lama dan pencarian menurut tanggal | [Selesai](docs/SEARCH.md) |
 | 5 | Jawaban berkutipan dan penolakan | [Selesai](docs/ANSWERS.md) |
 | 6 | API dan pemantauan | [Selesai](docs/SERVICE.md) |
-| 7 | Dashboard web dan demo publik | Sedang dikerjakan |
+| 7 | Dashboard web dan demo publik | [Selesai](https://algibran18.github.io/pasalkerja/) |
 | 8 | Evaluasi akhir dan versi 1.0 | Direncanakan |
 
 Baca juga [rencana lengkap](docs/PLAN.md), [catatan kemajuan](docs/PROGRESS.md), dan [riwayat versi](CHANGELOG.md) (bahasa Inggris).
