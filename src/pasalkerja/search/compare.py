@@ -1,8 +1,6 @@
 """Compare the search methods on the development questions.
 
 uv run python -m pasalkerja.search.compare
-
-Time-aware questions are left out until stage 4, when search can use a date.
 """
 
 import argparse
@@ -10,10 +8,11 @@ import json
 
 from pasalkerja.evaluation.questions import EVAL_DIR, KINDS, Question, load_questions
 from pasalkerja.evaluation.score import TOP, Rate, found_all
-from pasalkerja.search.engine import DEFAULT_METHOD, METHODS, SearchEngine
+from pasalkerja.search.engine import DEFAULT_METHOD, METHODS, SearchEngine, in_force
 
 REPORT = EVAL_DIR / "results" / "search.json"
-TESTED = ("direct", "combined")
+TESTED = ("direct", "time", "combined")
+TODAY = "2026-12-26"  # the day the answer key was approved, so the result does not drift
 
 Found = dict[str, dict[str, list[str]]]
 
@@ -22,11 +21,21 @@ def run(engine: SearchEngine, questions: list[Question]) -> Found:
     """Return the ids of the top records per method and question."""
     return {
         method: {
-            question.id: [hit.record.id for hit in engine.search(question.question, method, TOP)]
+            question.id: [
+                hit.record.id
+                for hit in engine.search(question.question, question.date or TODAY, method, TOP)
+            ]
             for question in questions
         }
         for method in METHODS
     }
+
+
+def outdated(engine: SearchEngine, questions: list[Question]) -> int:
+    """Count the questions whose first result was not in force, when search ignores the date."""
+    first = [engine.search(question.question, None)[0].record for question in questions]
+    pairs = zip(first, questions, strict=True)
+    return sum(not in_force(record, question.date or TODAY) for record, question in pairs)
 
 
 def recall(questions: list[Question], found: dict[str, list[str]]) -> Rate:
@@ -55,8 +64,13 @@ def main() -> None:
     )
     options = parser.parse_args()
     questions = [question for question in load_questions("dev") if question.kind in TESTED]
-    results = run(SearchEngine(), questions)
+    engine = SearchEngine()
+    results = run(engine, questions)
     print(show(questions, results))
+    print(
+        f"\nWithout the date, the first result is not in force for {outdated(engine, questions)} "
+        f"of {len(questions)} questions."
+    )
     if options.check:
         saved = json.loads(REPORT.read_text(encoding="utf-8"))
         for method in METHODS:

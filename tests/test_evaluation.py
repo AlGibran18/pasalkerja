@@ -1,13 +1,12 @@
-import json
 import re
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
+from pasalkerja.corpus.build import load_records
 from pasalkerja.evaluation import questions as questions_module
 from pasalkerja.evaluation.questions import (
-    EVAL_DIR,
     TRAP_REASONS,
     Question,
     check_lock,
@@ -15,13 +14,11 @@ from pasalkerja.evaluation.questions import (
 )
 from pasalkerja.evaluation.review import build_page, load_law
 from pasalkerja.evaluation.score import Rate, Result, report, score
+from pasalkerja.search.engine import in_force
 from pasalkerja.sources import load_sources
 
 ALL = [*load_questions("dev"), *load_questions("locked")]
-PERIODS = {source.id: (source.effective_from, source.effective_to) for source in load_sources()} | {
-    item["id"].split("/")[0]: (item["effective_from"], item["effective_to"])
-    for item in map(json.loads, (EVAL_DIR / "older_laws.jsonl").read_text().splitlines())
-}
+RECORDS = {record.id: record for source in load_sources() for record in load_records(source.id)}
 
 
 def perfect(questions: list[Question]) -> list[Result]:
@@ -61,9 +58,7 @@ def test_the_key_is_complete(question: Question) -> None:
 )
 def test_the_law_applied_on_the_date_of_the_event(question: Question) -> None:
     assert question.date
-    for record in question.sources[0]:
-        start, end = PERIODS[record.split("/")[0]]
-        assert start <= question.date <= (end or "9999")
+    assert all(in_force(RECORDS[record], question.date) for record in question.sources[0])
 
 
 @pytest.mark.parametrize("question", [q for q in ALL if not q.is_trap], ids=lambda q: q.id)

@@ -12,7 +12,11 @@
     "effective_from": "2026-10-28",
     "effective_to": null,
     "status": "in_force",
-    "status_note": null
+    "status_note": null,
+    "text": "ocr",
+    "pages_read": null,
+    "amending_article": null,
+    "in_repository": true
   },
   {
     "id": "pp-35-2021",
@@ -27,6 +31,113 @@
     "effective_from": "2021-02-02",
     "effective_to": null,
     "status": "conditional",
-    "status_note": "Berlaku sepanjang tidak bertentangan dengan UU 27/2026 (Pasal 310 UU 27/2026)."
+    "status_note": "Berlaku sepanjang tidak bertentangan dengan UU 27/2026 (Pasal 310 UU 27/2026).",
+    "text": "ocr",
+    "pages_read": null,
+    "amending_article": null,
+    "in_repository": true
+  },
+  {
+    "id": "uu-13-2003",
+    "regulation": "UU 13/2003",
+    "title": "Ketenagakerjaan",
+    "file": "uu-13-2003.pdf",
+    "url": "https://jdih.kemnaker.go.id/asset/data_puu/2003uu013.pdf",
+    "downloaded_on": "2026-12-26",
+    "sha256": "dcc3a42ed0594497ccdb23b6d1e6d20b252995befc5dca1d503e290250ba0d6f",
+    "pages": 101,
+    "articles": 193,
+    "effective_from": "2003-03-25",
+    "effective_to": "2026-10-27",
+    "status": "replaced",
+    "status_note": "Dicabut oleh UU 27/2026 (Pasal 311).",
+    "text": "native",
+    "pages_read": null,
+    "amending_article": null,
+    "in_repository": true
+  },
+  {
+    "id": "uu-11-2020",
+    "regulation": "UU 11/2020",
+    "title": "Cipta Kerja",
+    "file": "uu-11-2020.pdf",
+    "url": "https://jdih.kemnaker.go.id/asset/data_puu/2020uuciptaker11.pdf",
+    "downloaded_on": "2026-12-26",
+    "sha256": "ac244beb94bcbedd9b93ec046aee4d21823a1f40f5d68d64f4958f648af17ba1",
+    "pages": 97,
+    "articles": 44,
+    "effective_from": "2020-11-02",
+    "effective_to": "2022-12-29",
+    "status": "replaced",
+    "status_note": "Digantikan oleh Perppu 2/2022.",
+    "text": "native",
+    "pages_read": [
+      [
+        5,
+        48
+      ],
+      [
+        73,
+        95
+      ]
+    ],
+    "amending_article": "81",
+    "in_repository": true
+  },
+  {
+    "id": "perppu-2-2022",
+    "regulation": "Perppu 2/2022",
+    "title": "Cipta Kerja",
+    "file": "perppu-2-2022.pdf",
+    "url": "https://jdih.kemnaker.go.id/asset/data_puu/2022Prppu02.pdf",
+    "downloaded_on": "2026-12-26",
+    "sha256": "386f6838053fe33f613dca5653195427da2cf742259d4202293419d8c8b328d7",
+    "pages": 1117,
+    "articles": 48,
+    "effective_from": "2022-12-30",
+    "effective_to": "2023-03-30",
+    "status": "replaced",
+    "status_note": "Ditetapkan menjadi undang-undang oleh UU 6/2023.",
+    "text": "ocr",
+    "pages_read": [
+      [
+        539,
+        569
+      ],
+      [
+        1007,
+        1025
+      ]
+    ],
+    "amending_article": "81",
+    "in_repository": false
+  },
+  {
+    "id": "uu-6-2023",
+    "regulation": "UU 6/2023",
+    "title": "Penetapan Perppu 2/2022 tentang Cipta Kerja menjadi Undang-Undang",
+    "file": "uu-6-2023.pdf",
+    "url": "https://jdih.kemnaker.go.id/asset/data_puu/2023UU06_Naker.pdf",
+    "downloaded_on": "2026-12-26",
+    "sha256": "e959ff5e9e0edfc7fc8aaec0db481398b48f8a5299917ad14a00dd79f5df6eb9",
+    "pages": 82,
+    "articles": 48,
+    "effective_from": "2023-03-31",
+    "effective_to": "2026-10-27",
+    "status": "replaced",
+    "status_note": "Pasal 81 lampirannya dicabut oleh UU 27/2026 (Pasal 311).",
+    "text": "ocr",
+    "pages_read": [
+      [
+        16,
+        46
+      ],
+      [
+        63,
+        80
+      ]
+    ],
+    "amending_article": "81",
+    "in_repository": true
   }
 ]

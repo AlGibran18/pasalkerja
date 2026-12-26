@@ -65,7 +65,10 @@ class SemanticIndex:
         if cache.exists():
             self.vectors: Vectors = np.load(cache)
         else:
-            self.vectors = self.encoder.encode(passages)
+            # Law 6/2023 repeats Perppu 2/2022, so many passages occur twice.
+            unique = list(dict.fromkeys(passages))
+            place = {text: index for index, text in enumerate(unique)}
+            self.vectors = self.encoder.encode(unique)[[place[text] for text in passages]]
             cache_dir.mkdir(parents=True, exist_ok=True)
             np.save(cache, self.vectors)
 

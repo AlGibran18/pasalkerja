@@ -45,7 +45,9 @@ def number_conflicts(text: str) -> list[str]:
         values = [spelled_number(part) for part in parts]
         if None in values:
             continue
-        figure = match["figure"].removeprefix("Rp").removesuffix(",00").replace(".", "")
+        # Law 13/2003 prints some amounts as "100.000.000.00".
+        figure = re.sub(r"(?<=\d{3})[,.]00\.?$", "", match["figure"].removeprefix("Rp"))
+        figure = figure.replace(".", "")
         expected = ",".join(map(str, values)) + ("%" if words.endswith(" persen") else "")
         if figure != expected:
             conflicts.append(match[0])

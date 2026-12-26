@@ -55,3 +55,4 @@ jobs:
       - run: uv sync --no-dev
       - run: uv run --no-dev python -m pasalkerja.search.compare --check
       - run: uv run pasalkerja search "Kalau mau resign, harus bilang berapa lama sebelumnya?"
+      - run: uv run pasalkerja search "Berapa lama maksimal kontrak kerja, termasuk perpanjangannya?" --date 2025-03-03

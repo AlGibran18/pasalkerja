@@ -119,7 +119,7 @@ Simpan di `~/.claude/settings.json`, atau gabungkan ke isi yang sudah ada. Di se
 | UU 6/2023 Cipta Kerja, Pasal 80 huruf a dan Pasal 81 dalam lampiran | Bagian ini dicabut (Pasal 311) | Tahap 4 |
 | PP 36/2021 Pengupahan, diubah PP 51/2023 dan PP 49/2025 | Perlu dicek | Setelah v1.0 |
 
-> **Sudah diverifikasi ke naskah resmi** untuk UU 27/2026 dan PP 35/2021; hasilnya ada di [DATA_QUALITY.md](DATA_QUALITY.md). Status peraturan lain di tabel ini masih dari sumber sekunder dan diperiksa di Tahap 4.
+> **Sudah diverifikasi ke naskah resmi** untuk UU 27/2026 dan PP 35/2021; hasilnya ada di [DATA_QUALITY.md](DATA_QUALITY.md). Masa berlaku UU 13/2003, UU 11/2020, Perppu 2/2022, dan UU 6/2023 juga sudah dicocokkan dengan PDF resminya di Tahap 4. Pasal 80 huruf a UU 6/2023 hanya menyebut UU yang diubah, jadi yang masuk data adalah Pasal 81. Status PP 36/2021 masih dari sumber sekunder.
 
 Tempat mencari naskah resmi:
 
