@@ -90,6 +90,8 @@ The log has one line per answer:
 
 ![Grafana dashboard with answers by outcome, refusal rate, response time, and price](images/grafana.png)
 
+The picture shows 20 development questions, 6 of them traps, asked at a normal pace, plus a burst to reach the limit.
+
 | Panel | Meaning |
 | --- | --- |
 | Tingkat penolakan | Refused by the model or held back by the citation check, out of all finished answers |
