@@ -14,8 +14,18 @@ MODEL = "gemini-3.5-flash-lite"
 KEY = "GEMINI_API_KEY"
 EFFORT = "medium"
 ATTEMPTS = 5
+TIMEOUT = 30  # seconds for one request
+PATIENCE = 60  # seconds after which no new attempt starts
 TOO_MANY = 429
 BUSY = {TOO_MANY, 500, 502, 503, 504}
+
+# What tokens would cost without the free tier, in dollars per million.
+INPUT_PRICE, OUTPUT_PRICE = 0.30, 2.50
+
+
+def price(input_tokens: float, output_tokens: float) -> float:
+    """Return what the tokens would cost without the free tier, in dollars."""
+    return (input_tokens * INPUT_PRICE + output_tokens * OUTPUT_PRICE) / 1_000_000
 
 
 class LLMError(Exception):
@@ -37,11 +47,11 @@ class LLM(Protocol):
 
 class Gemini:
     def __init__(self, client: httpx.Client | None = None, pause: float = 2) -> None:
-        key = os.environ.get(KEY)
+        key = os.environ.get(KEY, "").strip()
         if not key:
             raise LLMError(f"{KEY} is not set. The README explains how to get a free key.")
         self.headers = {"Authorization": f"Bearer {key}"}
-        self.client = client or httpx.Client(timeout=60)
+        self.client = client or httpx.Client(timeout=TIMEOUT)
         self.pause = pause
 
     def ask(self, instructions: str, message: str, schema: dict[str, Any]) -> Reply:
@@ -58,8 +68,9 @@ class Gemini:
                 "json_schema": {"name": "reply", "schema": schema, "strict": True},
             },
         }
-        reply, seconds = self.post(body)
+        response, seconds = self.post(body)
         try:
+            reply = response.json()
             data = json.loads(reply["choices"][0]["message"]["content"])
             usage = reply["usage"]
             if not isinstance(data, dict):
@@ -70,10 +81,12 @@ class Gemini:
             raise LLMError("the model did not return the requested JSON") from error
         return Reply(data, *tokens, seconds)
 
-    def post(self, body: dict[str, Any]) -> tuple[Any, float]:
+    def post(self, body: dict[str, Any]) -> tuple[httpx.Response, float]:
         """Return the reply and how long the successful request took."""
-        problem, wait = "", 0.0
+        problem, wait, begin = "", 0.0, time.perf_counter()
         for attempt in range(ATTEMPTS):
+            if time.perf_counter() - begin + wait > PATIENCE:
+                break
             time.sleep(wait)
             wait = self.pause * 2**attempt
             start = time.perf_counter()
@@ -83,7 +96,7 @@ class Gemini:
                 problem = f"no connection to the model ({type(error).__name__})"
                 continue
             if response.is_success:
-                return response.json(), time.perf_counter() - start
+                return response, time.perf_counter() - start
             problem = f"the model answered with HTTP {response.status_code}"
             if response.status_code not in BUSY:
                 break

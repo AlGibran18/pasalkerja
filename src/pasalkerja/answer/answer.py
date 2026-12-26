@@ -16,6 +16,7 @@ from pasalkerja.search.engine import Hit, SearchEngine, in_force, notes_on
 ARTICLES = 8  # how many articles the model may read
 MAX_QUESTION = 1000  # characters
 MIN_QUOTE = 3  # words
+HELD = "Jawaban ditahan karena kutipannya tidak cocok dengan naskah peraturan."
 NO_LAW = (
     "Tidak ada peraturan di sini yang berlaku pada tanggal itu. Yang tertua sejak 25 Maret 2003."
 )
@@ -94,6 +95,7 @@ class Answer:
     input_tokens: int
     output_tokens: int
     seconds: float  # spent by the model
+    problem: str = ""  # why the check held back an answer
 
 
 Evidence = dict[str, tuple[Record, list[str]]]
@@ -114,7 +116,7 @@ def check_citations(cited: Any, evidence: Evidence) -> list[Citation]:
             raise ValueError("malformed citation")
         place, quote = str(entry.get("id")), str(entry.get("quote"))
         if place not in evidence:
-            raise ValueError(f"{place} was not given to the model")
+            raise ValueError("a cited paragraph was not given to the model")
         record, notes = evidence[place]
         source = plain("\n".join([record.text, record.elucidation, *notes]))
         if len(plain(quote).split()) < MIN_QUOTE or f" {plain(quote)} " not in f" {source} ":
@@ -151,7 +153,7 @@ class Answerer:
             return Answer(day, True, NO_LAW, [], [], *spent)
         evidence = self.evidence(hits, day)
         reply = self.llm.ask(INSTRUCTIONS, message(question, day, evidence), ANSWER_SCHEMA)
-        refused, text, citations = self.judge(reply, evidence)
+        refused, text, citations, problem = self.judge(reply, evidence)
         return Answer(
             day,
             refused,
@@ -161,23 +163,20 @@ class Answerer:
             rewritten.input_tokens + reply.input_tokens,
             rewritten.output_tokens + reply.output_tokens,
             rewritten.seconds + reply.seconds,
+            problem,
         )
 
-    def judge(self, reply: Reply, evidence: Evidence) -> tuple[bool, str, list[Citation]]:
+    def judge(self, reply: Reply, evidence: Evidence) -> tuple[bool, str, list[Citation], str]:
         data = reply.data
         if data.get("answerable") is not True:
-            return True, str(data.get("reason") or "Peraturan yang ada tidak menjawabnya."), []
+            return True, str(data.get("reason") or "Peraturan yang ada tidak menjawabnya."), [], ""
         text = str(data.get("answer") or "").strip()
         try:
             if not text:
                 raise ValueError("empty answer")
-            return False, text, check_citations(data.get("citations"), evidence)
+            return False, text, check_citations(data.get("citations"), evidence), ""
         except ValueError as problem:
-            return (
-                True,
-                f"Jawaban ditahan karena kutipannya tidak lolos pemeriksaan ({problem}).",
-                [],
-            )
+            return True, HELD, [], str(problem)
 
 
 def message(question: str, day: str, evidence: Evidence) -> str:

@@ -2,44 +2,30 @@
 
 import argparse
 from collections.abc import Sequence
-from datetime import date
 from typing import TYPE_CHECKING
 
 from pasalkerja import __version__
+from pasalkerja.dates import days_to_show, valid_day
 
 if TYPE_CHECKING:
     from pasalkerja.corpus.build import Record
 
 DISCLAIMER = "PasalKerja is an information tool, not legal advice."
-UNCERTAIN = (
-    "Belum pasti: kejadiannya dimulai sebelum UU 27/2026 berlaku dan masih berjalan. "
-    "UU 27/2026 tidak mengatur peralihannya, jadi kedua aturan ditampilkan."
-)
 NOTHING = "Tidak ada. Peraturan tertua di sini adalah UU 13/2003, sejak 25 Maret 2003."
 
 
-def valid_day(text: str) -> str:
+def day_argument(text: str) -> str:
     try:
-        return date.fromisoformat(text).isoformat()
-    except ValueError:
-        message = f"{text!r} is not a date like 2025-03-31"
-        raise argparse.ArgumentTypeError(message) from None
+        return valid_day(text)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(str(error)) from None
 
 
-def days_to_show(day: str | None, ongoing: bool) -> list[str]:
-    """Return the dates whose rules matter, and tell the reader why."""
-    from pasalkerja.search.engine import NEW_LAW_FROM  # slow to import
-
-    today = date.today().isoformat()
-    if day is None:
-        print(f"Tanpa tanggal kejadian, dipakai aturan hari ini ({today}).\n")
-        return [today]
-    if day > today:
-        print("Tanggalnya belum tiba. Aturan di bawah masih bisa berubah sebelum hari itu.\n")
-    elif ongoing and day < NEW_LAW_FROM <= today:
-        print(f"{UNCERTAIN}\n")
-        return [day, today]
-    return [day]
+def choose_days(day: str | None, ongoing: bool) -> list[str]:
+    days, note = days_to_show(day, ongoing)
+    if note:
+        print(f"{note}\n")
+    return days
 
 
 def place_of(record: "Record") -> str:
@@ -56,7 +42,7 @@ def show_notes(notes: list[str]) -> str:
 def search(question: str, day: str | None, ongoing: bool) -> None:
     from pasalkerja.search.engine import SearchEngine
 
-    days = days_to_show(day, ongoing)
+    days = choose_days(day, ongoing)
     engine = SearchEngine()
     for shown in days:
         hits = engine.search(question, shown)
@@ -75,7 +61,7 @@ def ask(question: str, day: str | None, ongoing: bool) -> None:
 
     try:
         model = Gemini()
-        days = days_to_show(day, ongoing)
+        days = choose_days(day, ongoing)
         answerer = Answerer(SearchEngine(), model)
         for shown in days:
             answer = answerer.answer(question, shown)
@@ -93,7 +79,7 @@ def add_question(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("question")
     parser.add_argument(
         "--date",
-        type=valid_day,
+        type=day_argument,
         metavar="YYYY-MM-DD",
         help="day of the event, such as the day a contract was made; today when left out",
     )
@@ -114,11 +100,19 @@ def main(argv: Sequence[str] | None = None) -> None:
     commands = parser.add_subparsers(dest="command")
     find = commands.add_parser("search", help="show the five articles closest to a question")
     reply = commands.add_parser("ask", help="answer a question with quotes from the law")
+    web = commands.add_parser("serve", help="start the web API")
+    web.add_argument("--host", default="127.0.0.1")
+    web.add_argument("--port", type=int, default=8000)
     add_question(find)
     add_question(reply)
     options = parser.parse_args(argv)
     if options.command is None:
         parser.print_help()
+        return
+    if options.command == "serve":
+        from pasalkerja.api import serve
+
+        serve(options.host, options.port)
         return
     chosen = find if options.command == "search" else reply
     if options.ongoing and not options.date:
