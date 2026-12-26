@@ -27,7 +27,7 @@
   - Hitungan batas disimpan di memori, jadi kembali nol saat layanan dinyalakan ulang.
   - Pada tingkat gratis, Google memakai isi pertanyaan untuk memperbaiki produknya. Halaman memperingatkan pengguna agar tidak menulis data pribadi. Demo publik tidak mengirim apa pun.
   - Tingkat gratis dibatasi 15 permintaan per menit (dari pesan galat Google), dan kadang menolak karena sibuk. Batas hariannya 500 permintaan (dari pesan galat Google, 26 Desember 2026), dihitung ulang tengah malam waktu Pasifik.
-  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.5.0` sudah terbit, begitu juga `v0.6.0`. `v0.7.0` dan `v0.8.0` menunggu.
+  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.8.0` sudah terbit.
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
   - Semua target tercapai pada 30 soal pengembangan, tetapi soalnya sedikit, jadi belum terbukti. Rinciannya di `ANSWERS.md`.
   - Ambang skor tidak dipakai, karena skor soal sah dan jebakan bertumpang tindih. Model yang memutuskan, lalu kode memeriksa kutipannya.
