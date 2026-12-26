@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add the official PDFs of Law 27/2026 and Regulation 35/2021 with their URL, download date, and SHA-256.
+
 ## 0.1.0
 
 The project foundation. PasalKerja cannot answer questions yet.

@@ -13,7 +13,9 @@ dependencies = []
 pasalkerja = "pasalkerja.cli:main"
 
 [dependency-groups]
-dev = ["mypy==2.5.0", "pytest==9.2.0", "ruff==0.17.8"]
+# PyMuPDF is AGPL. Only the scripts that prepare the data use it, not the installed package.
+data = ["pymupdf==2.3"]
+dev = [{ include-group = "data" }, "mypy==2.5.0", "pytest==9.2.0", "ruff==0.17.8"]
 
 [build-system]
 requires = ["hatchling==1.33.0"]
@@ -28,6 +30,10 @@ select = ["E", "F", "W", "I", "B", "UP"]
 [tool.mypy]
 files = ["src", "tests"]
 strict = true
+
+[[tool.mypy.overrides]]
+module = "pymupdf"
+follow_imports = "skip"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
