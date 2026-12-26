@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periksa soal PasalKerja</title>
+<style>
+  body { font: 16px/1.6 system-ui, sans-serif; color: #1c1c1c; background: #fff; max-width: 1080px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 26px; margin: 0 0 8px; }
+  h2 { font-size: 19px; line-height: 1.4; margin: 4px 0 12px; }
+  h3 { font-size: 14px; margin: 12px 0 4px; }
+  .controls { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #999; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  select, button, textarea { font: inherit; padding: 6px 10px; border: 1px solid #777; border-radius: 4px; background: #fff; color: inherit; }
+  textarea { width: 100%; box-sizing: border-box; }
+  article { border-bottom: 1px solid #ccc; padding: 20px 0; scroll-margin-top: 72px; }
+  article[hidden] { display: none; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .columns h3:first-child { margin-top: 0; }
+  .meta, .note, label { color: #555; font-size: 14px; }
+  .meta { margin: 0; }
+  .law { white-space: pre-line; border-left: 2px solid #999; padding-left: 12px; }
+  summary { cursor: pointer; }
+  a { color: #0b57a4; }
+  @media (max-width: 720px) { .columns { grid-template-columns: 1fr; gap: 8px; } }
+</style>
+<h1>Periksa soal PasalKerja</h1>
+<p>Buka nama pasal untuk membaca bunyinya. Tulis perubahan di kotak soal yang ingin kamu ubah, lalu salin catatannya dari bagian bawah halaman ke chat. Soal yang kotaknya kosong dianggap setuju.</p>
+<div class="controls">
+  <select id="set" aria-label="Kelompok soal"><option value="">Semua kelompok</option><option value="dev">Pengembangan</option><option value="locked">Terkunci</option></select>
+  <select id="kind" aria-label="Jenis soal"><option value="">Semua jenis</option><option value="direct">Langsung</option><option value="time">Sadar waktu</option><option value="combined">Gabungan</option><option value="trap">Jebakan</option></select>
+  <button id="open" type="button">Buka semua pasal</button>
+  <span id="count" role="status"></span>
+</div>
+<!-- questions -->
+<h2 id="notes">Catatan untuk disalin</h2>
+<textarea id="output" rows="8" readonly aria-labelledby="notes"></textarea>
+<script>
+  const articles = [...document.querySelectorAll("article")];
+  const byId = (id) => document.getElementById(id);
+  const store = { get: (k) => { try { return localStorage.getItem(k) || ""; } catch { return ""; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  function filter() {
+    for (const a of articles) a.hidden = (byId("set").value && a.dataset.set !== byId("set").value) || (byId("kind").value && a.dataset.kind !== byId("kind").value);
+    byId("count").textContent = articles.filter((a) => !a.hidden).length + " soal";
+  }
+  function collect() {
+    const notes = articles.map((a) => [a.id, a.querySelector("textarea").value.trim()]).filter(([, note]) => note);
+    byId("output").value = notes.map(([id, note]) => id + ": " + note).join("\n") || "Belum ada perubahan.";
+  }
+  for (const a of articles) {
+    const box = a.querySelector("textarea");
+    box.value = store.get("pasalkerja-" + a.id);
+    box.addEventListener("input", () => { store.set("pasalkerja-" + a.id, box.value); collect(); });
+  }
+  byId("set").addEventListener("change", filter);
+  byId("kind").addEventListener("change", filter);
+  byId("open").addEventListener("click", () => {
+    const open = byId("open").textContent === "Buka semua pasal";
+    document.querySelectorAll("details").forEach((d) => { d.open = open; });
+    byId("open").textContent = open ? "Tutup semua pasal" : "Buka semua pasal";
+  });
+  filter();
+  collect();
+</script>
+</html>
