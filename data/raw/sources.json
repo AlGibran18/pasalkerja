@@ -7,7 +7,12 @@
     "url": "https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf",
     "downloaded_on": "2026-12-26",
     "sha256": "d8ff6e4dac0e9c2dd55f537b855fa902a917d515e968773057057eee62476d54",
-    "pages": 176
+    "pages": 176,
+    "articles": 313,
+    "effective_from": "2026-10-28",
+    "effective_to": null,
+    "status": "in_force",
+    "status_note": null
   },
   {
     "id": "pp-35-2021",
@@ -17,6 +22,11 @@
     "url": "https://jdih.kemnaker.go.id/asset/data_puu/PP352021.pdf",
     "downloaded_on": "2026-12-26",
     "sha256": "d1f40e0c2fe3410631b71241ca98ca071a2c87be5af3c412a8aae24223b7ec20",
-    "pages": 56
+    "pages": 56,
+    "articles": 66,
+    "effective_from": "2021-02-02",
+    "effective_to": null,
+    "status": "conditional",
+    "status_note": "Berlaku sepanjang tidak bertentangan dengan UU 27/2026 (Pasal 310 UU 27/2026)."
   }
 ]

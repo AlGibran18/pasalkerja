@@ -37,6 +37,7 @@ RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bAyat \(S5?\)"), "Ayat (5)"),
     (re.compile(r"\bhuruf [1|](?=[\s,;.]|$)"), "huruf l"),
     (re.compile(r"\bHuruf ?([a-z]{1,2})$"), r"Huruf \1"),
+    (re.compile(r"^(Ayat \(\d+\))\W+$"), r"\1"),
     (re.compile(r"\s+"), " "),
 )
 
