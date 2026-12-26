@@ -1,16 +1,44 @@
 # Search
 
-Three methods were compared on the 18 direct and combined development questions. A question counts as found when every article its answer needs is in the first five results.
+Search takes a question and the date of the event, and looks only at the law in force on that date. Without a date it uses today and says so.
 
-| Method | Recall@5 | 95% interval | Direct | Combined questions |
-| --- | ---: | ---: | ---: | ---: |
-| Keyword (BM25) | 50% (9/18) | 29% to 71% | 9/15 | 0/3 |
-| **Semantic (BGE-M3)** | **83% (15/18)** | 61% to 94% | 13/15 | 2/3 |
-| Keyword and semantic, fused | 78% (14/18) | 55% to 91% | 13/15 | 1/3 |
+Three methods were compared on the 24 development questions that have an answer. A question counts as found when every article its answer needs is in the first five results.
 
-Semantic search is the default: it finds the most, and it is simpler than the fused method. It is still below the target of 85%. With 18 questions, the gap to the fused method is one question, which proves little. The gap to keyword search is six.
+| Method | Recall@5 | 95% interval | Direct | Time-aware | Several articles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Keyword (BM25) | 54% (13/24) | 35% to 72% | 9/15 | 4/6 | 0/3 |
+| **Semantic (BGE-M3)** | **88% (21/24)** | 69% to 96% | 13/15 | 6/6 | 2/3 |
+| Keyword and semantic, fused | 83% (20/24) | 64% to 93% | 13/15 | 6/6 | 1/3 |
 
-These questions were also used to choose the model, so the final figure on the locked questions may be lower.
+Semantic search is the default: it finds the most, and it is simpler than the fused method. The gap to the fused method is one question, which proves little.
+
+The rise from 83% in version 0.4.0 comes from adding the six time-aware questions. On the 18 older questions the result is still 15. The target is 85%, and the interval is too wide to say that it is met. These questions were also used to choose the model, so the final figure on the locked questions may be lower.
+
+## One question, two dates
+
+"Berapa lama maksimal kontrak kerja, termasuk perpanjangannya?"
+
+| Date of the contract | First result | Rule |
+| --- | --- | --- |
+| 3 March 2025 | Regulation 35/2021, Article 8(2) | Five years in total, extensions included |
+| 20 November 2026 | Law 27/2026, Article 82(2) | Two years, plus at most two extensions of up to one year each |
+
+## What the date changes
+
+| | Without the date | With the date |
+| --- | ---: | ---: |
+| Questions with every needed article in the first five | 21/24 | 21/24 |
+| Questions whose first result was not in force on the date | 10/24 | 0/24 |
+
+The date does not find more articles. It removes outdated ones, which would otherwise come first in ten questions.
+
+Some results carry a note:
+
+- Regulation 35/2021 from 28 October 2026: it applies only where it does not conflict with Law 27/2026.
+- Law 6/2023 from 31 October 2024: Constitutional Court ruling 168/PUU-XXI/2023 changed the meaning of 21 provisions. The note quotes the new meaning, and search also reads it.
+- Law 13/2003: earlier rulings on this law are not included.
+
+With `--ongoing`, for example for a contract that is still running, search shows the rules of the start date and of today, and says that it is not certain which applies. Law 27/2026 has no transitional rule for running contracts.
 
 ## What works
 
@@ -30,12 +58,15 @@ Fusing also loses `dev-024`, because the poor keyword ranking pushes the penalty
 ## How it works
 
 1. Each paragraph becomes one or more passages of about 1,000 characters, under its chapter title. A list repeats its opening line. The elucidation is added unless it says only "Cukup jelas".
-2. The 1,083 passages and the question become vectors. The closest passages win.
-3. The result lists five different articles, each with its best paragraph.
+2. The passages and the question become vectors. There are 2,214 passages, of which 1,934 differ, because Law 6/2023 repeats Perppu 2/2022.
+3. Passages that did not apply on the date are left out. The closest of the rest win.
+4. The result lists five different articles, each with its best paragraph.
 
 The model is [BGE-M3](https://huggingface.co/BAAI/bge-m3) in an [8-bit ONNX version](https://huggingface.co/Xenova/bge-m3), pinned to one revision. Both are under the MIT license. The download is 570 MB.
 
 ## Other options tried
+
+Measured in stage 3, on 18 questions and two regulations.
 
 | Option | Recall@5 | Decision |
 | --- | ---: | --- |
@@ -47,11 +78,13 @@ The glossary added legal terms to a question, such as "Upah" for "gaji". It was 
 
 ## Speed
 
-On 4 CPU cores, a search takes about 60 ms after loading. Turning all passages into vectors takes about 30 seconds, once. They stay in `build/vectors`.
+On 4 CPU cores, a search takes about 60 ms after loading. Turning all passages into vectors takes about a minute, once. They stay in `build/vectors`.
 
 ## Limits
 
-- Search does not know the date yet, so a result can come from either regulation. Time-aware questions wait for stage 4.
+- The date must be given with `--date`. Search does not read it from the question.
+- A rule from Regulation 35/2021 can rank above the new law. For `dev-019`, on dismissal at retirement age, it comes first although Law 27/2026 has its own article. The note warns about this, but does not decide which one applies.
+- The older the date, the less is covered: ministerial decrees and regulations before 2021 are not included.
 - Search always returns five articles, also for questions the law does not cover. Refusals come in stage 5.
 
 ## Repeat the comparison

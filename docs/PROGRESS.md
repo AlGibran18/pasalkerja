@@ -1,8 +1,8 @@
 # Progress
 
-- Tahap sekarang: 3
-- Status: disetujui
-- PR terakhir: pencarian (`phase-3/search`)
+- Tahap sekarang: 4
+- Status: menunggu ACC
+- PR terakhir: peraturan lama dan tanggal kejadian (`phase-4/time-aware`)
 - Keputusan Al:
   - 26 Desember 2026: rencana dan hasil Tahap 0 disetujui, Tahap 1 dimulai.
   - `PLAN.md` masuk repo tanpa email, dengan koreksi dari PDF resmi.
@@ -13,8 +13,9 @@
   - Sesi cloud memakai environment `pasalkerja` yang boleh mengunduh model dari Hugging Face.
   - Hasil Tahap 3 disetujui, Tahap 4 dimulai. Indeks disimpan di berkas, tanpa PostgreSQL.
 - Masalah terbuka:
-  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` dan `v0.2.0` sudah terbit; `v0.3.0` dan `v0.4.0` menunggu.
+  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.3.0` sudah terbit; `v0.4.0` menunggu.
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
-  - Recall@5 terbaik 83% (15 dari 18), sedikit di bawah target 85%. Rinciannya di `SEARCH.md`.
+  - Recall@5 terbaik 88% (21 dari 24), tetapi rentangnya 69% sampai 96%, jadi target 85% belum terbukti tercapai. Rinciannya di `SEARCH.md`.
+  - Putusan MK atas UU 13/2003 sebelum 2020 belum dimuat. Kunci `locked-043` bersandar pada UU ini dan perlu dicek terhadap putusan itu sebelum Tahap 8.
   - Unduhan model lewat jalur `xet` diblokir jaringan sesi cloud. Pakai `HF_HUB_DISABLE_XET=1`.
-- Langkah berikutnya: Tahap 4: peraturan lama dan tanggal kejadian.
+- Langkah berikutnya: Tahap 5: jawaban berkutipan dan penolakan. Al perlu menyetujui model bahasa, anggaran, dan kunci API.

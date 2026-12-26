@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+Search by date. PasalKerja still cannot answer questions.
+
+- Add Law 13/2003 and its amendments in Law 11/2020, Perppu 2/2022, and Law 6/2023, with the period of every article.
+- Add the 21 provisions whose meaning changed with Constitutional Court ruling 168/PUU-XXI/2023.
+- Search only the law in force on `--date`, or on today when it is left out.
+- Show the old and the new rule with `--ongoing`, for a contract that is still running.
+- Warn when a result comes from Regulation 35/2021 after 27 October 2026.
+
 ## 0.4.0
 
 Search. PasalKerja finds articles but still cannot answer questions.
