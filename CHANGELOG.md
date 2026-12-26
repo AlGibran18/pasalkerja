@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Refuse an empty question instead of returning unrelated articles.
+- Warn when `--date` lies in the future, and explain a wrong date.
+- Keep the saved index intact when a search is stopped while writing it.
+
 ## 0.5.0
 
 Search by date. PasalKerja still cannot answer questions.

@@ -1,6 +1,7 @@
 """Semantic search: compare the meaning of a question with the meaning of a passage."""
 
 import hashlib
+import os
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -70,7 +71,10 @@ class SemanticIndex:
             place = {text: index for index, text in enumerate(unique)}
             self.vectors = self.encoder.encode(unique)[[place[text] for text in passages]]
             cache_dir.mkdir(parents=True, exist_ok=True)
-            np.save(cache, self.vectors)
+            # A search that is stopped while saving must not leave half a file behind.
+            partial = cache.with_suffix(f".{os.getpid()}.npy")
+            np.save(partial, self.vectors)
+            partial.replace(cache)
 
     def score(self, question: str) -> NDArray[np.float64]:
         """Return the cosine similarity of every passage."""

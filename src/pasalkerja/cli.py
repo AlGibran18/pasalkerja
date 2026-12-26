@@ -14,7 +14,11 @@ UNCERTAIN = (
 
 
 def valid_day(text: str) -> str:
-    return date.fromisoformat(text).isoformat()
+    try:
+        return date.fromisoformat(text).isoformat()
+    except ValueError:
+        message = f"{text!r} is not a date like 2025-03-31"
+        raise argparse.ArgumentTypeError(message) from None
 
 
 def search(question: str, day: str | None, ongoing: bool) -> None:
@@ -27,6 +31,8 @@ def search(question: str, day: str | None, ongoing: bool) -> None:
     elif ongoing and day < NEW_LAW_FROM <= today:
         print(f"{UNCERTAIN}\n")
         days.append(today)
+    elif day > today:
+        print("Tanggalnya belum tiba. Aturan di bawah masih bisa berubah sebelum hari itu.\n")
     engine = SearchEngine()
     for shown in days:
         hits = engine.search(question, shown)
@@ -67,6 +73,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     if options.command == "search":
         if options.ongoing and not options.date:
             find.error("--ongoing needs --date")
+        if not any(character.isalnum() for character in options.question):
+            find.error("the question is empty")
         search(options.question, options.date, options.ongoing)
     else:
         parser.print_help()
