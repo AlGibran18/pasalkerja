@@ -19,7 +19,8 @@ export default defineConfig({
       cwd: "..",
       env: { GEMINI_API_KEY: "" },
       url: `http://localhost:${port}/health`,
-      timeout: 120_000,
+      // A fresh machine downloads the model and builds the index first, about two minutes on CI.
+      timeout: 300_000,
     },
     {
       command: `npx vite preview --mode demo --strictPort --port ${demoPort}`,
