@@ -1,7 +1,9 @@
 import { type MouseEvent, useEffect, useState } from "react";
+import { AboutPage } from "./AboutPage";
 import { AskPage } from "./AskPage";
 import { ComparePage } from "./ComparePage";
 import { today } from "./dates";
+import { EvaluationPage } from "./EvaluationPage";
 import { EXAMPLES, storedAnswer } from "./examples";
 import { NEW_LAW } from "./laws";
 import { useAnswer } from "./useAnswer";
@@ -16,6 +18,8 @@ export type Draft = {
 const PAGES = [
   { path: "/", name: "Tanya" },
   { path: "/bandingkan", name: "Bandingkan" },
+  { path: "/evaluasi", name: "Evaluasi" },
+  { path: "/tentang", name: "Tentang" },
 ];
 const [EXAMPLE] = EXAMPLES;
 const [OLD, NEW] = EXAMPLE?.answers ?? [];
@@ -95,9 +99,12 @@ export function App() {
           ))}
         </nav>
       </header>
-      {page?.path === "/bandingkan" ? (
+      {page?.path === "/evaluasi" && <EvaluationPage />}
+      {page?.path === "/tentang" && <AboutPage />}
+      {page?.path === "/bandingkan" && (
         <ComparePage draft={draft} onDraft={change} sides={[left, right]} />
-      ) : (
+      )}
+      {page?.path === "/" && (
         <AskPage draft={draft} onDraft={change} answer={answer} onCompare={compare} />
       )}
       <footer>

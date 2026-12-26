@@ -364,6 +364,8 @@ def create_app(
 
         @app.get("/", include_in_schema=False)
         @app.get("/bandingkan", include_in_schema=False)
+        @app.get("/evaluasi", include_in_schema=False)
+        @app.get("/tentang", include_in_schema=False)
         def web_page() -> FileResponse:
             return FileResponse(web_dir / "index.html", headers=PAGE_HEADERS)
 

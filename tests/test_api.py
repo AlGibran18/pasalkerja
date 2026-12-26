@@ -91,7 +91,7 @@ def test_the_web_page_is_served_with_a_strict_policy(tmp_path: Path) -> None:
     (tmp_path / "assets" / "app.js").write_text("1")
     (tmp_path / "index.html").write_text("<p>PasalKerja")
     with TestClient(create_app(lambda: None, web_dir=tmp_path)) as client:
-        for path in ("/", "/bandingkan"):
+        for path in ("/", "/bandingkan", "/evaluasi", "/tentang"):
             page = client.get(path)
             assert page.text == "<p>PasalKerja"
             assert "default-src 'self'" in page.headers["content-security-policy"]
