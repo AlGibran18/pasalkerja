@@ -18,6 +18,11 @@ class Source:
     downloaded_on: str
     sha256: str
     pages: int
+    articles: int
+    effective_from: str
+    effective_to: str | None
+    status: str
+    status_note: str | None
 
 
 def load_sources(raw_dir: Path = RAW_DIR) -> list[Source]:

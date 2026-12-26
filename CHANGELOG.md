@@ -4,6 +4,7 @@
 
 - Add the official PDFs of Law 27/2026 and Regulation 35/2021 with their URL, download date, and SHA-256.
 - Read every page with OCR and repair reading errors with tested rules and a list of corrections checked against the page images.
+- Split both regulations into 938 records, one per paragraph, with their elucidation, dates, status, and PDF page.
 
 ## 0.1.0
 

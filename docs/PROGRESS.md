@@ -1,8 +1,8 @@
 # Progress
 
 - Tahap sekarang: 1
-- Status: dikerjakan (1b)
-- PR terakhir: teks bersih (`phase-1b/clean-text`), di atas PR #2
+- Status: dikerjakan (1c)
+- PR terakhir: pasal dan ayat (`phase-1c/articles`), di atas PR #3
 - Keputusan Al:
   - 26 Desember 2026: rencana dan hasil Tahap 0 disetujui, Tahap 1 dimulai.
   - `PLAN.md` masuk repo tanpa email, dengan koreksi dari PDF resmi.
@@ -13,4 +13,4 @@
   - Set uji: usul menambah soal jebakan terkunci dan meminta Al menulis sebagian soal. Putuskan di Tahap 2.
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
   - Unduhan model Hugging Face masih diblokir jaringan sesi cloud. Dibutuhkan di Tahap 3.
-- Langkah berikutnya: 1c, memecah teks per pasal dan ayat.
+- Langkah berikutnya: 1d, mencocokkan 20 pasal acak dengan PDF dan memverifikasi PLAN.md.

@@ -13,3 +13,22 @@ uv run python -m pasalkerja.corpus.ocr
 ```
 
 Under Article 42 of Law 28/2014, legislation has no copyright in Indonesia. The MIT license of this repository covers the code only.
+
+`processed/` holds one JSON line per paragraph (*ayat*), or per article when it has no paragraphs:
+
+| Field | Meaning |
+| --- | --- |
+| `id` | For example `uu-27-2026/pasal-82/ayat-2` |
+| `regulation`, `chapter`, `chapter_title`, `article`, `paragraph` | Place in the law; `paragraph` is null for an article without paragraphs |
+| `text` | The text of the law, with each list item on its own line |
+| `elucidation` | The official *Penjelasan*. If it covers a whole article, each of its paragraphs carries it |
+| `effective_from`, `effective_to` | Dates; `effective_to` is null while the rule applies |
+| `status`, `status_note` | `in_force`, or `conditional` with the reason |
+| `source_page`, `elucidation_page` | Page in the PDF, counted from 1 |
+| `source_sha256` | Fingerprint of the PDF |
+
+Rebuild the records from the stored readings:
+
+```bash
+uv run python -m pasalkerja.corpus.build
+```
