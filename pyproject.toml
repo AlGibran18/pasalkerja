@@ -13,7 +13,9 @@ dependencies = [
     "huggingface-hub>=2.8,<3",
     "numpy>=2.5,<3",
     "onnxruntime>=1.32,<2",
+    "pillow>=13,<14",
     "prometheus-client>=0.27,<1",
+    "pypdfium2>=5.16,<6",
     "tokenizers>=1.0.1,<2",
     "uvicorn>=0.58,<1",
 ]
@@ -45,7 +47,7 @@ module = "pymupdf"
 follow_imports = "skip"
 
 [[tool.mypy.overrides]]
-module = "onnxruntime"
+module = ["onnxruntime", "pypdfium2"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

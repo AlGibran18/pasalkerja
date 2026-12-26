@@ -8,29 +8,46 @@ import logging
 import sys
 import time
 from collections import deque
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable, Sequence
 from contextlib import asynccontextmanager
+from pathlib import Path
 from threading import Lock
 from typing import Annotated
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 from pasalkerja import __version__
 from pasalkerja.answer.answer import MAX_QUESTION, Answer, Answerer
 from pasalkerja.answer.llm import Gemini, LLMError, price
+from pasalkerja.corpus.build import Record
 from pasalkerja.dates import days_to_show, valid_day
-from pasalkerja.search.engine import SearchEngine
+from pasalkerja.scan import Box, Scans
+from pasalkerja.search.engine import SearchEngine, in_force
 
 DISCLAIMER = "Ini alat informasi, bukan nasihat hukum."
+WEB_DIR = Path(__file__).parents[2] / "web" / "dist"
+# The pages load nothing from other sites, and other sites cannot frame them.
+PAGE_HEADERS = {
+    "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+    "Cache-Control": "no-cache",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+}
 MINUTE, DAY = 60, 24 * 60 * 60
 # One answer makes two requests to the model. The free tier allows 15 requests a minute. Its daily
 # limit is not published; others report about 500.
 VISITOR_LIMIT = 5, MINUTE
 MINUTE_LIMIT = 7, MINUTE
 DAILY_LIMIT = 200, DAY
+
+MAX_BODY = 16_000  # bytes; room for 1,000 characters, also when they are escaped
 
 log = logging.getLogger("pasalkerja.api")
 
@@ -49,7 +66,11 @@ for limit in ("visitor", "minute", "day"):
     LIMITED.labels(limit)
 
 
-def not_blank(text: str) -> str:
+def readable(text: str) -> str:
+    try:
+        text.encode()
+    except UnicodeEncodeError:
+        raise ValueError("the question holds a broken character") from None
     if not any(character.isalnum() for character in text):
         raise ValueError("the question is empty")
     return text
@@ -58,7 +79,7 @@ def not_blank(text: str) -> str:
 class Question(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    question: Annotated[str, Field(max_length=MAX_QUESTION), AfterValidator(not_blank)]
+    question: Annotated[str, Field(max_length=MAX_QUESTION), AfterValidator(readable)]
     date: Annotated[str, AfterValidator(valid_day)] | None = Field(
         None, description="Day of the event, as YYYY-MM-DD; today when left out"
     )
@@ -71,6 +92,26 @@ class Question(BaseModel):
         return self
 
 
+class ParagraphOut(BaseModel):
+    number: int | None
+    text: str
+
+
+class ScanOut(BaseModel):
+    page: int
+    image: str
+    boxes: list[Box] = Field(
+        description="Left, top, right, and bottom of each line of the quote, in percent"
+    )
+
+
+class ProvisionOut(BaseModel):
+    regulation: str
+    article: str
+    paragraph: int | None
+    text: str
+
+
 class CitationOut(BaseModel):
     id: str
     regulation: str
@@ -80,6 +121,9 @@ class CitationOut(BaseModel):
     quote: str
     text: str = Field(description="The whole paragraph")
     notes: list[str]
+    url: str = Field(description="The official PDF")
+    whole_article: list[ParagraphOut] = Field(description="The article as it was on the date")
+    scans: list[ScanOut] = Field(description="Pages of the PDF; empty when it is not stored here")
 
 
 class AnswerOut(BaseModel):
@@ -87,6 +131,7 @@ class AnswerOut(BaseModel):
     refused: bool
     text: str
     citations: list[CitationOut]
+    checked: list[ProvisionOut] = Field(description="What was read before a refusal")
 
 
 class Reply(BaseModel):
@@ -147,7 +192,28 @@ def outcome_of(answer: Answer) -> str:
     return "refused" if answer.refused else "answered"
 
 
-def show(answer: Answer) -> AnswerOut:
+def scans_of(record: Record, quote: str, scans: Scans) -> list[ScanOut]:
+    source = record.id.split("/")[0]
+    if not scans.has(source, record.source_page):
+        return []
+    places = [(mark.page, mark.boxes) for mark in scans.find(record, quote)]
+    # A page without marks is better than none.
+    places = places or [(record.source_page, [])]
+    return [
+        ScanOut(page=page, image=f"/pages/{source}/{page}.webp", boxes=boxes)
+        for page, boxes in places
+    ]
+
+
+def show(answer: Answer, records: Sequence[Record], scans: Scans) -> AnswerOut:
+    def article(cited: Record) -> list[ParagraphOut]:
+        return [
+            ParagraphOut(number=record.paragraph, text=record.text)
+            for record in records
+            if (record.regulation, record.article) == (cited.regulation, cited.article)
+            and in_force(record, answer.day)
+        ]
+
     return AnswerOut(
         date=answer.day,
         refused=answer.refused,
@@ -162,8 +228,21 @@ def show(answer: Answer) -> AnswerOut:
                 quote=citation.quote,
                 text=citation.record.text,
                 notes=citation.notes,
+                url=scans.urls[citation.record.regulation],
+                whole_article=article(citation.record),
+                scans=scans_of(citation.record, citation.quote, scans),
             )
             for citation in answer.citations
+        ],
+        checked=[
+            ProvisionOut(
+                regulation=hit.record.regulation,
+                article=hit.record.article,
+                paragraph=hit.record.paragraph,
+                text=hit.record.text,
+            )
+            for hit in answer.hits
+            if answer.refused
         ],
     )
 
@@ -200,9 +279,12 @@ def default_answerer() -> Answerer | None:
 
 
 def create_app(
-    load: Callable[[], Answerer | None] = default_answerer, limits: Limits | None = None
+    load: Callable[[], Answerer | None] = default_answerer,
+    limits: Limits | None = None,
+    web_dir: Path = WEB_DIR,
 ) -> FastAPI:
     limits = limits or Limits()
+    scans = Scans()
     loaded: list[Answerer | None] = []
 
     @asynccontextmanager
@@ -216,6 +298,23 @@ def create_app(
         description="Answers about Indonesian labor law, with quotes. Not legal advice.",
         lifespan=lifespan,
     )
+
+    @app.middleware("http")
+    async def limit_body(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        size = request.headers.get("content-length", "0")
+        if "transfer-encoding" in request.headers:
+            return JSONResponse({"detail": "Panjang isi harus disebutkan."}, 411)
+        if not size.isdecimal() or int(size) > MAX_BODY:
+            return JSONResponse({"detail": "Permintaan terlalu besar."}, 413)
+        return await call_next(request)
+
+    @app.exception_handler(RequestValidationError)
+    async def explain(_: Request, error: RequestValidationError) -> JSONResponse:
+        """Say what is wrong without sending the input back."""
+        problems = [{"loc": item["loc"], "msg": item["msg"]} for item in error.errors()]
+        return JSONResponse({"detail": problems}, 422)
 
     @app.get("/health")
     def health() -> dict[str, str | bool]:
@@ -250,8 +349,25 @@ def create_app(
                 log.warning(json.dumps({"event": "model_failed", "problem": str(error)}))
                 raise HTTPException(503, "Model sedang sibuk. Coba lagi sebentar lagi.") from None
             record(outcome_of(answer), time.perf_counter() - start, answer)
-            answers.append(show(answer))
+            answers.append(show(answer, answerer.engine.records, scans))
         return Reply(note=note, answers=answers)
+
+    @app.get("/pages/{source}/{page}.webp", response_class=Response)
+    def page_picture(source: str, page: int) -> Response:
+        """Return a page of an official PDF as a picture."""
+        if not scans.has(source, page):
+            raise HTTPException(404, "Halaman tidak ditemukan.")
+        headers = {"Cache-Control": "public, max-age=86400"}
+        return Response(scans.image(source, page), media_type="image/webp", headers=headers)
+
+    if (web_dir / "index.html").exists():
+
+        @app.get("/", include_in_schema=False)
+        @app.get("/bandingkan", include_in_schema=False)
+        def web_page() -> FileResponse:
+            return FileResponse(web_dir / "index.html", headers=PAGE_HEADERS)
+
+        app.mount("/assets", StaticFiles(directory=web_dir / "assets"))
 
     return app
 

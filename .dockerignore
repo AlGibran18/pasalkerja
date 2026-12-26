@@ -6,6 +6,9 @@
 !LICENSE
 !src/pasalkerja
 !data
-data/raw/*.pdf
+!web
+web/node_modules
+web/dist
+web/test-results
 data/ocr
 **/__pycache__

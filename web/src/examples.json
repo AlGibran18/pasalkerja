@@ -1,0 +1,528 @@
+[
+ {
+  "label": "Lama kontrak",
+  "question": "Kontrak kerja paling lama berapa tahun, termasuk perpanjangannya?",
+  "answers": [
+   {
+    "date": "2025-03-03",
+    "refused": false,
+    "text": "Kontrak kerja waktu tertentu beserta perpanjangannya dapat dibuat untuk jangka waktu paling lama 5 tahun.",
+    "citations": [
+     {
+      "id": "pp-35-2021/pasal-8/ayat-2",
+      "regulation": "PP 35/2021",
+      "article": "8",
+      "paragraph": 2,
+      "page": 7,
+      "quote": "jangka waktu keseluruhan PKWT beserta perpanjangannya tidak lebih dari 5 (lima) tahun",
+      "text": "Dalam hal jangka waktu PKWT sebagaimana dimaksud pada ayat (1) akan berakhir dan pekerjaan yang dilaksanakan belum selesai maka dapat dilakukan perpanjangan PKWT dengan jangka waktu sesuai kesepakatan antara Pengusaha dengan Pekerja/Buruh, dengan ketentuan jangka waktu keseluruhan PKWT beserta perpanjangannya tidak lebih dari 5 (lima) tahun.",
+      "notes": [],
+      "url": "https://jdih.kemnaker.go.id/asset/data_puu/PP352021.pdf",
+      "whole_article": [
+       {
+        "number": 1,
+        "text": "PKWT berdasarkan jangka waktu sebagaimana dimaksud dalam Pasal 5 ayat (1) dapat dibuat untuk paling lama 5 (lima) tahun."
+       },
+       {
+        "number": 2,
+        "text": "Dalam hal jangka waktu PKWT sebagaimana dimaksud pada ayat (1) akan berakhir dan pekerjaan yang dilaksanakan belum selesai maka dapat dilakukan perpanjangan PKWT dengan jangka waktu sesuai kesepakatan antara Pengusaha dengan Pekerja/Buruh, dengan ketentuan jangka waktu keseluruhan PKWT beserta perpanjangannya tidak lebih dari 5 (lima) tahun."
+       },
+       {
+        "number": 3,
+        "text": "Masa kerja Pekerja/Buruh dalam hal perpanjangan jangka waktu PKWT sebagaimana dimaksud pada ayat (2) tetap dihitung sejak terjadinya Hubungan Kerja berdasarkan PKWT."
+       }
+      ],
+      "scans": [
+       {
+        "page": 7,
+        "image": "/pages/pp-35-2021/7.webp",
+        "boxes": [
+         [
+          74.42,
+          80.09,
+          88.83,
+          81.68
+         ],
+         [
+          36.55,
+          81.86,
+          89.19,
+          83.21
+         ],
+         [
+          36.55,
+          83.39,
+          59.46,
+          84.45
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "checked": []
+   },
+   {
+    "date": "2026-12-26",
+    "refused": false,
+    "text": "Perjanjian kerja waktu tertentu ditentukan paling lama 2 tahun dan hanya dapat diperpanjang 2 kali dengan masing-masing perpanjangan paling lama 1 tahun, sehingga keseluruhan jangka waktu beserta perpanjangannya adalah paling lama 4 tahun.",
+    "citations": [
+     {
+      "id": "uu-27-2026/pasal-82/ayat-2",
+      "regulation": "UU 27/2026",
+      "article": "82",
+      "paragraph": 2,
+      "page": 37,
+      "quote": "Jangka waktu atau selesainya suatu pekerjaan tertentu sebagaimana dimaksud pada ayat (1) ditentukan paling lama 2 (dua) tahun dan hanya dapat diperpanjang 2 (dua) kali dengan masing-masing perpanjangan paling lama 1 (satu) tahun.",
+      "text": "Jangka waktu atau selesainya suatu pekerjaan tertentu sebagaimana dimaksud pada ayat (1) ditentukan paling lama 2 (dua) tahun dan hanya dapat diperpanjang 2 (dua) kali dengan masing-masing perpanjangan paling lama 1 (satu) tahun.",
+      "notes": [],
+      "url": "https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf",
+      "whole_article": [
+       {
+        "number": 1,
+        "text": "Perjanjian Kerja waktu tertentu sebagaimana dimaksud dalam Pasal 80 ayat (1) didasarkan atas:\na. jangka waktu; atau\nb. selesainya suatu pekerjaan tertentu."
+       },
+       {
+        "number": 2,
+        "text": "Jangka waktu atau selesainya suatu pekerjaan tertentu sebagaimana dimaksud pada ayat (1) ditentukan paling lama 2 (dua) tahun dan hanya dapat diperpanjang 2 (dua) kali dengan masing-masing perpanjangan paling lama 1 (satu) tahun."
+       },
+       {
+        "number": 3,
+        "text": "Pemberi Kerja yang bermaksud memperpanjang Perjanjian Kerja waktu tertentu wajib memberitahukan secara tertulis kepada Pekerja/Buruh yang bersangkutan mengenai rencana perpanjangan tersebut paling lambat 7 (tujuh) hari sebelum Perjanjian Kerja waktu tertentu berakhir."
+       },
+       {
+        "number": 4,
+        "text": "Ketentuan lebih lanjut mengenai Perjanjian Kerja waktu tertentu berdasarkan jangka waktu atau selesainya suatu pekerjaan tertentu diatur dalam Peraturan Pemerintah."
+       }
+      ],
+      "scans": [
+       {
+        "page": 37,
+        "image": "/pages/uu-27-2026/37.webp",
+        "boxes": [
+         [
+          32.05,
+          54.64,
+          88.05,
+          56.18
+         ],
+         [
+          32.26,
+          56.13,
+          87.87,
+          57.66
+         ],
+         [
+          32.35,
+          57.7,
+          87.31,
+          59.08
+         ],
+         [
+          32.33,
+          58.97,
+          88.11,
+          60.66
+         ],
+         [
+          32.62,
+          60.81,
+          45.48,
+          61.86
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "checked": []
+   }
+  ]
+ },
+ {
+  "label": "Pesangon pensiun",
+  "question": "Aku di-PHK karena masuk usia pensiun. Pesangonnya dikali berapa?",
+  "answers": [
+   {
+    "date": "2025-06-15",
+    "refused": false,
+    "text": "Pekerja yang di-PHK karena memasuki usia pensiun berhak atas uang pesangon sebesar 1,75 kali ketentuan yang berlaku. Selain itu, pekerja juga berhak atas uang penghargaan masa kerja dan uang penggantian hak.",
+    "citations": [
+     {
+      "id": "pp-35-2021/pasal-56",
+      "regulation": "PP 35/2021",
+      "article": "56",
+      "paragraph": null,
+      "page": 36,
+      "quote": "uang pesangon sebesar 1,75 (satu koma tujuh puluh lima) kali ketentuan Pasal 40 ayat (2)",
+      "text": "Pengusaha dapat melakukan Pemutusan Hubungan Kerja terhadap Pekerja/Buruh karena alasan Pekerja/Buruh memasuki usia pensiun maka Pekerja/Buruh berhak atas:\na. uang pesangon sebesar 1,75 (satu koma tujuh puluh lima) kali ketentuan Pasal 40 ayat (2);\nb. uang penghargaan masa kerja sebesar 1 (satu) kali ketentuan Pasal 40 ayat (3); dan\nc. uang penggantian hak sesuai ketentuan Pasal 40 ayat (4).",
+      "notes": [],
+      "url": "https://jdih.kemnaker.go.id/asset/data_puu/PP352021.pdf",
+      "whole_article": [
+       {
+        "number": null,
+        "text": "Pengusaha dapat melakukan Pemutusan Hubungan Kerja terhadap Pekerja/Buruh karena alasan Pekerja/Buruh memasuki usia pensiun maka Pekerja/Buruh berhak atas:\na. uang pesangon sebesar 1,75 (satu koma tujuh puluh lima) kali ketentuan Pasal 40 ayat (2);\nb. uang penghargaan masa kerja sebesar 1 (satu) kali ketentuan Pasal 40 ayat (3); dan\nc. uang penggantian hak sesuai ketentuan Pasal 40 ayat (4)."
+       }
+      ],
+      "scans": [
+       {
+        "page": 36,
+        "image": "/pages/pp-35-2021/36.webp",
+        "boxes": [
+         [
+          36.9,
+          84.57,
+          88.97,
+          86.08
+         ],
+         [
+          36.93,
+          86.14,
+          71.94,
+          87.47
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "checked": []
+   },
+   {
+    "date": "2026-12-26",
+    "refused": false,
+    "text": "Pekerja yang di-PHK karena memasuki usia pensiun berhak mendapatkan uang pesangon sebesar 2 kali dari ketentuan yang berlaku.",
+    "citations": [
+     {
+      "id": "uu-27-2026/pasal-247",
+      "regulation": "UU 27/2026",
+      "article": "247",
+      "paragraph": null,
+      "page": 106,
+      "quote": "uang pesangon sebesar 2 (dua) kali sesuai dengan ketentuan sebagaimana dimaksud dalam Pasal 232 ayat (2);",
+      "text": "Pemberi Kerja dapat melakukan Pemutusan Hubungan Kerja terhadap Pekerja/Buruh karena alasan Pekerja/Buruh memasuki usia pensiun sebagaimana dimaksud dalam Pasal 231 huruf n maka Pekerja/Buruh berhak atas:\na. uang pesangon sebesar 2 (dua) kali sesuai dengan ketentuan sebagaimana dimaksud dalam Pasal 232 ayat (2);\nb. uang penghargaan masa kerja 1 (satu) kali sesuai dengan ketentuan sebagaimana dimaksud dalam Pasal 232 ayat (3); dan\nc. uang penggantian hak sesuai dengan ketentuan sebagaimana dimaksud dalam Pasal 232 ayat (4).",
+      "notes": [],
+      "url": "https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf",
+      "whole_article": [
+       {
+        "number": null,
+        "text": "Pemberi Kerja dapat melakukan Pemutusan Hubungan Kerja terhadap Pekerja/Buruh karena alasan Pekerja/Buruh memasuki usia pensiun sebagaimana dimaksud dalam Pasal 231 huruf n maka Pekerja/Buruh berhak atas:\na. uang pesangon sebesar 2 (dua) kali sesuai dengan ketentuan sebagaimana dimaksud dalam Pasal 232 ayat (2);\nb. uang penghargaan masa kerja 1 (satu) kali sesuai dengan ketentuan sebagaimana dimaksud dalam Pasal 232 ayat (3); dan\nc. uang penggantian hak sesuai dengan ketentuan sebagaimana dimaksud dalam Pasal 232 ayat (4)."
+       }
+      ],
+      "scans": [
+       {
+        "page": 106,
+        "image": "/pages/uu-27-2026/106.webp",
+        "boxes": [
+         [
+          31.97,
+          78.11,
+          87.74,
+          79.9
+         ],
+         [
+          32.02,
+          79.88,
+          87.78,
+          81.38
+         ],
+         [
+          32.11,
+          81.58,
+          38.23,
+          82.8
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "checked": []
+   }
+  ]
+ },
+ {
+  "label": "Batas lembur",
+  "question": "Lembur paling banyak berapa jam sehari?",
+  "answers": [
+   {
+    "date": "2019-07-01",
+    "refused": false,
+    "text": "Waktu kerja lembur dapat dilakukan paling banyak 3 jam dalam 1 hari.",
+    "citations": [
+     {
+      "id": "uu-13-2003/pasal-78/ayat-1",
+      "regulation": "UU 13/2003",
+      "article": "78",
+      "paragraph": 1,
+      "page": 27,
+      "quote": "waktu kerja lembur hanya dapat dilakukan paling banyak 3 (tiga) jam dalam 1 (satu) hari",
+      "text": "Pengusaha yang mempekerjakan pekerja/buruh melebihi waktu kerja sebagaimana dimaksud dalam Pasal 77 ayat (2) harus memenuhi syarat:\na. ada persetujuan pekerja/buruh yang bersangkutan; dan\nb. waktu kerja lembur hanya dapat dilakukan paling banyak 3 (tiga) jam dalam 1 (satu) hari dan 14 (empat belas) jam dalam 1 (satu) minggu.",
+      "notes": [
+       "Putusan MK atas UU 13/2003 sebelum tahun 2020 belum dimuat di sini."
+      ],
+      "url": "https://jdih.kemnaker.go.id/asset/data_puu/2003uu013.pdf",
+      "whole_article": [
+       {
+        "number": 1,
+        "text": "Pengusaha yang mempekerjakan pekerja/buruh melebihi waktu kerja sebagaimana dimaksud dalam Pasal 77 ayat (2) harus memenuhi syarat:\na. ada persetujuan pekerja/buruh yang bersangkutan; dan\nb. waktu kerja lembur hanya dapat dilakukan paling banyak 3 (tiga) jam dalam 1 (satu) hari dan 14 (empat belas) jam dalam 1 (satu) minggu."
+       },
+       {
+        "number": 2,
+        "text": "Pengusaha yang mempekerjakan pekerja/buruh melebihi waktu kerja sebagaimana dimaksud dalam ayat (1) wajib membayar upah kerja lembur."
+       },
+       {
+        "number": 3,
+        "text": "Ketentuan waktu kerja lembur sebagaimana dimaksud dalam ayat (1) huruf b tidak berlaku bagi sektor usaha atau pekerjaan tertentu."
+       },
+       {
+        "number": 4,
+        "text": "Ketentuan mengenai waktu kerja lembur dan upah kerja lembur sebagaimana dimaksud dalam ayat (2) dan ayat (3) diatur dengan Keputusan Menteri."
+       }
+      ],
+      "scans": [
+       {
+        "page": 27,
+        "image": "/pages/uu-13-2003/27.webp",
+        "boxes": [
+         [
+          33.58,
+          50.38,
+          88.21,
+          51.51
+         ],
+         [
+          33.64,
+          51.79,
+          73.06,
+          52.91
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "checked": []
+   },
+   {
+    "date": "2026-12-26",
+    "refused": false,
+    "text": "Waktu kerja lembur dapat dilakukan paling lama 4 jam dalam satu hari.",
+    "citations": [
+     {
+      "id": "uu-27-2026/pasal-116/ayat-1",
+      "regulation": "UU 27/2026",
+      "article": "116",
+      "paragraph": 1,
+      "page": 51,
+      "quote": "waktu kerja lembur hanya dapat dilakukan paling lama 4 (empat) jam dalam 1 (satu) Hari",
+      "text": "Pemberi Kerja yang mempekerjakan Pekerja/Buruh melebihi waktu kerja sebagaimana dimaksud dalam Pasal 115 ayat (2) harus memenuhi syarat:\na. ada persetujuan Pekerja/Buruh yang bersangkutan;\nb. ada perintah dari Pemberi Kerja secara tertulis dan/atau melalui media digital; dan\nc. waktu kerja lembur hanya dapat dilakukan paling lama 4 (empat) jam dalam 1 (satu) Hari dan 18 (delapan belas) jam dalam 1 (satu) Minggu.",
+      "notes": [],
+      "url": "https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf",
+      "whole_article": [
+       {
+        "number": 1,
+        "text": "Pemberi Kerja yang mempekerjakan Pekerja/Buruh melebihi waktu kerja sebagaimana dimaksud dalam Pasal 115 ayat (2) harus memenuhi syarat:\na. ada persetujuan Pekerja/Buruh yang bersangkutan;\nb. ada perintah dari Pemberi Kerja secara tertulis dan/atau melalui media digital; dan\nc. waktu kerja lembur hanya dapat dilakukan paling lama 4 (empat) jam dalam 1 (satu) Hari dan 18 (delapan belas) jam dalam 1 (satu) Minggu."
+       },
+       {
+        "number": 2,
+        "text": "Pemberi Kerja yang mempekerjakan Pekerja/Buruh melebihi waktu kerja sebagaimana dimaksud dalam Pasal 115 ayat (2) wajib membayar Upah kerja lembur, dengan ketentuan:\na. untuk jam kerja lembur pertama sebesar 1,5 (satu koma lima) kali Upah dalam 1 (satu) jam; dan\nb. untuk setiap jam kerja lembur berikutnya, sebesar 2 (dua) kali Upah dalam 1 (satu) jam."
+       },
+       {
+        "number": 3,
+        "text": "Perhitungan Upah 1 (satu) jam didasarkan pada Upah pokok dan tunjangan tetap dibagi 173 (seratus tujuh puluh tiga)."
+       },
+       {
+        "number": 4,
+        "text": "Ketentuan waktu kerja lembur sebagaimana dimaksud pada ayat (1) huruf c tidak berlaku bagi sektor usaha atau pekerjaan tertentu."
+       },
+       {
+        "number": 5,
+        "text": "Ketentuan lebih lanjut mengenai waktu kerja lembur dan Upah kerja lembur diatur dalam Peraturan Pemerintah."
+       }
+      ],
+      "scans": [
+       {
+        "page": 51,
+        "image": "/pages/uu-27-2026/51.webp",
+        "boxes": [
+         [
+          36.93,
+          35.9,
+          88.09,
+          37.36
+         ],
+         [
+          37.13,
+          36.97,
+          83.79,
+          38.72
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "checked": []
+   }
+  ]
+ },
+ {
+  "label": "Ijazah ditahan",
+  "question": "Ijazah asliku ditahan kantor sebagai jaminan. Memangnya boleh?",
+  "answers": [
+   {
+    "date": "2026-12-26",
+    "refused": false,
+    "text": "Secara umum, pemberi kerja dilarang menahan ijazah atau dokumen pribadi pekerja sebagai jaminan dalam hubungan kerja. Namun, hal tersebut dikecualikan untuk ijazah atau dokumen pribadi yang diperoleh melalui pendidikan dan pelatihan yang dibiayai oleh pemberi kerja berdasarkan perjanjian kerja tertulis.",
+    "citations": [
+     {
+      "id": "uu-27-2026/pasal-78/ayat-1",
+      "regulation": "UU 27/2026",
+      "article": "78",
+      "paragraph": 1,
+      "page": 35,
+      "quote": "menahan ijazah dan/atau dokumen pribadi milik Pekerja/Buruh",
+      "text": "Dalam membuat Perjanjian Kerja, Pemberi Kerja dilarang:\na. mensyaratkan ijazah dan/atau dokumen pribadi milik Pekerja/Buruh; dan/atau\nb. menahan ijazah dan/atau dokumen pribadi milik Pekerja/Buruh,\nsebagai jaminan dalam Hubungan Kerja.",
+      "notes": [],
+      "url": "https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf",
+      "whole_article": [
+       {
+        "number": 1,
+        "text": "Dalam membuat Perjanjian Kerja, Pemberi Kerja dilarang:\na. mensyaratkan ijazah dan/atau dokumen pribadi milik Pekerja/Buruh; dan/atau\nb. menahan ijazah dan/atau dokumen pribadi milik Pekerja/Buruh,\nsebagai jaminan dalam Hubungan Kerja."
+       },
+       {
+        "number": 2,
+        "text": "Ketentuan sebagaimana dimaksud pada ayat (1) dikecualikan untuk kepentingan yang dibenarkan secara hukum untuk ijazah dan/atau dokumen pribadi yang diperoleh melalui pendidikan dan pelatihan yang dibiayai oleh Pemberi Kerja berdasarkan Perjanjian Kerja tertulis."
+       }
+      ],
+      "scans": [
+       {
+        "page": 35,
+        "image": "/pages/uu-27-2026/35.webp",
+        "boxes": [
+         [
+          37.04,
+          71.31,
+          88.29,
+          72.93
+         ],
+         [
+          37.09,
+          73.11,
+          50.78,
+          74.44
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "id": "uu-27-2026/pasal-78/ayat-2",
+      "regulation": "UU 27/2026",
+      "article": "78",
+      "paragraph": 2,
+      "page": 35,
+      "quote": "pendidikan dan pelatihan yang dibiayai oleh Pemberi Kerja",
+      "text": "Ketentuan sebagaimana dimaksud pada ayat (1) dikecualikan untuk kepentingan yang dibenarkan secara hukum untuk ijazah dan/atau dokumen pribadi yang diperoleh melalui pendidikan dan pelatihan yang dibiayai oleh Pemberi Kerja berdasarkan Perjanjian Kerja tertulis.",
+      "notes": [],
+      "url": "https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf",
+      "whole_article": [
+       {
+        "number": 1,
+        "text": "Dalam membuat Perjanjian Kerja, Pemberi Kerja dilarang:\na. mensyaratkan ijazah dan/atau dokumen pribadi milik Pekerja/Buruh; dan/atau\nb. menahan ijazah dan/atau dokumen pribadi milik Pekerja/Buruh,\nsebagai jaminan dalam Hubungan Kerja."
+       },
+       {
+        "number": 2,
+        "text": "Ketentuan sebagaimana dimaksud pada ayat (1) dikecualikan untuk kepentingan yang dibenarkan secara hukum untuk ijazah dan/atau dokumen pribadi yang diperoleh melalui pendidikan dan pelatihan yang dibiayai oleh Pemberi Kerja berdasarkan Perjanjian Kerja tertulis."
+       }
+      ],
+      "scans": [
+       {
+        "page": 35,
+        "image": "/pages/uu-27-2026/35.webp",
+        "boxes": [
+         [
+          49.95,
+          80.65,
+          88.23,
+          82.02
+         ],
+         [
+          32.36,
+          82.38,
+          50.13,
+          83.61
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "checked": []
+   }
+  ]
+ },
+ {
+  "label": "Batas waktu THR",
+  "question": "THR paling telat dibayar berapa hari sebelum Lebaran?",
+  "answers": [
+   {
+    "date": "2026-12-26",
+    "refused": true,
+    "text": "Ketentuan yang diberikan tidak memuat informasi mengenai batas waktu pembayaran Tunjangan Hari Raya (THR) sebelum Lebaran.",
+    "citations": [],
+    "checked": [
+     {
+      "regulation": "UU 27/2026",
+      "article": "125",
+      "paragraph": 3,
+      "text": "Pemberi Kerja yang mempekerjakan Pekerja/Buruh sebagaimana dimaksud pada ayat (2) wajib membayar Upah kerja lembur, apabila kerja lembur dilakukan pada hari istirahat mingguan dan/atau hari libur resmi untuk waktu kerja 6 (enam) hari kerja dan 40 (empat puluh) jam dalam 1 (satu) Minggu, dengan ketentuan:\na. perhitungan Upah kerja lembur dilaksanakan sebagai berikut:\n1. jam pertama sampai dengan jam ketujuh, dibayar 2 (dua) kali Upah dalam 1 (satu) jam;\n2. jam kedelapan, dibayar 3 (tiga) kali Upah dalam 1 (satu) jam; dan\n3. jam kesembilan, jam kesepuluh, dan jam kesebelas, dibayar 4 (empat) kali Upah dalam 1 (satu) jam;\nb. jika hari libur resmi jatuh pada hari kerja terpendek, perhitungan Upah kerja lembur dilaksanakan sebagai berikut:\n1. jam pertama sampai dengan jam kelima, dibayar 2 (dua) kali Upah dalam 1 (satu) jam;\n2. jam keenam, dibayar 3 (tiga) kali Upah dalam 1 (satu) jam; dan\n3. jam ketujuh, jam kedelapan, dan jam kesembilan, dibayar 4 (empat) kali Upah dalam 1 (satu) jam."
+     },
+     {
+      "regulation": "UU 27/2026",
+      "article": "149",
+      "paragraph": 4,
+      "text": "Upah yang dibayarkan kepada Pekerja/Buruh yang tidak masuk bekerja sebagaimana dimaksud pada ayat (2) huruf c sebagai berikut:\na. Pekerja/Buruh menikah, dibayar untuk selama 3 (tiga) hari;\nb. menikahkan anaknya, dibayar untuk selama 2 (dua) hari;\nc. mengkhitankan anaknya, dibayar untuk selama 2 (dua) hari;\nd. membaptiskan anaknya, dibayar untuk selama 2 (dua) hari;\ne. istri melahirkan atau keguguran kandungan, dibayar untuk selama 2 (dua) hari atau paling lama 3 (tiga) hari berikutnya;\nf. suami/istri, orang tua/mertua atau anak atau menantu meninggal dunia, dibayar untuk selama 2 (dua) hari; dan\ng. anggota keluarga dalam 1 (satu) rumah meninggal dunia, dibayar untuk selama 1 (satu) Hari."
+     },
+     {
+      "regulation": "UU 27/2026",
+      "article": "285",
+      "paragraph": 1,
+      "text": "Setiap Pemberi Kerja yang mempekerjakan Pekerja/Buruh pada hari istirahat mingguan dan/atau libur resmi yang tidak membayar Upah kerja lembur sebagaimana dimaksud dalam Pasal 125 ayat (3) dan ayat (4), dipidana dengan pidana penjara paling lama 1 (satu) tahun dan/atau pidana denda paling banyak kategori II."
+     },
+     {
+      "regulation": "UU 27/2026",
+      "article": "134",
+      "paragraph": 4,
+      "text": "Kebijakan pengupahan sebagaimana dimaksud pada ayat (2) meliputi:\na. Upah minimum;\nb. struktur dan skala Upah yang proporsional;\nc. Upah kerja lembur;\nd. tunjangan hari raya keagamaan;\ne. Upah tidak masuk kerja dan/atau tidak melakukan pekerjaan karena alasan tertentu;\nf. bentuk dan cara pembayaran Upah;\ng. hal-hal yang dapat diperhitungkan dengan Upah; dan\nh. Upah sebagai dasar perhitungan atau pembayaran hak dan kewajiban lainnya."
+     },
+     {
+      "regulation": "UU 27/2026",
+      "article": "295",
+      "paragraph": 1,
+      "text": "Setiap Pemberi Kerja yang dengan sengaja tidak membayar uang pesangon dan/atau uang penghargaan masa kerja dan uang penggantian hak yang seharusnya diterima sebagaimana dimaksud dalam Pasal 232 ayat (1), dipidana dengan pidana penjara paling lama 4 (empat) tahun atau pidana denda paling banyak kategori IV."
+     },
+     {
+      "regulation": "PP 35/2021",
+      "article": "58",
+      "paragraph": 1,
+      "text": "Pengusaha yang mengikutsertakan Pekerja/Buruh dalam program pensiun sesuai dengan ketentuan peraturan perundang-undangan di bidang dana pensiun, iuran yang dibayar oleh Pengusaha dapat diperhitungkan sebagai bagian dari pemenuhan kewajiban Pengusaha atas uang pesangon dan uang penghargaan masa kerja serta uang pisah akibat Pemutusan Hubungan Kerja sebagaimana dimaksud dalam Pasal 41 sampai dengan Pasal 52 dan Pasal 54 sampai dengan Pasal 57."
+     },
+     {
+      "regulation": "PP 35/2021",
+      "article": "31",
+      "paragraph": 2,
+      "text": "Perusahaan yang mempekerjakan Pekerja/Buruh sebagaimana dimaksud pada ayat (1) wajib membayar Upah Kerja Lembur, apabila kerja lembur dilakukan pada hari istirahat mingguan dan/atau hari libur resmi untuk waktu kerja 6 (enam) hari kerja dan 40 (empat puluh) jam seminggu, dengan ketentuan:\na. perhitungan Upah Kerja Lembur dilaksanakan sebagai berikut:\n1. jam pertama sampai dengan jam ketujuh, dibayar 2 (dua) kali Upah sejam;\n2. jam kedelapan, dibayar 3 (tiga) kali Upah sejam; dan\n3. jam kesembilan, jam kesepuluh, dan jam kesebelas, dibayar 4 (empat) kali Upah sejam;\nb. jika hari libur resmi jatuh pada hari kerja terpendek, perhitungan Upah Kerja Lembur dilaksanakan sebagai berikut:\n1. jam pertama sampai dengan jam kelima, dibayar 2 (dua) kali Upah sejam;\n2. jam keenam, dibayar 3 (tiga) kali Upah sejam; dan\n3. jam ketujuh, jam kedelapan, dan jam kesembilan, dibayar 4 (empat) kali Upah sejam."
+     },
+     {
+      "regulation": "UU 27/2026",
+      "article": "244",
+      "paragraph": null,
+      "text": "Pekerja/Buruh yang mengalami Pemutusan Hubungan Kerja dengan alasan melakukan pelanggaran ketentuan sebagaimana dimaksud dalam Pasal 231 huruf k, berhak atas:\na. uang pesangon sebesar 1 (satu) kali sesuai dengan ketentuan sebagaimana dimaksud dalam Pasal 232 ayat (2);\nb. uang penghargaan masa kerja sebesar 1 (satu) kali sesuai dengan ketentuan sebagaimana dimaksud dalam Pasal 232 ayat (3); dan\nc. uang penggantian hak sesuai dengan ketentuan sebagaimana dimaksud dalam Pasal 232 ayat (4)."
+     }
+    ]
+   }
+  ]
+ }
+]

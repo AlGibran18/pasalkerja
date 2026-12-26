@@ -10,6 +10,7 @@ The first build downloads the 570 MB search model and indexes the laws. After th
 
 | Address | What |
 | --- | --- |
+| http://localhost:8000 | Web page |
 | http://localhost:8000/docs | API, with a form to try it |
 | http://localhost:3000 | Grafana |
 | http://localhost:9090 | Prometheus |
@@ -39,16 +40,36 @@ curl --json '{"question": "Magang paling lama berapa bulan?"}' localhost:8000/as
           "page": 21,
           "quote": "jangka waktu Pemagangan paling lama 6 (enam) bulan",
           "text": "Pemagangan harus dilaksanakan dengan ketentuan paling sedikit: ...",
-          "notes": []
+          "notes": [],
+          "url": "https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf",
+          "whole_article": [{ "number": null, "text": "Pemagangan harus dilaksanakan ..." }],
+          "scans": [{ "page": 21, "image": "/pages/uu-27-2026/21.webp", "boxes": ["..."] }]
         }
-      ]
+      ],
+      "checked": []
     }
   ],
   "disclaimer": "Ini alat informasi, bukan nasihat hukum."
 }
 ```
 
-`text` in a citation is the whole paragraph, shortened here.
+`text` in a citation is the whole paragraph, shortened here. `boxes` gives the left, top, right, and bottom of every quoted line, in percent of the page. `checked` lists the provisions that were read before a refusal.
+
+## Web page
+
+The page is built with React and served by the API itself, so it needs no second server and loads nothing from other sites. The first answer and the examples on it are stored: real answers of this program, which cost no quota. `uv run --env-file .env python -m pasalkerja.examples` renews them.
+
+![The page with a question, a timeline of the laws, the answer, and the marked lines in the official PDF](images/ask.png)
+
+The text under the scans is misread in places, so quotes are matched word by word with room for mistakes. In a test on three quotes from every paragraph, 98% could be marked. The rest get no mark, because a wrong one would mislead. Then the page says so and offers the text of the article.
+
+To work on the page, start the API and then, with [Node.js](https://nodejs.org) 24:
+
+```bash
+cd web && npm ci && npm run dev
+```
+
+`npm test` runs the built page in a browser at three widths, with an accessibility check of every state.
 
 | Field | Meaning |
 | --- | --- |
@@ -59,6 +80,7 @@ curl --json '{"question": "Magang paling lama berapa bulan?"}' localhost:8000/as
 | Status | Meaning |
 | --- | --- |
 | 200 | An answer or a refusal, see `refused` |
+| 411, 413 | The request does not give its size, or is over 16 kB |
 | 422 | The request is wrong; no request goes to the model |
 | 429 | A limit was reached; `Retry-After` gives the seconds to wait |
 | 503 | The model is busy, or there is no key |
