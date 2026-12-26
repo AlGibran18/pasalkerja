@@ -1,8 +1,8 @@
 # Progress
 
-- Tahap sekarang: 5
+- Tahap sekarang: 6
 - Status: menunggu ACC hasil
-- PR terakhir: jawaban berkutipan dan penolakan (`phase-5/answers`)
+- PR terakhir: layanan dan pemantauan (`phase-6/service`)
 - Keputusan Al:
   - 26 Desember 2026: rencana dan hasil Tahap 0 disetujui, Tahap 1 dimulai.
   - `PLAN.md` masuk repo tanpa email, dengan koreksi dari PDF resmi.
@@ -15,14 +15,17 @@
   - Hasil Tahap 4 disetujui, Tahap 5 dimulai dengan usulan model bahasa dan anggaran.
   - Anggaran proyek nol. Al menyerahkan pilihan model gratis ke Claude; dipakai Gemini 3.5 Flash-Lite.
   - Sebelum mulai tahap baru, hasil tahap sebelumnya dicek ulang dari salinan bersih.
+  - Hasil Tahap 5 disetujui, Tahap 6 dimulai.
 - Masalah terbuka:
+  - Batas per pengunjung memakai alamat IP. Di balik Docker atau proxy, semua pengunjung bisa tampak satu alamat. Harus diselesaikan sebelum demo publik di Tahap 7.
+  - Hitungan batas disimpan di memori, jadi kembali nol saat layanan dinyalakan ulang.
   - Pada tingkat gratis, Google memakai isi pertanyaan untuk memperbaiki produknya. Demo publik harus memperingatkan pengguna agar tidak menulis data pribadi.
   - Tingkat gratis dibatasi 15 permintaan per menit (dari pesan galat Google), dan kadang menolak karena sibuk. Batas harian tidak diumumkan resmi (laporan pihak ketiga: sekitar 500 permintaan) dan bisa berubah.
-  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.5.0` sudah terbit.
+  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.5.0` sudah terbit; `v0.6.0` menunggu.
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
   - Semua target tercapai pada 30 soal pengembangan, tetapi soalnya sedikit, jadi belum terbukti. Rinciannya di `ANSWERS.md`.
   - Ambang skor tidak dipakai, karena skor soal sah dan jebakan bertumpang tindih. Model yang memutuskan, lalu kode memeriksa kutipannya.
   - Jawaban `dev-022` kurang uang kompensasi pada dua kali percobaan: sekali pasalnya tidak ditemukan, sekali model melewatkannya.
   - Putusan MK atas UU 13/2003 sebelum 2020 belum dimuat. Kunci `locked-043` bersandar pada UU ini dan perlu dicek terhadap putusan itu sebelum Tahap 8.
   - Unduhan model lewat jalur `xet` diblokir jaringan sesi cloud. Pakai `HF_HUB_DISABLE_XET=1`.
-- Langkah berikutnya: Al memeriksa paparan Tahap 5. Setelah ACC: cek ulang, lalu Tahap 6 (layanan dan pemantauan).
+- Langkah berikutnya: Al memeriksa paparan Tahap 6. Setelah ACC: cek ulang, lalu Tahap 7 (dashboard web), dimulai dengan dua rancangan.

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0
+
+A service. PasalKerja now answers over HTTP, with monitoring.
+
+- Add `POST /ask`, with limits for each visitor, each minute, and each day.
+- Start the API, Prometheus, and Grafana with `docker compose up --build --wait`.
+- Log every answer without the question, the answer, or the address.
+- Turn off the usage reports that ONNX Runtime sends to Microsoft by default.
+- Use the date in Indonesia for "today". A server on UTC was a day behind until 7 in the morning.
+- Stop waiting for a busy model after about a minute per request, and survive a reply that is not JSON.
+
 ## 0.6.0
 
 Answers. PasalKerja now answers questions, or refuses and says why.

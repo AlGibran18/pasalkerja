@@ -57,3 +57,17 @@ jobs:
       - run: uv run --no-dev python -m pasalkerja.search.compare --check
       - run: uv run pasalkerja search "Kalau mau resign, harus bilang berapa lama sebelumnya?"
       - run: uv run pasalkerja search "Berapa lama maksimal kontrak kerja, termasuk perpanjangannya?" --date 2025-03-03
+
+  service:
+    name: Start every service with one command
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cp .env.example .env
+      - run: docker compose up --build --wait
+      - run: monitoring/check.sh
+      - if: failure()
+        run: docker compose logs

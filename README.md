@@ -6,7 +6,7 @@
 
 PasalKerja answers questions about Indonesian labor law. It finds the relevant articles, answers with citations to them, and refuses when the law it holds does not support an answer.
 
-> **Status: answers with citations work on the command line.** The repository holds six regulations, from Law 13/2003 to Law 27/2026, [checked against the official PDFs](docs/DATA_QUALITY.md). Answers use only the law in force on the date of the event, and code checks every quote. On 30 development questions, [33 of 34 citations were right, all 6 traps were refused, and no valid question was](docs/ANSWERS.md). The final test on 86 other questions is still to come.
+> **Status: answers with citations work on the command line and through an API.** The repository holds six regulations, from Law 13/2003 to Law 27/2026, [checked against the official PDFs](docs/DATA_QUALITY.md). Answers use only the law in force on the date of the event, and code checks every quote. On 30 development questions, [33 of 34 citations were right, all 6 traps were refused, and no valid question was](docs/ANSWERS.md). The final test on 86 other questions is still to come.
 
 > **This is an information tool, not legal advice.** Check the official text or ask a professional before you act on it.
 
@@ -70,6 +70,14 @@ uv run --env-file .env pasalkerja ask "Kontrakku dibuat Maret 2025. Paling lama 
 
 On the free tier, Google uses what you send to improve its products, so do not type personal data.
 
+Start the [API, Prometheus, and Grafana](docs/SERVICE.md) with [Docker](https://docs.docker.com/get-started/get-docker/). The first start takes a few minutes:
+
+```bash
+docker compose up --build --wait
+```
+
+Then try the API at http://localhost:8000/docs and see the numbers at http://localhost:3000.
+
 Run the same checks as CI:
 
 ```bash
@@ -98,7 +106,7 @@ uv run pytest
 | 3 | Search methods compared | [Done](docs/SEARCH.md) |
 | 4 | Older laws and search by date | [Done](docs/SEARCH.md) |
 | 5 | Cited answers and refusals | [Done](docs/ANSWERS.md) |
-| 6 | API and monitoring | Planned |
+| 6 | API and monitoring | [Done](docs/SERVICE.md) |
 | 7 | Web dashboard and public demo | Planned |
 | 8 | Final evaluation and version 1.0 | Planned |
 

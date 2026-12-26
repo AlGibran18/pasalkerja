@@ -36,7 +36,7 @@ Five answers cited more in the second run, and every added statement is in the c
 | Tokens | 4,600 in, 1,340 out |
 | Time for the model | median 4.7 to 7.0 seconds, slowest 12.1 |
 
-The time leaves out waiting when Google is busy. In one test, 2 of 8 requests were turned away with "high demand". The program tries up to five times, so an answer can take half a minute.
+The time leaves out waiting when Google is busy. In one test, 2 of 8 requests were turned away with "high demand". The program tries up to five times and gives up after about a minute per request.
 
 ## How it works
 
