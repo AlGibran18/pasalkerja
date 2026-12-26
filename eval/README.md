@@ -58,5 +58,5 @@ uv run python -m pasalkerja.evaluation.review
 
 ## Limits
 
-- The questions were drafted by Claude, which also builds the system. The project owner reviews the key and rewrites part of the locked questions.
+- Claude wrote all the questions and also builds the system, so the questions may suit the system better than real ones would. The key counts as approved only once `locked.sha256` exists.
 - The key covers what the law says, not how courts apply it.

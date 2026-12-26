@@ -8,9 +8,10 @@
   - `PLAN.md` masuk repo tanpa email, dengan koreksi dari PDF resmi.
   - Commit tidak ditandatangani, karena kunci sesi cloud bukan milik Al.
   - Hasil Tahap 1 disetujui. Set uji menjadi 116 soal dengan 30 jebakan terkunci. Arti tanggal kejadian ditetapkan di `PLAN.md`.
+  - Set uji memakai soal yang ada. Al tidak menulis soal sendiri, dan keterbatasan ini dicatat di `eval/README.md`.
 - Masalah terbuka:
   - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sudah terbit; `v0.2.0` menunggu.
-  - Kunci jawaban menunggu persetujuan Al, dan Al perlu menulis atau mengubah sekitar 15 soal terkunci.
+  - Kunci jawaban menunggu persetujuan Al.
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
   - Unduhan model Hugging Face masih diblokir jaringan sesi cloud. Dibutuhkan di Tahap 3.
-- Langkah berikutnya: setelah kunci disetujui, masukkan perubahan Al, catat SHA-256 soal terkunci di `eval/locked.sha256`, merge, lalu mulai Tahap 3.
+- Langkah berikutnya: setelah kunci disetujui, catat SHA-256 soal terkunci di `eval/locked.sha256`, merge, lalu mulai Tahap 3.

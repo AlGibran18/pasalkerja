@@ -227,7 +227,7 @@ Tanggal kejadian berarti tanggal kontrak dibuat atau diperpanjang untuk soal kon
 
 Aturannya:
 
-- Al menulis atau mengubah sekitar 15 soal terkunci, supaya tidak semua soal berasal dari pembuat sistemnya.
+- Semua soal ditulis Claude, yang juga membangun sistemnya. Al memilih tidak menulis soal sendiri. Sebutkan keterbatasan ini setiap kali hasilnya dilaporkan.
 - Tulis soal seperti orang awam bertanya. Jangan menyalin kata-kata pasal, karena itu membuat pencarian kata kunci tampak lebih hebat dari kenyataannya.
 - Setiap soal menyimpan pasal jawaban, jawaban singkat, jenis, dan tanggal bila ada.
 - Setelah Al menyetujui kunci jawaban, catat SHA-256 berkas 86 soal.
