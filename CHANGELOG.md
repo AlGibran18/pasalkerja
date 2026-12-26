@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
+
+Search. PasalKerja finds articles but still cannot answer questions.
 
 - Add keyword, semantic, and fused search, with a comparison on 18 development questions.
 - Add `pasalkerja search`, which shows the five closest articles.

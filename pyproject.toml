@@ -1,6 +1,6 @@
 [project]
 name = "pasalkerja"
-version = "0.3.0"
+version = "0.4.0"
 description = "Question answering over Indonesian labor law, with dated rules, cited articles, and refusals."
 readme = "README.md"
 requires-python = ">=3.12"
