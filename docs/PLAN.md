@@ -324,7 +324,7 @@ Ikuti bagian 8, "Arah desain dashboard".
 - **7a.** Rancangan: dua arah visual yang benar-benar berbeda, masing-masing untuk halaman Tanya di laptop dan HP. Al memilih satu sebelum kode ditulis.
 - **7b.** Halaman Tanya dan Bandingkan
 - **7c.** Halaman Evaluasi dan Tentang
-- **7d.** Demo publik, dengan batas pertanyaan per pengunjung dan jawaban tersimpan
+- **7d.** Demo publik di GitHub Pages dengan jawaban tersimpan. Al menyetujui ini karena server gratis yang cukup besar tidak ditemukan. Tidak ada pertanyaan bebas, jadi batas per pengunjung tidak diperlukan
 
 **Dipaparkan:** dua rancangan, lalu tangkapan layar laptop dan HP, lalu tautan demo.
 **Lulus bila:** orang lain bisa membuka demo tanpa akun; setiap kutipan bisa dibuka sampai bunyi pasalnya; semua angka berasal dari berkas hasil evaluasi; dan daftar periksa desain terpenuhi.

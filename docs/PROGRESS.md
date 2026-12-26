@@ -1,8 +1,8 @@
 # Progress
 
 - Tahap sekarang: 7
-- Status: 7c selesai, menunggu ACC Al
-- PR terakhir: halaman Evaluasi dan Tentang (`phase-7/evaluation-and-about`)
+- Status: 7d selesai, menunggu ACC Al
+- PR terakhir: demo publik (`phase-7/public-demo`)
 - Keputusan Al:
   - 26 Desember 2026: rencana dan hasil Tahap 0 disetujui, Tahap 1 dimulai.
   - `PLAN.md` masuk repo tanpa email, dengan koreksi dari PDF resmi.
@@ -19,12 +19,13 @@
   - Hasil Tahap 6 disetujui, Tahap 7 dimulai dengan dua rancangan: "Naskah" dan "Garis waktu".
   - Kedua rancangan ditolak karena kurang menarik. Rancangan ketiga, "Stabilo", disetujui dan dibangun.
   - Halaman Tanya dan Bandingkan (7b) disetujui, 7c dimulai.
+  - Halaman Evaluasi dan Tentang (7c) disetujui. Demo publik memakai GitHub Pages dengan jawaban tersimpan, tanpa pertanyaan bebas.
 - Masalah terbuka:
   - Sekitar 2% kutipan tidak bisa ditandai di gambar halaman karena teks pindaiannya rusak. Halamannya tetap tampil, tanpa stabilo.
   - PDF Perppu 2/2022 tidak ada di repo, jadi kutipannya tampil sebagai teks saja.
-  - Batas per pengunjung memakai alamat IP. Di balik Docker atau proxy, semua pengunjung bisa tampak satu alamat. Harus diselesaikan sebelum demo publik di Tahap 7.
+  - Batas per pengunjung memakai alamat IP. Di balik Docker atau proxy, semua pengunjung bisa tampak satu alamat. Demo publik tidak terpengaruh karena tidak punya server.
   - Hitungan batas disimpan di memori, jadi kembali nol saat layanan dinyalakan ulang.
-  - Pada tingkat gratis, Google memakai isi pertanyaan untuk memperbaiki produknya. Demo publik harus memperingatkan pengguna agar tidak menulis data pribadi.
+  - Pada tingkat gratis, Google memakai isi pertanyaan untuk memperbaiki produknya. Halaman memperingatkan pengguna agar tidak menulis data pribadi. Demo publik tidak mengirim apa pun.
   - Tingkat gratis dibatasi 15 permintaan per menit (dari pesan galat Google), dan kadang menolak karena sibuk. Batas harian tidak diumumkan resmi (laporan pihak ketiga: sekitar 500 permintaan) dan bisa berubah.
   - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.5.0` sudah terbit, begitu juga `v0.6.0`. `v0.7.0` menunggu.
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
@@ -33,4 +34,5 @@
   - Jawaban `dev-022` kurang uang kompensasi pada dua kali percobaan: sekali pasalnya tidak ditemukan, sekali model melewatkannya.
   - Putusan MK atas UU 13/2003 sebelum 2020 belum dimuat. Kunci `locked-043` bersandar pada UU ini dan perlu dicek terhadap putusan itu sebelum Tahap 8.
   - Unduhan model lewat jalur `xet` diblokir jaringan sesi cloud. Pakai `HF_HUB_DISABLE_XET=1`.
-- Langkah berikutnya: demo publik (7d). Pilihan hosting dan akunnya butuh persetujuan Al dulu.
+  - Demo tidak punya jawaban untuk dua masa peralihan (2 November 2020 sampai 1 Februari 2021, dan 30 Desember 2022 sampai 30 Maret 2023). Halamannya mengatakan itu.
+- Langkah berikutnya: ujian akhir dan versi 1.0 (Tahap 8).

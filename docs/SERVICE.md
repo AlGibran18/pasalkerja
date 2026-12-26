@@ -123,3 +123,26 @@ The picture shows 20 development questions, 6 of them traps, asked at a normal p
 | Harga tanpa tingkat gratis | What the tokens would cost. The real cost is $0 |
 
 Counts are exact. Times are estimated from ranges, so p95 in particular is approximate: with few answers it can be higher than the slowest one.
+
+## The public demo
+
+The [demo](https://algibran18.github.io/pasalkerja/) is the same web page without the API. GitHub Pages serves it for free, so nobody's question reaches a server or a language model.
+
+- `src/pasalkerja/demo.py` holds the 19 questions and the five periods. None of them is a locked question.
+- The law changed on a few days only, so one answer holds for a whole period. A test checks that the first day, the last day, and the day that was asked have the same rules.
+- The answers are what the system returned, stored in `web/src/demo.json`. Reading all 95 found one that is wrong and one that misses the point, both about outsourcing. They stay visible, with a warning.
+- That reading was done during development, not by a lawyer. It also found answers that differ between two periods with the same rule.
+
+Ask the questions again, which needs a key and takes about 15 minutes:
+
+```bash
+uv run --env-file .env python -m pasalkerja.demo ask
+```
+
+Build the demo in `web/dist-demo`:
+
+```bash
+npm --prefix web run build:demo
+```
+
+Every push to `main` publishes it through `.github/workflows/demo.yml`.

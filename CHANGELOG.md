@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Publish a demo on GitHub Pages that needs no server and no account. It answers 19 questions for any date in five periods of the law.
 - Add a web page with the answer beside the official PDF, where the quoted lines are marked.
 - Compare the answers to one question on two dates.
 - Show the evaluation on the web, with every question, both answers, and what went wrong, taken from the result files.
