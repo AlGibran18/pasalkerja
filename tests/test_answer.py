@@ -9,7 +9,7 @@ import pytest
 from pasalkerja.answer.answer import ARTICLES, MAX_QUESTION, Answer, Answerer, message, plain
 from pasalkerja.answer.evaluate import Remembering
 from pasalkerja.answer.injection import withstood
-from pasalkerja.answer.llm import ATTEMPTS, Gemini, LLMError, Reply
+from pasalkerja.answer.llm import ATTEMPTS, PATIENCE, Gemini, LLMError, Reply
 from pasalkerja.cli import main
 from pasalkerja.evaluation.questions import EVAL_DIR, load_questions
 from pasalkerja.evaluation.score import Result, score
@@ -157,6 +157,7 @@ def test_the_client_tries_again_when_the_model_is_busy(monkeypatch: pytest.Monke
         ([reply("bukan json")], "requested JSON"),
         ([reply("[1]")], "requested JSON"),
         ([httpx.Response(200, json={"choices": []})], "requested JSON"),
+        ([httpx.Response(200, text="<html>")], "requested JSON"),
     ],
 )
 def test_the_client_reports_what_went_wrong(
@@ -165,6 +166,16 @@ def test_the_client_reports_what_went_wrong(
     with pytest.raises(LLMError, match=problem) as error:
         gemini(monkeypatch, *responses).ask("", "", {})
     assert "secret" not in str(error.value)
+
+
+def test_the_client_stops_waiting_in_time(monkeypatch: pytest.MonkeyPatch) -> None:
+    waits: list[float] = []
+    monkeypatch.setattr("pasalkerja.answer.llm.time.sleep", waits.append)
+    model = gemini(monkeypatch, *[httpx.Response(429)] * ATTEMPTS)
+    model.pause = PATIENCE  # the first wait alone is longer than the patience
+    with pytest.raises(LLMError, match="HTTP 429"):
+        model.ask("", "", {})
+    assert waits == [0]
 
 
 def test_a_reply_is_asked_for_only_once(tmp_path: Path) -> None:

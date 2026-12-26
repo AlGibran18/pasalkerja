@@ -9,6 +9,7 @@ from numpy.typing import NDArray
 
 from pasalkerja.corpus.build import Record, load_records
 from pasalkerja.corpus.rulings import load_rulings
+from pasalkerja.dates import NEW_LAW_FROM
 from pasalkerja.search.keyword import KeywordIndex
 from pasalkerja.search.passages import build_passages
 from pasalkerja.search.semantic import SemanticIndex
@@ -17,7 +18,6 @@ from pasalkerja.sources import load_sources
 METHODS = ("keyword", "semantic", "combined")
 DEFAULT_METHOD = "semantic"  # docs/SEARCH.md has the numbers behind this choice
 RRF_K = 60
-NEW_LAW_FROM = "2026-10-28"  # Law 27/2026, Article 313
 
 
 @dataclass(frozen=True)

@@ -25,8 +25,6 @@ from pasalkerja.search.engine import SearchEngine
 REPORT = EVAL_DIR / "results" / "answers.jsonl"
 REPLIES = EVAL_DIR.parent / "build" / "replies"
 INTERVAL = 4.2  # seconds between requests; the free tier allows about 15 a minute
-# What the same tokens would cost without the free tier, in dollars per million.
-INPUT_PRICE, OUTPUT_PRICE = 0.30, 2.50
 
 
 class Remembering:
@@ -66,7 +64,7 @@ def line(result: Result, answer: Answer) -> str:
 def usage(answers: list[Answer]) -> str:
     tokens_in = mean(answer.input_tokens for answer in answers)
     tokens_out = mean(answer.output_tokens for answer in answers)
-    cost = (tokens_in * INPUT_PRICE + tokens_out * OUTPUT_PRICE) / 1_000_000
+    cost = llm.price(tokens_in, tokens_out)
     seconds = [answer.seconds for answer in answers]
     return (
         f"Tokens per question: {tokens_in:.0f} in, {tokens_out:.0f} out\n"
