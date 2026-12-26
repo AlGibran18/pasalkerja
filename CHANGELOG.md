@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0
+
+The project foundation. PasalKerja cannot answer questions yet.
+
+- Add an installable Python 3.12 package with the `pasalkerja` command and locked dependencies.
+- Check lint, format, types, and tests in CI, starting from the installation commands in the README.
+- Describe the problem, goals, and status in English and Indonesian.
+- Add the project plan, corrected against the official text of Law 27/2026.

@@ -1,0 +1,87 @@
+# PasalKerja
+
+[![CI](https://github.com/AlGibran18/pasalkerja/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AlGibran18/pasalkerja/actions/workflows/ci.yml)
+
+[English](README.md)
+
+PasalKerja akan menjawab pertanyaan tentang hukum ketenagakerjaan Indonesia. Sistem mencari pasal yang relevan, menjawab dengan kutipan pasal itu, dan menolak bila peraturan yang dimilikinya tidak mendukung jawaban.
+
+> **Status: baru fondasi.** Paket bisa dipasang dan pemeriksaannya berjalan, tetapi belum bisa menjawab pertanyaan. Repo ini belum berisi data hukum, pencarian, atau hasil evaluasi.
+
+> **Ini alat informasi, bukan nasihat hukum.** Periksa naskah resmi atau tanyakan kepada ahlinya sebelum mengambil keputusan.
+
+## Masalahnya
+
+Pada 28 Oktober 2026, UU 27/2026 menggantikan UU Ketenagakerjaan 2003 dan pasal-pasal ketenagakerjaan dalam UU Cipta Kerja. Batas kontrak kerja waktu tertentu, misalnya, berubah dari total lima tahun menjadi dua tahun ditambah paling banyak dua perpanjangan yang masing-masing paling lama satu tahun.
+
+Jawaban yang benar pada September 2026 bisa keliru hari ini, sementara artikel lama di internet masih menjelaskan aturan lama. Model bahasa yang belajar dari artikel itu bisa menyebut aturan usang dengan yakin.
+
+## Pembedanya
+
+| Tujuan | Cara membuktikannya |
+| --- | --- |
+| **Sadar waktu** | Pertanyaan yang sama dijawab dengan aturan yang berlaku pada tanggal kejadian |
+| **Terukur** | Pencarian kata kunci, semantik, dan gabungan dibandingkan dengan soal yang sama, dan kegagalannya diterbitkan |
+| **Berani menolak** | Pertanyaan di luar cakupan peraturan ikut diuji, dan tingkat penolakannya dilaporkan |
+
+## Mencoba sendiri
+
+Perlu [Git](https://git-scm.com) dan [uv](https://docs.astral.sh/uv/getting-started/installation/). uv mengunduh Python 3.12 bila belum ada.
+
+```bash
+git clone https://github.com/AlGibran18/pasalkerja.git
+```
+
+```bash
+cd pasalkerja
+```
+
+```bash
+uv sync
+```
+
+```bash
+uv run pasalkerja --version
+```
+
+Jalankan pemeriksaan yang sama dengan CI:
+
+```bash
+uv run ruff check .
+```
+
+```bash
+uv run ruff format --check .
+```
+
+```bash
+uv run mypy
+```
+
+```bash
+uv run pytest
+```
+
+## Tahapan
+
+| Tahap | Hasil | Status |
+| --- | --- | --- |
+| 0 | Fondasi proyek dan CI | Selesai |
+| 1 | UU 27/2026 dan PP 35/2021 dipecah per pasal dan dicocokkan dengan PDF resmi | Berikutnya |
+| 2 | 100 soal uji dengan kunci jawaban yang sudah diperiksa | Direncanakan |
+| 3 | Perbandingan metode pencarian | Direncanakan |
+| 4 | Peraturan lama dan jawaban menurut tanggal | Direncanakan |
+| 5 | Jawaban berkutipan dan penolakan | Direncanakan |
+| 6 | API dan pemantauan | Direncanakan |
+| 7 | Dashboard web dan demo publik | Direncanakan |
+| 8 | Evaluasi akhir dan versi 1.0 | Direncanakan |
+
+Baca juga [rencana lengkap](docs/PLAN.md), [catatan kemajuan](docs/PROGRESS.md), dan [riwayat versi](CHANGELOG.md) (bahasa Inggris).
+
+## Sumber
+
+Naskah peraturan berasal dari publikasi resmi [JDIH Kemnaker](https://jdih.kemnaker.go.id/peraturan/detail/3126/undang-undang-nomor-27-tahun-2026). Batas kontrak di atas ada di Pasal 82 ayat (2) [UU 27/2026](https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf) dan Pasal 8 [PP 35/2021](https://jdih.kemnaker.go.id/asset/data_puu/PP352021.pdf).
+
+## Lisensi
+
+Kode berlisensi [MIT](LICENSE).
