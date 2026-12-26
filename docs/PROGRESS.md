@@ -1,8 +1,8 @@
 # Progress
 
 - Tahap sekarang: 7
-- Status: 7d selesai, menunggu ACC Al
-- PR terakhir: demo publik (`phase-7/public-demo`)
+- Status: selesai, demo tayang di https://algibran18.github.io/pasalkerja/. Tahap 8 menunggu ACC Al
+- PR terakhir: rilis 0.8.0 (`phase-7/release-0.8.0`)
 - Keputusan Al:
   - 26 Desember 2026: rencana dan hasil Tahap 0 disetujui, Tahap 1 dimulai.
   - `PLAN.md` masuk repo tanpa email, dengan koreksi dari PDF resmi.
@@ -27,7 +27,7 @@
   - Hitungan batas disimpan di memori, jadi kembali nol saat layanan dinyalakan ulang.
   - Pada tingkat gratis, Google memakai isi pertanyaan untuk memperbaiki produknya. Halaman memperingatkan pengguna agar tidak menulis data pribadi. Demo publik tidak mengirim apa pun.
   - Tingkat gratis dibatasi 15 permintaan per menit (dari pesan galat Google), dan kadang menolak karena sibuk. Batas harian tidak diumumkan resmi (laporan pihak ketiga: sekitar 500 permintaan) dan bisa berubah.
-  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.5.0` sudah terbit, begitu juga `v0.6.0`. `v0.7.0` menunggu.
+  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.5.0` sudah terbit, begitu juga `v0.6.0`. `v0.7.0` dan `v0.8.0` menunggu.
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
   - Semua target tercapai pada 30 soal pengembangan, tetapi soalnya sedikit, jadi belum terbukti. Rinciannya di `ANSWERS.md`.
   - Ambang skor tidak dipakai, karena skor soal sah dan jebakan bertumpang tindih. Model yang memutuskan, lalu kode memeriksa kutipannya.
