@@ -32,6 +32,7 @@ RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\s—\s"), " "),
     # "Pekerja/ Buruh" and "dan / atau" have no space in print.
     (re.compile(r"(?<=[A-Za-z\d])\s?/\s?(?=[A-Za-z])"), "/"),
+    (re.compile(r"\)(?=[A-Za-z])"), ") "),
     (re.compile(r"\([lI]\)"), "(1)"),
     (re.compile(r"\bayat \(S5?\)"), "ayat (5)"),
     (re.compile(r"\bAyat \(S5?\)"), "Ayat (5)"),

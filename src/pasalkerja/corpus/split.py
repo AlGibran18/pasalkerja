@@ -16,6 +16,8 @@ PARAGRAPH = re.compile(r"\((\d+)\) (?=\S)")
 ELUCIDATION_PARAGRAPH = re.compile(r"Ayat \((\d+)\)")
 ITEM = re.compile(r"(?:[a-z]{1,2}|\d{1,2})\. ")
 LABEL = re.compile(r"(?:Huruf [a-z]{1,2}|Angka \d+)")
+# Set in data/corrections.json where a sentence closes a whole list, not only its last item.
+CLOSING_MARK = "¶ "
 SENTENCE_END = re.compile(r"[.;:](?: (?:dan|atau|dan/atau))?$|^(?:dan|atau|dan/atau)$")
 
 
@@ -53,6 +55,8 @@ def join_lines(lines: list[str]) -> str:
             text = line
         elif LABEL.fullmatch(line) or (ITEM.match(line) and SENTENCE_END.search(text)):
             text += "\n" + line
+        elif line.startswith(CLOSING_MARK):
+            text += "\n" + line.removeprefix(CLOSING_MARK)
         elif text.endswith("-"):
             text += line
         else:
