@@ -28,6 +28,42 @@ Jawaban yang benar pada September 2026 bisa keliru hari ini, sementara artikel l
 | **Terukur** | Pencarian kata kunci, semantik, dan gabungan dibandingkan dengan soal yang sama, dan kegagalannya diterbitkan |
 | **Berani menolak** | Pertanyaan di luar cakupan peraturan ikut diuji, dan tingkat penolakannya dilaporkan |
 
+## Cara kerjanya
+
+```mermaid
+flowchart LR
+  Q["Pertanyaan dan tanggal"] --> R["Model menulis ulang<br>dengan istilah hukum"]
+  R --> S["Cari pasal yang berlaku<br>pada tanggal itu"]
+  S --> A["Model menjawab dengan kutipan,<br>atau menolak"]
+  A --> C{"Kode menemukan semua<br>kutipan di naskahnya?"}
+  C -- ya --> Y["Jawaban, dengan baris yang<br>distabilo di PDF resmi"]
+  C -- tidak --> N["Ditolak"]
+```
+
+1. **Data.** Enam PDF resmi menjadi 1.851 potongan, satu per ayat (atau per pasal yang tidak berayat), lengkap dengan masa berlakunya. [Cara memeriksanya](docs/DATA_QUALITY.md).
+2. **Pencarian.** Tanggal lebih dulu menyingkirkan aturan yang tidak berlaku. BGE-M3 lalu membandingkan makna pertanyaan dengan sisanya, di prosesor biasa. [Cara memilihnya](docs/SEARCH.md).
+3. **Jawaban.** Gemini 3.5 Flash-Lite hanya melihat delapan pasal terdekat. Model menjawab dengan kutipan atau menolak, lalu kode biasa mencocokkan setiap kutipan kata demi kata. [Cara mengukurnya](docs/ANSWERS.md).
+4. **Layanan.** FastAPI menyajikan jawaban dan halaman React. Prometheus dan Grafana menampilkan penolakan, waktu jawab, dan token. [Cara menjalankannya](docs/SERVICE.md).
+
+## Keputusan penting
+
+| Keputusan | Alasan |
+| --- | --- |
+| Mencari menurut makna, bukan kata kunci atau gabungan | Menemukan 21 dari 24 soal pengembangan. Kata kunci menemukan 13, gabungan 20 |
+| Tanggal menyaring sebelum pencarian mengurutkan | Tanpa itu, hasil pertama sudah usang untuk 7 sampai 10 dari 24 soal |
+| Tidak ada ambang skor untuk menolak | Skor soal sah dan jebakan bertumpang tindih, jadi ambang akan ikut menolak soal sah |
+| Kutipan diperiksa kode, bukan model kedua | Hasilnya selalu sama dan tidak ada biayanya |
+| Berkas, bukan basis data vektor | Mencari di 2.214 potongan teks hanya perlu sekitar 60 ms |
+| Demo publik menampilkan jawaban tersimpan | Tetap gratis, dan pertanyaan pengunjung tidak keluar dari peramban |
+
+## Kelemahan
+
+- Jawaban bisa melewatkan suatu hak, dan pembaca tidak diberi tahu.
+- Yang diperiksa kutipannya, bukan penjelasannya. Kutipan yang benar masih bisa dijelaskan dengan keliru.
+- Peraturan menteri dan peraturan daerah belum ada, begitu juga putusan MK atas UU 13/2003 dari sebelum 2020.
+- Soal ujinya ditulis Claude, yang juga membangun sistemnya, jadi pertanyaan nyata bisa lebih sulit. Jawabannya belum diperiksa ahli hukum.
+- Tanggal harus diisi sendiri, karena tidak dibaca dari pertanyaan.
+
 ## Mencoba sendiri
 
 Perlu [Git](https://git-scm.com) dan [uv](https://docs.astral.sh/uv/getting-started/installation/). uv mengunduh Python 3.12 bila belum ada.
@@ -112,7 +148,7 @@ uv run pytest
 | 5 | Jawaban berkutipan dan penolakan | [Selesai](docs/ANSWERS.md) |
 | 6 | API dan pemantauan | [Selesai](docs/SERVICE.md) |
 | 7 | Dashboard web dan demo publik | [Selesai](https://algibran18.github.io/pasalkerja/) |
-| 8 | Evaluasi akhir dan versi 1.0 | Direncanakan |
+| 8 | Evaluasi akhir dan versi 1.0 | Sedang dikerjakan |
 
 Baca juga [rencana lengkap](docs/PLAN.md), [catatan kemajuan](docs/PROGRESS.md), dan [riwayat versi](CHANGELOG.md) (bahasa Inggris).
 

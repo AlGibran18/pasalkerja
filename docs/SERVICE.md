@@ -93,7 +93,7 @@ cd web && npm ci && npm run dev
 | --- | --- |
 | 5 answers a minute for each visitor | One visitor cannot use up the quota |
 | 7 answers a minute in total | One answer makes two requests, and the free tier allows 15 a minute |
-| 200 answers a day in total | The daily quota is not published; others report about 500 requests |
+| 200 answers a day in total | The free tier allows 500 requests a day, by the message Google sends when they run out |
 
 A question with `ongoing` can count as two answers. The counts live in memory, so a restart resets them. Behind a proxy or in Docker, every visitor can seem to have the same address. That must be solved before a public launch.
 

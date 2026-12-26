@@ -28,6 +28,42 @@ An answer that was right in September 2026 can therefore be wrong today, and old
 | **Measured** | Keyword, semantic, and combined search are compared on the same questions, with their failures published |
 | **Willing to refuse** | Questions the law does not cover are part of the test, and the refusal rate is reported |
 
+## How it works
+
+```mermaid
+flowchart LR
+  Q["Question and date"] --> R["Model rewrites it<br>in legal terms"]
+  R --> S["Search the articles<br>in force on that date"]
+  S --> A["Model answers with quotes,<br>or refuses"]
+  A --> C{"Code finds every<br>quote in the law?"}
+  C -- yes --> Y["Answer, with the lines<br>marked in the official PDF"]
+  C -- no --> N["Refusal"]
+```
+
+1. **Data.** Six official PDFs become 1,851 records, one per paragraph (or per article without paragraphs), each with the dates between which it applied. [How they were checked](docs/DATA_QUALITY.md).
+2. **Search.** The date first removes what did not apply. BGE-M3 then compares the meaning of the question with the rest, on an ordinary processor. [How it was chosen](docs/SEARCH.md).
+3. **Answer.** Gemini 3.5 Flash-Lite sees only the eight closest articles. It answers with quotes or refuses, and plain code checks each quote word for word. [How it is measured](docs/ANSWERS.md).
+4. **Service.** FastAPI serves the answers and the React page. Prometheus and Grafana show the refusals, the response time, and the tokens. [How to run it](docs/SERVICE.md).
+
+## Decisions
+
+| Decision | Reason |
+| --- | --- |
+| Search by meaning, not by keywords or both | It found 21 of 24 development questions. Keywords found 13, and both together 20 |
+| The date filters before the search ranks | Without it, the first result was outdated for 7 to 10 of 24 questions |
+| No score threshold for refusals | The scores of valid questions and traps overlap, so a threshold would refuse valid ones |
+| Code checks the quotes, not a second model | The check gives the same result every time and costs nothing |
+| Files instead of a vector database | A search over 2,214 passages takes about 60 ms |
+| The public demo shows stored answers | It stays free, and no visitor's question leaves the browser |
+
+## Weaknesses
+
+- An answer can leave out a right, and the reader is not told.
+- The check covers the quote, not the explanation. A true quote can still be explained wrongly.
+- Ministerial and regional regulations are missing, and so are Constitutional Court rulings on Law 13/2003 from before 2020.
+- Claude wrote the test questions and also built the system, so real questions may be harder. No lawyer has reviewed the answers.
+- The date must be filled in. It is not read from the question.
+
 ## Quick start
 
 You need [Git](https://git-scm.com) and [uv](https://docs.astral.sh/uv/getting-started/installation/). uv downloads Python 3.12 if it is missing.
@@ -112,7 +148,7 @@ uv run pytest
 | 5 | Cited answers and refusals | [Done](docs/ANSWERS.md) |
 | 6 | API and monitoring | [Done](docs/SERVICE.md) |
 | 7 | Web dashboard and public demo | [Done](https://algibran18.github.io/pasalkerja/) |
-| 8 | Final evaluation and version 1.0 | Planned |
+| 8 | Final evaluation and version 1.0 | In progress |
 
 The [full plan](docs/PLAN.md) and the [progress notes](docs/PROGRESS.md) are in Indonesian. Released changes are in the [changelog](CHANGELOG.md).
 
