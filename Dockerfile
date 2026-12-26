@@ -1,3 +1,11 @@
+FROM node:24-slim AS web
+WORKDIR /app/web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY data/raw/sources.json /app/data/raw/
+COPY web ./
+RUN npm run build
+
 FROM python:3.12-slim-trixie
 
 RUN pip install --no-cache-dir --root-user-action=ignore uv==0.14.0
@@ -9,6 +17,7 @@ RUN uv sync --locked --no-dev --no-install-project
 
 COPY src/pasalkerja src/pasalkerja
 COPY data data
+COPY --from=web /app/web/dist web/dist
 # The model and the index go into the image, so the service starts in seconds and works offline.
 RUN uv sync --locked --no-dev \
     && python -c "from pasalkerja.search.engine import SearchEngine; SearchEngine().semantic"
