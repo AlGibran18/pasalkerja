@@ -24,7 +24,9 @@ export type Answer = {
   citations: Citation[];
   checked: Provision[];
 };
-export type Reply = { note: string; answers: Answer[] };
+/** A mistake that was found by reading a stored answer. */
+export type Reviewed = Answer & { warning?: string };
+export type Reply = { note: string; answers: Reviewed[] };
 
 /** A failure with a message for the visitor. */
 export class AskError extends Error {}

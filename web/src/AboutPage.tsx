@@ -1,5 +1,6 @@
 import sources from "../../data/raw/sources.json";
 import { longDate } from "./dates";
+import { DEMO } from "./demo";
 import { NEW_LAW } from "./laws";
 
 const LAWS = [...sources].sort((a, b) => b.effective_from.localeCompare(a.effective_from));
@@ -120,10 +121,17 @@ export function AboutPage() {
             <b>Ini alat informasi, bukan nasihat hukum.</b> Baca naskah resminya, dan tanyakan ke
             dinas ketenagakerjaan, serikat pekerja, atau ahli hukum sebelum mengambil keputusan.
           </p>
-          <p>
-            <b>Jangan menulis nama atau data pribadi.</b> PasalKerja tidak menyimpan pertanyaanmu,
-            tetapi pertanyaannya dikirim ke Google, yang memakainya untuk memperbaiki produknya.
-          </p>
+          {DEMO ? (
+            <p>
+              <b>Ini versi demo.</b> Jawabannya ditulis model bahasa lebih dulu lalu disimpan. Satu
+              jawaban dipakai untuk semua tanggal selama aturannya tidak berubah.
+            </p>
+          ) : (
+            <p>
+              <b>Jangan menulis nama atau data pribadi.</b> PasalKerja tidak menyimpan pertanyaanmu,
+              tetapi pertanyaannya dikirim ke Google, yang memakainya untuk memperbaiki produknya.
+            </p>
+          )}
           <p>
             Dibuat oleh Al Gibran sebagai proyek terbuka. <a href={REPOSITORY}>Lihat kodenya</a>.
           </p>

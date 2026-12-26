@@ -1,7 +1,7 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import evaluation from "../src/evaluation.json" with { type: "json" };
 import examples from "../src/examples.json" with { type: "json" };
+import { complaints, expectFitAndAccessible } from "./check";
 
 const [contract, , , certificate, holiday] = examples;
 if (!contract || !certificate || !holiday) throw new Error("examples are missing");
@@ -220,26 +220,12 @@ test("every law in the collection links to its official PDF", async ({ page }) =
 
 for (const width of [360, 768, 1440]) {
   test(`every state fits and is accessible at ${width}`, async ({ page }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (error) => errors.push(error.message));
-    page.on("console", (message) => {
-      if (message.type() === "error" || /Content Security Policy/.test(message.text())) {
-        errors.push(message.text());
-      }
-    });
+    const errors = complaints(page);
     const text = `${"Jawaban yang sangat panjang tentang ketenagakerjaan. ".repeat(18)}${"x".repeat(90)}`;
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await reply(page, () => answers({ ...old, text }));
-    const check = async (state: string) => {
-      const size = await page.evaluate(() => document.documentElement.scrollWidth);
-      expect(size, state).toBe(width);
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      expect(
-        violations.map(({ id, nodes }) => [id, nodes[0]?.html]),
-        state,
-      ).toEqual([]);
-    };
+    const check = (state: string) => expectFitAndAccessible(page, width, state);
     await page.goto("/");
     await expect(page.locator(".mark").first()).toBeVisible();
     await check("answer");

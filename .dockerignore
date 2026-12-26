@@ -9,6 +9,7 @@
 !web
 web/node_modules
 web/dist
+web/dist-demo
 web/test-results
 data/ocr
 **/__pycache__

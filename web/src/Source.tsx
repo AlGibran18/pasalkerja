@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Citation } from "./api";
 import { place } from "./laws";
+import { address } from "./paths";
 import { splitAtQuote } from "./quote";
 
 /** The cited article: the page of the official PDF with the quote marked, or its text. */
@@ -85,7 +86,7 @@ function Pages({ citation, onError }: { citation: Citation; onError: () => void 
       {citation.scans.map((scan) => (
         <div className="sheet" key={scan.page}>
           <img
-            src={scan.image}
+            src={address(scan.image)}
             width={1270}
             height={1960}
             alt={`Halaman ${scan.page} ${citation.regulation}. Kutipan: ${citation.quote}`}

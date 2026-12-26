@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:demo": "vite build --mode demo && uv run python -m pasalkerja.demo build",
     "check": "biome check --error-on-warnings . && tsc",
     "test": "playwright test"
   },

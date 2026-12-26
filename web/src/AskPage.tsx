@@ -1,10 +1,12 @@
 import { useEffect, useRef } from "react";
 import type { Draft } from "./App";
 import { isDay, longDate, today } from "./dates";
+import { DEMO, storedState } from "./demo";
 import { EXAMPLES, storedAnswer } from "./examples";
-import { DateField, QuestionForm } from "./Fields";
+import { DateField, QuestionForm, QuestionPicker } from "./Fields";
 import { NEW_LAW } from "./laws";
-import { Failed, Half, Result, Waiting } from "./Result";
+import { address } from "./paths";
+import { Failed, Half, Missing, Result, Waiting } from "./Result";
 import { Timeline } from "./Timeline";
 import type { useAnswer } from "./useAnswer";
 
@@ -16,7 +18,7 @@ type Props = {
 };
 
 export function AskPage({ draft, onDraft, answer, onCompare }: Props) {
-  const { state, send, show } = answer;
+  const { send, show } = answer;
   const result = useRef<HTMLElement>(null);
   // A contract that began under the old law and still runs has two possible answers.
   const canBeOngoing = isDay(draft.date) && draft.date < NEW_LAW.from && today() >= NEW_LAW.from;
@@ -25,6 +27,7 @@ export function AskPage({ draft, onDraft, answer, onCompare }: Props) {
     date: draft.date,
     ongoing: canBeOngoing && draft.ongoing,
   };
+  const state = DEMO ? storedState(now) : answer.state;
   const changed = state.status === "done" && JSON.stringify(now) !== JSON.stringify(state.asked);
 
   const status = state.status;
@@ -33,43 +36,53 @@ export function AskPage({ draft, onDraft, answer, onCompare }: Props) {
     if (status === "loading" && top > window.innerHeight * 0.6) result.current?.scrollIntoView();
   }, [status]);
 
+  const when = (
+    <div className="when">
+      <div>
+        <DateField
+          label="Tanggal kejadian"
+          value={draft.date}
+          onChange={(date) => onDraft({ date })}
+        />
+        <label className={canBeOngoing ? "check" : "check off"}>
+          <input
+            type="checkbox"
+            checked={canBeOngoing && draft.ongoing}
+            disabled={!canBeOngoing}
+            onChange={(event) => onDraft({ ongoing: event.target.checked })}
+          />
+          Masih berjalan sampai sekarang
+        </label>
+      </div>
+      <Timeline day={draft.date} onChange={(date) => onDraft({ date })} />
+    </div>
+  );
+
   return (
     <main>
       <h1 className="hidden">Tanya hukum ketenagakerjaan menurut tanggal kejadian</h1>
-      <QuestionForm
-        question={draft.question}
-        onQuestion={(question) => onDraft({ question })}
-        dates={[draft.date]}
-        action="Cari jawaban"
-        onSubmit={() => send(now)}
-        examples={EXAMPLES}
-        onExample={(example) => {
-          const [first] = example.answers;
-          if (!first) return;
-          onDraft({ question: example.question, date: first.date, ongoing: false });
-          show(storedAnswer(example.question, first));
-        }}
-      >
-        <div className="when">
-          <div>
-            <DateField
-              label="Tanggal kejadian"
-              value={draft.date}
-              onChange={(date) => onDraft({ date })}
-            />
-            <label className={canBeOngoing ? "check" : "check off"}>
-              <input
-                type="checkbox"
-                checked={canBeOngoing && draft.ongoing}
-                disabled={!canBeOngoing}
-                onChange={(event) => onDraft({ ongoing: event.target.checked })}
-              />
-              Masih berjalan sampai sekarang
-            </label>
-          </div>
-          <Timeline day={draft.date} onChange={(date) => onDraft({ date })} />
-        </div>
-      </QuestionForm>
+      {DEMO ? (
+        <QuestionPicker question={draft.question} onQuestion={(question) => onDraft({ question })}>
+          {when}
+        </QuestionPicker>
+      ) : (
+        <QuestionForm
+          question={draft.question}
+          onQuestion={(question) => onDraft({ question })}
+          dates={[draft.date]}
+          action="Cari jawaban"
+          onSubmit={() => send(now)}
+          examples={EXAMPLES}
+          onExample={(example) => {
+            const [first] = example.answers;
+            if (!first) return;
+            onDraft({ question: example.question, date: first.date, ongoing: false });
+            show(storedAnswer(example.question, first));
+          }}
+        >
+          {when}
+        </QuestionForm>
+      )}
 
       {changed && (
         <p className="changed" role="status">
@@ -86,6 +99,14 @@ export function AskPage({ draft, onDraft, answer, onCompare }: Props) {
           <div className="left">
             <h2 className="answer">Tulis pertanyaan, lalu isi tanggal kejadiannya.</h2>
           </div>
+        )}
+        {state.status === "missing" && (
+          <>
+            <div className="left">
+              <Missing message={state.message} />
+            </div>
+            <div className="desk" />
+          </>
         )}
         {state.status === "loading" && (
           <>
@@ -121,7 +142,7 @@ export function AskPage({ draft, onDraft, answer, onCompare }: Props) {
                 {state.reply.note && <p className="aside">{state.reply.note}</p>}
                 <p className="aside">
                   <a
-                    href="/bandingkan"
+                    href={address("/bandingkan")}
                     onClick={(event) => {
                       if (event.metaKey || event.ctrlKey || event.shiftKey) return;
                       event.preventDefault();
