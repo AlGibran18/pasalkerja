@@ -11,7 +11,7 @@
 
 - `dev.jsonl` is for tuning. `locked.jsonl` is scored once, in stage 8. It is public like the rest of the repository, so "locked" means not used for tuning, not secret.
 - `older_laws.jsonl` holds the articles of Law 13/2003 and Law 6/2023 that the key needs, copied from the official PDFs. Those laws join the index in stage 4.
-- `locked.sha256` will hold the fingerprint of the locked questions once they are approved.
+- `locked.sha256` holds the fingerprint of the locked questions, approved on 26 December 2026. A test fails if they change.
 
 ## Fields
 
@@ -58,5 +58,5 @@ uv run python -m pasalkerja.evaluation.review
 
 ## Limits
 
-- Claude wrote all the questions and also builds the system, so the questions may suit the system better than real ones would. The key counts as approved only once `locked.sha256` exists.
+- Claude wrote all the questions and also builds the system, so the questions may suit the system better than real ones would. The project owner approved the key.
 - The key covers what the law says, not how courts apply it.

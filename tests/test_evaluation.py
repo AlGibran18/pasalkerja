@@ -8,7 +8,6 @@ import pytest
 from pasalkerja.evaluation import questions as questions_module
 from pasalkerja.evaluation.questions import (
     EVAL_DIR,
-    LOCK_FILE,
     TRAP_REASONS,
     Question,
     check_lock,
@@ -132,8 +131,7 @@ def test_wilson_interval() -> None:
 def test_locked_questions_match_their_fingerprint(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    if LOCK_FILE.exists():
-        check_lock()
+    check_lock()
     lock = tmp_path / "locked.sha256"
     monkeypatch.setattr(questions_module, "LOCK_FILE", lock)
     with pytest.raises(ValueError, match="not been approved"):
