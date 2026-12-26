@@ -214,21 +214,24 @@ Tambah folder lain hanya saat dibutuhkan.
 
 ## 6. Set uji
 
-100 soal, dengan 30 untuk pengembangan dan 70 terkunci:
+116 soal, dengan 30 untuk pengembangan dan 86 terkunci:
 
 | Jenis | Pengembangan | Terkunci | Contoh |
 | --- | ---: | ---: | --- |
 | Langsung | 15 | 35 | Berapa lama kontrak kerja boleh dibuat? |
 | Sadar waktu | 6 | 14 | Berapa batas kontrak yang dibuat pada 2024? |
 | Gabungan beberapa pasal | 3 | 7 | Kontrak diputus lebih awal, apa saja hak saya? |
-| Jebakan | 6 | 14 | Berapa tarif pajak penghasilan karyawan? |
+| Jebakan | 6 | 30 | Berapa tarif pajak penghasilan karyawan? |
+
+Tanggal kejadian berarti tanggal kontrak dibuat atau diperpanjang untuk soal kontrak, dan tanggal PHK untuk soal pesangon. Untuk lembur dan istirahat, artinya tanggal bekerja. Soal jebakan terkunci dinaikkan dari 14 menjadi 30 supaya rentang ketidakpastiannya lebih sempit.
 
 Aturannya:
 
+- Al menulis atau mengubah sekitar 15 soal terkunci, supaya tidak semua soal berasal dari pembuat sistemnya.
 - Tulis soal seperti orang awam bertanya. Jangan menyalin kata-kata pasal, karena itu membuat pencarian kata kunci tampak lebih hebat dari kenyataannya.
 - Setiap soal menyimpan pasal jawaban, jawaban singkat, jenis, dan tanggal bila ada.
-- Setelah Al menyetujui kunci jawaban, catat SHA-256 berkas 70 soal.
-- Jangan memakai 70 soal untuk menyetel apa pun. Nilai satu kali di Tahap 8.
+- Setelah Al menyetujui kunci jawaban, catat SHA-256 berkas 86 soal.
+- Jangan memakai 86 soal untuk menyetel apa pun. Nilai satu kali di Tahap 8.
 - Bila soal terkunci terbukti salah kunci, laporkan perbaikannya secara terbuka.
 
 | Ukuran | Arti | Target awal |
@@ -238,7 +241,7 @@ Aturannya:
 | Penolakan benar | Jebakan yang ditolak | ≥ 80% |
 | Penolakan keliru | Soal sah yang ikut ditolak | ≤ 10% |
 
-Target boleh direvisi dengan persetujuan Al sebelum 70 soal dibuka. Setelah itu, laporkan hasil apa adanya. Sertakan rentang kepercayaan 95%, karena jumlah soalnya masih sedikit.
+Target boleh direvisi dengan persetujuan Al sebelum 86 soal dibuka. Setelah itu, laporkan hasil apa adanya. Sertakan rentang kepercayaan 95%, karena jumlah soalnya masih sedikit.
 
 ## 7. Tahapan
 
@@ -263,14 +266,14 @@ Target boleh direvisi dengan persetujuan Al sebelum 70 soal dibuka. Setelah itu,
 
 ### Tahap 2: set uji
 
-- Susun draf 100 soal beserta kunci jawabannya, termasuk soal sadar waktu
+- Susun draf 116 soal beserta kunci jawabannya, termasuk soal sadar waktu
 - Buat tampilan yang memudahkan Al memeriksa soal di samping bunyi pasal
 - Buat skrip penilai
 
 Kunci soal sadar waktu yang memakai aturan lama diverifikasi dari PDF resminya di tahap ini, walau peraturannya baru masuk indeks di Tahap 4.
 
 **Dipaparkan:** seluruh soal dan kuncinya.
-**Lulus bila:** Al sudah menyetujui kunci jawaban, dan sidik jari 70 soal tercatat.
+**Lulus bila:** Al sudah menyetujui kunci jawaban, dan sidik jari 86 soal tercatat.
 
 ### Tahap 3: pencarian
 
@@ -327,7 +330,7 @@ Ikuti bagian 8, "Arah desain dashboard".
 
 ### Tahap 8: publikasi
 
-- Nilai 70 soal terkunci satu kali, laporkan hasilnya, dan perbarui halaman Evaluasi
+- Nilai 86 soal terkunci satu kali, laporkan hasilnya, dan perbarui halaman Evaluasi
 - Al memeriksa sampel ketepatan kutipan
 - README lengkap: demo, tabel hasil, arsitektur, keputusan, kelemahan, dan cara menjalankan
 - Rekaman demo singkat, studi kasus untuk `algibran-portfolio`, dan rilis `v1.0.0`

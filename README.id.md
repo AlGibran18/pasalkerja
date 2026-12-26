@@ -6,7 +6,7 @@
 
 PasalKerja akan menjawab pertanyaan tentang hukum ketenagakerjaan Indonesia. Sistem mencari pasal yang relevan, menjawab dengan kutipan pasal itu, dan menolak bila peraturan yang dimilikinya tidak mendukung jawaban.
 
-> **Status: data siap, belum bisa menjawab.** Repo ini berisi naskah UU 27/2026 dan PP 35/2021 yang sudah dicocokkan dengan PDF resmi. Pencarian dan hasil evaluasi belum ada.
+> **Status: data siap, belum bisa menjawab.** Repo ini berisi naskah UU 27/2026 dan PP 35/2021 yang sudah dicocokkan dengan PDF resmi. [Set uji](eval/README.md) beserta kunci jawabannya sedang diperiksa. Pencarian dan hasil evaluasi belum ada.
 
 > **Ini alat informasi, bukan nasihat hukum.** Periksa naskah resmi atau tanyakan kepada ahlinya sebelum mengambil keputusan.
 

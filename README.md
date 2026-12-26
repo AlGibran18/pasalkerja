@@ -6,7 +6,7 @@
 
 PasalKerja will answer questions about Indonesian labor law. It finds the relevant articles, answers with citations to them, and refuses when the law it holds does not support an answer.
 
-> **Status: data ready, no answers yet.** The repository holds the text of Law 27/2026 and Regulation 35/2021, checked against the official PDFs. There is no search or evaluation result so far.
+> **Status: data ready, no answers yet.** The repository holds the text of Law 27/2026 and Regulation 35/2021, checked against the official PDFs. A [question set](eval/README.md) with an answer key is under review. There is no search or evaluation result so far.
 
 > **This is an information tool, not legal advice.** Check the official text or ask a professional before you act on it.
 
