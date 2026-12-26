@@ -85,11 +85,15 @@ def test_item_out_of_order_is_reported() -> None:
 @pytest.mark.parametrize("source_id", SOURCE_IDS)
 def test_real_documents_have_consistent_numbers_and_lists(source_id: str) -> None:
     lines, unclear = clean_document(load_readings(source_id), load_corrections(source_id))
-    start = next(i for i, line in enumerate(lines) if line.text == "BAB I")
-    first_page = lines[start].page
+    first_page = next(line.page for line in lines if line.text in ("BAB I", "Pasal 81"))
     assert number_conflicts("\n".join(line.text for line in lines)) == []
     assert [
-        line for line in unclear if line.page > first_page and "PASAL DEMI" not in line.text
+        line
+        for line in unclear
+        if line.page > first_page
+        and "PASAL DEMI" not in line.text
+        and not line.text.startswith("07.00")  # a time, not a list mark
+        and "kekosongan hukum" not in line.text  # a list in the general elucidation
     ] == []
 
 

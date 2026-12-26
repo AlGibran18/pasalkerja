@@ -5,11 +5,13 @@ A document that breaks this order stops the build instead of giving a wrong reco
 """
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass, field
+from string import ascii_uppercase
 
 from pasalkerja.corpus.clean import Line
 
-ARTICLE = re.compile(r"Pasal (\d+)")
+ARTICLE = re.compile(r"Pasal ?(\d+[A-Z]?)")
 CHAPTER = re.compile(r"BAB ([IVXL]+)")
 SECTION = re.compile(r"(?:Bagian|Paragraf) [A-Z\d]\w*(?: \w+)?")
 PARAGRAPH = re.compile(r"\((\d+)\) (?=\S)")
@@ -36,7 +38,7 @@ class Unit:
 
 @dataclass
 class Article:
-    number: int
+    number: str
     page: int
     chapter: str = ""
     chapter_title: str = ""
@@ -47,7 +49,7 @@ def join_lines(lines: list[str]) -> str:
     """Join printed lines, giving each list item its own line.
 
     A hyphen at the end of a line always belongs to a compound such as "perundang-undangan",
-    because these documents do not break words.
+    because these documents do not break words. The same goes for the slash in "pekerja/buruh".
     """
     text = ""
     for line in lines:
@@ -57,29 +59,39 @@ def join_lines(lines: list[str]) -> str:
             text += "\n" + line
         elif line.startswith(CLOSING_MARK):
             text += "\n" + line.removeprefix(CLOSING_MARK)
-        elif text.endswith("-"):
+        elif text.endswith(("-", "/")):
             text += line
         else:
             text += " " + line
     return text
 
 
-def split_articles(lines: list[Line], paragraph: re.Pattern[str]) -> list[Article]:
+def split_articles(
+    lines: list[Line], paragraph: re.Pattern[str], numbers: Sequence[str] | None = None
+) -> list[Article]:
+    """Split lines into articles, which must be numbered 1, 2, 3 or else as given in numbers."""
     articles: list[Article] = []
     chapter = ""
     title: list[str] = []
     in_heading = True
     previous = ""
-    for line in lines:
+    for index, line in enumerate(lines):
         text = line.text
         starts_block = in_heading or bool(SENTENCE_END.search(previous))
+        if not starts_block and index + 1 < len(lines) and (match := ARTICLE.fullmatch(text)):
+            # An article that lost its final dot still ends where the next number starts.
+            following = str(len(articles) + 1) if numbers is None else ""
+            starts_block = (
+                match[1] == following and lines[index + 1].text[0] in "(" + ascii_uppercase
+            )
         if starts_block and (match := CHAPTER.fullmatch(text)):
             chapter, title, in_heading = match[1], [], True
         elif starts_block and (match := ARTICLE.fullmatch(text)):
-            number = int(match[1])
-            if number != len(articles) + 1:
-                raise StructureError(f"page {line.page}: Pasal {number} after {len(articles)}")
-            articles.append(Article(number, line.page, chapter, " ".join(title)))
+            count = len(articles)
+            expected = str(count + 1) if numbers is None else [*numbers, "no more"][count]
+            if match[1] != expected:
+                raise StructureError(f"page {line.page}: Pasal {match[1]}, expected {expected}")
+            articles.append(Article(match[1], line.page, chapter, " ".join(title)))
             in_heading = False
         elif starts_block and SECTION.fullmatch(text):
             in_heading = True
@@ -88,7 +100,12 @@ def split_articles(lines: list[Line], paragraph: re.Pattern[str]) -> list[Articl
                 title.append(text)
         else:
             units = articles[-1].units
-            match = paragraph.match(text) if starts_block or not units else None
+            match = paragraph.match(text)
+            if match and not (starts_block or not units):
+                # A paragraph that lost its final dot still ends where the next number starts.
+                follows = units[-1].number is not None and int(match[1]) == units[-1].number + 1
+                if not follows or re.search(r"(?:\bayat|\bdan|\batau|,)$", previous):
+                    match = None
             if match:
                 number = int(match[1])
                 last = units[-1].number if units else 0
@@ -103,6 +120,8 @@ def split_articles(lines: list[Line], paragraph: re.Pattern[str]) -> list[Articl
             if text:
                 units[-1].lines.append(text)
         previous = line.text
+    if numbers is not None and len(articles) != len(numbers):
+        raise StructureError(f"{len(articles)} articles, expected {len(numbers)}")
     return articles
 
 

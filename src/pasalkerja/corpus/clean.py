@@ -17,14 +17,29 @@ from pasalkerja.sources import RAW_DIR
 
 CORRECTIONS_FILE = RAW_DIR.parent / "corrections.json"
 
-PAGE_NUMBER = re.compile(r"\W*\d{1,3}\W*|- 4D -|2 -")
+PAGE_NUMBER = re.compile(r"\W*\d{1,3}\W*|- \S{1,5} -|2 -")
 CATCHWORD = re.compile(r".{1,40}\.\s?\.")
 PARAGRAPH_MARK = re.compile(r"^\W{0,2}\(([\dlISZ]{1,3})\)?(?=\s)")
 ITEM_MARK = re.compile(
     r"^\W{0,2}(?P<mark>\d{1,2}(?!\.\d{3})|[A-Za-z]{1,2}|[jJ]+-?)\s?[.\-]{1,2}\s?(?:['—]\s)?(?=\S)"
 )
+AMENDMENT = re.compile(r"(\d+)\. ?(Ketentuan Pasal|Pasal|Di ?antara Pasal|Judul) ?\w")
+LOST_DOT = re.compile(
+    r"^([a-z]|1) (?:[^\w(]{1,2} ?)?(?!(?:dan|atau|sampai|terhadap|yang)\b)(?=[A-Za-z])"
+)
 PERCENT = re.compile(r"(?P<figure>\S+)(?P<gap>\s\()(?P<words>[a-z]+(?:\s[a-z]+)*)(?=\spersen\))")
 
+NATIVE_FURNITURE = re.compile(
+    r"BIROHUKUM|S\.kmart\.- Jendenl|KEMENTERIAN TENAGA KERJA DAN TRAHSMIGRASI RI"
+    r"|Biro Hukum Sekretariat Jenderal|(?:\d+ )?Kementerian Ketenagakerjaan(?: \d+)?"
+)
+
+NATIVE_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"[“”]"), '"'),
+    (re.compile(r"\s(?=[:;,.)](?:\s|$|[;,.)]))"), ""),
+    (re.compile(r"\.\.$"), "."),
+    (re.compile(r"(?<=[a-z]-)\s(?=[a-z])|(?<=[a-z]/)\s(?=[A-Za-z])|(?<=[a-z])\s(?=/[A-Za-z])"), ""),
+)
 RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"[“”]"), '"'),
     # Specks and stretched spaces that OCR reads as marks.
@@ -57,6 +72,27 @@ def load_corrections(
         if entry["source"] == source_id:
             corrections.setdefault(entry["page"], []).append((entry["read"], entry["printed"]))
     return corrections
+
+
+def restore_dots(lines: list[str]) -> list[str]:
+    """Read "a lembaga" as "a. lembaga" where a new list item can start."""
+    result = []
+    for previous, line in zip([";", *lines], lines, strict=False):  # a page can start with an item
+        if re.search(r"[:;,](?: (?:dan|atau|dan/atau))?$", previous):
+            line = LOST_DOT.sub(r"\1. ", line)
+        result.append(line)
+    return result
+
+
+def native_lines(text: str) -> list[str]:
+    """Drop the letterhead that the ministry added to the pages of a typed PDF."""
+    lines: list[str] = []
+    for line in (" ".join(line.split()) for line in text.splitlines()):
+        for pattern, replacement in NATIVE_RULES:
+            line = pattern.sub(replacement, line)
+        if line and not NATIVE_FURNITURE.fullmatch(line):
+            lines.append(line)
+    return restore_dots(lines)
 
 
 def body_lines(text: str) -> list[str]:
@@ -112,12 +148,18 @@ def restore_semicolons(lines: list[str], embedded: str) -> list[str]:
 
 
 def clean_page(reading: PageReading, corrections: Iterable[tuple[str, str]] = ()) -> list[str]:
-    text = "\n".join(repair_line(line) for line in body_lines(reading.ocr))
-    text = PERCENT.sub(repair_percent, text)
+    if reading.ocr:
+        text = "\n".join(repair_line(line) for line in body_lines(reading.ocr))
+        text = "\n".join(restore_dots(text.splitlines()))
+        text = PERCENT.sub(repair_percent, text)
+    else:
+        text = "\n".join(native_lines(reading.embedded))
     for read, printed in corrections:
         if text.count(read) != 1:
             raise ValueError(f"page {reading.page}: {read!r} occurs {text.count(read)} times")
         text = text.replace(read, printed)
+    if not reading.ocr:
+        return text.splitlines()
     return restore_semicolons([line for line in text.splitlines() if line], reading.embedded)
 
 
@@ -156,6 +198,11 @@ def repair_items(lines: list[Line]) -> tuple[list[Line], list[Line]]:
     expected: list[str] = []
     previous = ""
     for line in lines:
+        if AMENDMENT.match(line.text):
+            expected = []
+            previous = line.text
+            repaired.append(line)
+            continue
         match = ITEM_MARK.match(line.text)
         if re.match(r"\(\d+\)\s|Pasal \d+$|Ayat \(\d+\)$", line.text):
             expected = []

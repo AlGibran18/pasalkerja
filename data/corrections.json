@@ -205,12 +205,6 @@
   },
   {
     "source": "pp-35-2021",
-    "page": 10,
-    "read": "\n1 tanda tangan para pihak",
-    "printed": "\ni. tanda tangan para pihak"
-  },
-  {
-    "source": "pp-35-2021",
     "page": 12,
     "read": "masa kerja x 1 (satu) bulan Upah,\n12",
     "printed": "masa kerja/12 x 1 (satu) bulan Upah;"
@@ -304,5 +298,53 @@
     "page": 56,
     "read": " oleh Pengusaha,\njumlah a sampai",
     "printed": " oleh Pengusaha,\n¶ jumlah a sampai"
+  },
+  {
+    "source": "uu-11-2020",
+    "page": 86,
+    "read": "Pasal 908",
+    "printed": "Pasal 90B"
+  },
+  {
+    "source": "perppu-2-2022",
+    "page": 554,
+    "read": "Pasal 90OA",
+    "printed": "Pasal 90A"
+  },
+  {
+    "source": "uu-6-2023",
+    "page": 31,
+    "read": "Pasal 90OA",
+    "printed": "Pasal 90A"
+  },
+  {
+    "source": "uu-6-2023",
+    "page": 26,
+    "read": "hari untuk &",
+    "printed": "hari untuk 6"
+  },
+  {
+    "source": "uu-6-2023",
+    "page": 71,
+    "read": "lan alasan karena",
+    "printed": "lain alasan karena"
+  },
+  {
+    "source": "perppu-2-2022",
+    "page": 549,
+    "read": "hari untuk &",
+    "printed": "hari untuk 6"
+  },
+  {
+    "source": "perppu-2-2022",
+    "page": 1015,
+    "read": "lan alasan karena",
+    "printed": "lain alasan karena"
+  },
+  {
+    "source": "uu-13-2003",
+    "page": 38,
+    "read": "pengurus seri-\nkat",
+    "printed": "pengurus serikat"
   }
 ]
