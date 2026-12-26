@@ -28,6 +28,7 @@ from pasalkerja.search.engine import SearchEngine
 REPORT = EVAL_DIR / "results" / "answers.jsonl"
 FINAL_REPORT = EVAL_DIR / "results" / "final-answers.jsonl"
 REPLIES = EVAL_DIR.parent / "build" / "replies"
+FINAL_REPLIES = EVAL_DIR / "results" / "final-replies"  # kept in Git, so the run can continue
 INTERVAL = 4.2  # seconds between requests; the free tier allows about 15 a minute
 
 
@@ -90,8 +91,9 @@ def main() -> None:
         options.output = FINAL_REPORT
         if FINAL_REPORT.exists():
             raise SystemExit("The locked questions were already answered. They are used once.")
+    replies = FINAL_REPLIES if options.locked else REPLIES
     questions = load_questions("locked" if options.locked else "dev")
-    answerer = Answerer(SearchEngine(), Remembering(llm.Gemini()))
+    answerer = Answerer(SearchEngine(), Remembering(llm.Gemini(), replies))
     answers = []
     for question in questions:
         answers.append(answerer.answer(question.question, question.date or TODAY))

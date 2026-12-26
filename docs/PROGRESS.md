@@ -1,8 +1,8 @@
 # Progress
 
-- Tahap sekarang: 7
-- Status: selesai, demo tayang di https://algibran18.github.io/pasalkerja/. Tahap 8 menunggu ACC Al
-- PR terakhir: rilis 0.8.0 (`phase-7/release-0.8.0`)
+- Tahap sekarang: 8
+- Status: ujian akhir terhenti di soal ke-33 dari 86 karena jatah harian Gemini habis. Dilanjutkan setelah jatahnya pulih
+- PR terakhir: rilis 0.8.0. Tahap 8 dikerjakan di `phase-8/final-evaluation`
 - Keputusan Al:
   - 26 Desember 2026: rencana dan hasil Tahap 0 disetujui, Tahap 1 dimulai.
   - `PLAN.md` masuk repo tanpa email, dengan koreksi dari PDF resmi.
@@ -26,7 +26,7 @@
   - Batas per pengunjung memakai alamat IP. Di balik Docker atau proxy, semua pengunjung bisa tampak satu alamat. Demo publik tidak terpengaruh karena tidak punya server.
   - Hitungan batas disimpan di memori, jadi kembali nol saat layanan dinyalakan ulang.
   - Pada tingkat gratis, Google memakai isi pertanyaan untuk memperbaiki produknya. Halaman memperingatkan pengguna agar tidak menulis data pribadi. Demo publik tidak mengirim apa pun.
-  - Tingkat gratis dibatasi 15 permintaan per menit (dari pesan galat Google), dan kadang menolak karena sibuk. Batas harian tidak diumumkan resmi (laporan pihak ketiga: sekitar 500 permintaan) dan bisa berubah.
+  - Tingkat gratis dibatasi 15 permintaan per menit (dari pesan galat Google), dan kadang menolak karena sibuk. Batas hariannya 500 permintaan (dari pesan galat Google, 26 Desember 2026), dihitung ulang tengah malam waktu Pasifik.
   - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.5.0` sudah terbit, begitu juga `v0.6.0`. `v0.7.0` dan `v0.8.0` menunggu.
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
   - Semua target tercapai pada 30 soal pengembangan, tetapi soalnya sedikit, jadi belum terbukti. Rinciannya di `ANSWERS.md`.
@@ -35,4 +35,4 @@
   - Putusan MK atas UU 13/2003 sebelum 2020 belum dimuat. Kunci `locked-043` bersandar pada UU ini dan perlu dicek terhadap putusan itu sebelum Tahap 8.
   - Unduhan model lewat jalur `xet` diblokir jaringan sesi cloud. Pakai `HF_HUB_DISABLE_XET=1`.
   - Demo tidak punya jawaban untuk dua masa peralihan (2 November 2020 sampai 1 Februari 2021, dan 30 Desember 2022 sampai 30 Maret 2023). Halamannya mengatakan itu.
-- Langkah berikutnya: ujian akhir dan versi 1.0 (Tahap 8).
+- Langkah berikutnya: jalankan `uv run --env-file .env python -m pasalkerja.answer.evaluate --locked` sampai selesai, tanpa mengubah sistem. Lalu baca semua jawabannya, perbarui halaman Evaluasi (belum bisa dibangun sebelum berkas hasilnya ada), dan README.
