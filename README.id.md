@@ -6,9 +6,11 @@
 
 PasalKerja menjawab pertanyaan tentang hukum ketenagakerjaan Indonesia. Sistem mencari pasal yang relevan, menjawab dengan kutipan pasal itu, dan menolak bila peraturan yang dimilikinya tidak mendukung jawaban.
 
-> **Status: sudah bisa menjawab dengan kutipan lewat baris perintah dan API.** Repo ini berisi enam peraturan, dari UU 13/2003 sampai UU 27/2026, yang sudah [dicocokkan dengan PDF resmi](docs/DATA_QUALITY.md). Jawaban hanya memakai aturan yang berlaku pada tanggal kejadian, dan setiap kutipan diperiksa oleh kode. Pada 30 soal pengembangan, [33 dari 34 kutipan tepat, 6 jebakan ditolak semua, dan tidak ada soal sah yang ditolak](docs/ANSWERS.md). Ujian akhir dengan 86 soal lain belum dilakukan.
+> **Status: sudah bisa menjawab dengan kutipan lewat halaman web, API, dan baris perintah.** Repo ini berisi enam peraturan, dari UU 13/2003 sampai UU 27/2026, yang sudah [dicocokkan dengan PDF resmi](docs/DATA_QUALITY.md). Jawaban hanya memakai aturan yang berlaku pada tanggal kejadian, dan setiap kutipan diperiksa oleh kode. Pada 30 soal pengembangan, [33 dari 34 kutipan tepat, 6 jebakan ditolak semua, dan tidak ada soal sah yang ditolak](docs/ANSWERS.md). Ujian akhir dengan 86 soal lain belum dilakukan.
 
 > **Ini alat informasi, bukan nasihat hukum.** Periksa naskah resmi atau tanyakan kepada ahlinya sebelum mengambil keputusan.
+
+![Halaman dengan pertanyaan, garis waktu undang-undang, jawaban, dan baris yang distabilo di PDF resmi](docs/images/ask.png)
 
 ## Masalahnya
 
@@ -76,7 +78,7 @@ Nyalakan [API, Prometheus, dan Grafana](docs/SERVICE.md) dengan [Docker](https:/
 docker compose up --build --wait
 ```
 
-Lalu coba API-nya di http://localhost:8000/docs dan lihat angkanya di http://localhost:3000.
+Lalu buka http://localhost:8000, coba API-nya di http://localhost:8000/docs, dan lihat angkanya di http://localhost:3000.
 
 Jalankan pemeriksaan yang sama dengan CI:
 
@@ -107,7 +109,7 @@ uv run pytest
 | 4 | Peraturan lama dan pencarian menurut tanggal | [Selesai](docs/SEARCH.md) |
 | 5 | Jawaban berkutipan dan penolakan | [Selesai](docs/ANSWERS.md) |
 | 6 | API dan pemantauan | [Selesai](docs/SERVICE.md) |
-| 7 | Dashboard web dan demo publik | Direncanakan |
+| 7 | Dashboard web dan demo publik | Sedang dikerjakan |
 | 8 | Evaluasi akhir dan versi 1.0 | Direncanakan |
 
 Baca juga [rencana lengkap](docs/PLAN.md), [catatan kemajuan](docs/PROGRESS.md), dan [riwayat versi](CHANGELOG.md) (bahasa Inggris).
@@ -118,4 +120,4 @@ Naskah peraturan berasal dari publikasi resmi [JDIH Kemnaker](https://jdih.kemna
 
 ## Lisensi
 
-Kode berlisensi [MIT](LICENSE).
+Kode berlisensi [MIT](LICENSE). Halamannya memakai huruf Mona Sans (SIL Open Font License) dan TeX Gyre Bonum ([GUST Font License](web/src/fonts/GUST-FONT-LICENSE.txt)).

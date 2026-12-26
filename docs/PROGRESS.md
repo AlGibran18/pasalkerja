@@ -1,8 +1,8 @@
 # Progress
 
 - Tahap sekarang: 7
-- Status: 7a, menunggu Al memilih rancangan
-- PR terakhir: layanan dan pemantauan (`phase-6/service`)
+- Status: 7b selesai, menunggu ACC Al
+- PR terakhir: halaman Tanya dan Bandingkan (`phase-7/ask-and-compare`)
 - Keputusan Al:
   - 26 Desember 2026: rencana dan hasil Tahap 0 disetujui, Tahap 1 dimulai.
   - `PLAN.md` masuk repo tanpa email, dengan koreksi dari PDF resmi.
@@ -17,7 +17,10 @@
   - Sebelum mulai tahap baru, hasil tahap sebelumnya dicek ulang dari salinan bersih.
   - Hasil Tahap 5 disetujui, Tahap 6 dimulai.
   - Hasil Tahap 6 disetujui, Tahap 7 dimulai dengan dua rancangan: "Naskah" dan "Garis waktu".
+  - Kedua rancangan ditolak karena kurang menarik. Rancangan ketiga, "Stabilo", disetujui dan dibangun.
 - Masalah terbuka:
+  - Sekitar 2% kutipan tidak bisa ditandai di gambar halaman karena teks pindaiannya rusak. Halamannya tetap tampil, tanpa stabilo.
+  - PDF Perppu 2/2022 tidak ada di repo, jadi kutipannya tampil sebagai teks saja.
   - Batas per pengunjung memakai alamat IP. Di balik Docker atau proxy, semua pengunjung bisa tampak satu alamat. Harus diselesaikan sebelum demo publik di Tahap 7.
   - Hitungan batas disimpan di memori, jadi kembali nol saat layanan dinyalakan ulang.
   - Pada tingkat gratis, Google memakai isi pertanyaan untuk memperbaiki produknya. Demo publik harus memperingatkan pengguna agar tidak menulis data pribadi.
@@ -29,4 +32,4 @@
   - Jawaban `dev-022` kurang uang kompensasi pada dua kali percobaan: sekali pasalnya tidak ditemukan, sekali model melewatkannya.
   - Putusan MK atas UU 13/2003 sebelum 2020 belum dimuat. Kunci `locked-043` bersandar pada UU ini dan perlu dicek terhadap putusan itu sebelum Tahap 8.
   - Unduhan model lewat jalur `xet` diblokir jaringan sesi cloud. Pakai `HF_HUB_DISABLE_XET=1`.
-- Langkah berikutnya: setelah Al memilih, bangun halaman Tanya dan Bandingkan (7b).
+- Langkah berikutnya: halaman Evaluasi dan Tentang (7c).

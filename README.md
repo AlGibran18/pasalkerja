@@ -6,9 +6,11 @@
 
 PasalKerja answers questions about Indonesian labor law. It finds the relevant articles, answers with citations to them, and refuses when the law it holds does not support an answer.
 
-> **Status: answers with citations work on the command line and through an API.** The repository holds six regulations, from Law 13/2003 to Law 27/2026, [checked against the official PDFs](docs/DATA_QUALITY.md). Answers use only the law in force on the date of the event, and code checks every quote. On 30 development questions, [33 of 34 citations were right, all 6 traps were refused, and no valid question was](docs/ANSWERS.md). The final test on 86 other questions is still to come.
+> **Status: answers with citations work on a web page, through an API, and on the command line.** The repository holds six regulations, from Law 13/2003 to Law 27/2026, [checked against the official PDFs](docs/DATA_QUALITY.md). Answers use only the law in force on the date of the event, and code checks every quote. On 30 development questions, [33 of 34 citations were right, all 6 traps were refused, and no valid question was](docs/ANSWERS.md). The final test on 86 other questions is still to come.
 
 > **This is an information tool, not legal advice.** Check the official text or ask a professional before you act on it.
+
+![The page with a question, a timeline of the laws, the answer, and the marked lines in the official PDF](docs/images/ask.png)
 
 ## The problem
 
@@ -76,7 +78,7 @@ Start the [API, Prometheus, and Grafana](docs/SERVICE.md) with [Docker](https://
 docker compose up --build --wait
 ```
 
-Then try the API at http://localhost:8000/docs and see the numbers at http://localhost:3000.
+Then open http://localhost:8000, try the API at http://localhost:8000/docs, and see the numbers at http://localhost:3000.
 
 Run the same checks as CI:
 
@@ -107,7 +109,7 @@ uv run pytest
 | 4 | Older laws and search by date | [Done](docs/SEARCH.md) |
 | 5 | Cited answers and refusals | [Done](docs/ANSWERS.md) |
 | 6 | API and monitoring | [Done](docs/SERVICE.md) |
-| 7 | Web dashboard and public demo | Planned |
+| 7 | Web dashboard and public demo | In progress |
 | 8 | Final evaluation and version 1.0 | Planned |
 
 The [full plan](docs/PLAN.md) and the [progress notes](docs/PROGRESS.md) are in Indonesian. Released changes are in the [changelog](CHANGELOG.md).
@@ -118,4 +120,4 @@ The laws come from the official [JDIH Kemnaker](https://jdih.kemnaker.go.id/pera
 
 ## License
 
-The code is under the [MIT license](LICENSE).
+The code is under the [MIT license](LICENSE). The page uses Mona Sans (SIL Open Font License) and TeX Gyre Bonum ([GUST Font License](web/src/fonts/GUST-FONT-LICENSE.txt)).

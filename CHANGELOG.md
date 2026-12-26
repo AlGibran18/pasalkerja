@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add a web page with the answer beside the official PDF, where the quoted lines are marked.
+- Compare the answers to one question on two dates.
+- Send the marked lines, the whole article, and the provisions that were checked before a refusal with each answer.
 - Refuse broken characters and requests over 16 kB, and stop sending a wrong request back.
 
 ## 0.7.0
