@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Refuse broken characters and requests over 16 kB, and stop sending a wrong request back.
+
 ## 0.7.0
 
 A service. PasalKerja now answers over HTTP, with monitoring.

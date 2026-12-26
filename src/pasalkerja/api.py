@@ -8,13 +8,15 @@ import logging
 import sys
 import time
 from collections import deque
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from threading import Lock
 from typing import Annotated
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
@@ -31,6 +33,8 @@ MINUTE, DAY = 60, 24 * 60 * 60
 VISITOR_LIMIT = 5, MINUTE
 MINUTE_LIMIT = 7, MINUTE
 DAILY_LIMIT = 200, DAY
+
+MAX_BODY = 16_000  # bytes; room for 1,000 characters, also when they are escaped
 
 log = logging.getLogger("pasalkerja.api")
 
@@ -49,7 +53,11 @@ for limit in ("visitor", "minute", "day"):
     LIMITED.labels(limit)
 
 
-def not_blank(text: str) -> str:
+def readable(text: str) -> str:
+    try:
+        text.encode()
+    except UnicodeEncodeError:
+        raise ValueError("the question holds a broken character") from None
     if not any(character.isalnum() for character in text):
         raise ValueError("the question is empty")
     return text
@@ -58,7 +66,7 @@ def not_blank(text: str) -> str:
 class Question(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    question: Annotated[str, Field(max_length=MAX_QUESTION), AfterValidator(not_blank)]
+    question: Annotated[str, Field(max_length=MAX_QUESTION), AfterValidator(readable)]
     date: Annotated[str, AfterValidator(valid_day)] | None = Field(
         None, description="Day of the event, as YYYY-MM-DD; today when left out"
     )
@@ -216,6 +224,23 @@ def create_app(
         description="Answers about Indonesian labor law, with quotes. Not legal advice.",
         lifespan=lifespan,
     )
+
+    @app.middleware("http")
+    async def limit_body(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        size = request.headers.get("content-length", "0")
+        if "transfer-encoding" in request.headers:
+            return JSONResponse({"detail": "Panjang isi harus disebutkan."}, 411)
+        if not size.isdecimal() or int(size) > MAX_BODY:
+            return JSONResponse({"detail": "Permintaan terlalu besar."}, 413)
+        return await call_next(request)
+
+    @app.exception_handler(RequestValidationError)
+    async def explain(_: Request, error: RequestValidationError) -> JSONResponse:
+        """Say what is wrong without sending the input back."""
+        problems = [{"loc": item["loc"], "msg": item["msg"]} for item in error.errors()]
+        return JSONResponse({"detail": problems}, 422)
 
     @app.get("/health")
     def health() -> dict[str, str | bool]:

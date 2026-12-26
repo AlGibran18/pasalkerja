@@ -10,7 +10,7 @@ from test_answer import DAY, LIMIT, QUOTE, Script
 
 from pasalkerja.answer.answer import MAX_QUESTION, Answerer
 from pasalkerja.answer.llm import LLMError
-from pasalkerja.api import MINUTE_LIMIT, VISITOR_LIMIT, Limiter, Limits, create_app
+from pasalkerja.api import MAX_BODY, MINUTE_LIMIT, VISITOR_LIMIT, Limiter, Limits, create_app
 from pasalkerja.search.engine import SearchEngine
 
 QUESTION = "Kontrak paling lama berapa tahun?"
@@ -97,6 +97,31 @@ def test_wrong_requests_never_reach_the_model(
 ) -> None:
     assert client.post("/ask", json=body).status_code == 422
     assert script.messages == []
+
+
+@pytest.mark.parametrize(
+    ("content", "headers", "code"),
+    [
+        (b'{"question": "upah \\ud800"}', {}, 422),
+        (b'{"question": "' + b"a" * MAX_BODY + b'"}', {}, 413),
+        (b"", {"content-length": "-5"}, 413),
+        (iter([b"{}"]), {}, 411),
+    ],
+    ids=["broken character", "too large", "negative length", "no length"],
+)
+def test_odd_bodies_are_refused(
+    client: TestClient, script: Script, content: Any, headers: dict[str, str], code: int
+) -> None:
+    response = client.post("/ask", content=content, headers=headers)
+    assert response.status_code == code
+    assert len(response.content) < 1000
+    assert script.messages == []
+
+
+def test_a_wrong_request_is_not_sent_back(client: TestClient) -> None:
+    response = client.post("/ask", json={"question": "Namaku Rahasia", "ongoing": True})
+    assert response.status_code == 422
+    assert "Rahasia" not in response.text
 
 
 def test_the_log_and_metrics_hold_nothing_personal(

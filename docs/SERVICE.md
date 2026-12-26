@@ -59,6 +59,7 @@ curl --json '{"question": "Magang paling lama berapa bulan?"}' localhost:8000/as
 | Status | Meaning |
 | --- | --- |
 | 200 | An answer or a refusal, see `refused` |
+| 411, 413 | The request does not give its size, or is over 16 kB |
 | 422 | The request is wrong; no request goes to the model |
 | 429 | A limit was reached; `Retry-After` gives the seconds to wait |
 | 503 | The model is busy, or there is no key |
