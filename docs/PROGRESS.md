@@ -1,7 +1,7 @@
 # Progress
 
 - Tahap sekarang: 4
-- Status: menunggu ACC
+- Status: disetujui
 - PR terakhir: peraturan lama dan tanggal kejadian (`phase-4/time-aware`)
 - Keputusan Al:
   - 26 Desember 2026: rencana dan hasil Tahap 0 disetujui, Tahap 1 dimulai.
@@ -12,8 +12,9 @@
   - Kunci jawaban dan hasil Tahap 2 disetujui, Tahap 3 dimulai. Sidik jari 86 soal ada di `eval/locked.sha256`.
   - Sesi cloud memakai environment `pasalkerja` yang boleh mengunduh model dari Hugging Face.
   - Hasil Tahap 3 disetujui, Tahap 4 dimulai. Indeks disimpan di berkas, tanpa PostgreSQL.
+  - Hasil Tahap 4 disetujui, Tahap 5 dimulai dengan usulan model bahasa dan anggaran.
 - Masalah terbuka:
-  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.3.0` sudah terbit; `v0.4.0` menunggu.
+  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.3.0` sudah terbit; `v0.4.0` dan `v0.5.0` menunggu.
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
   - Recall@5 terbaik 88% (21 dari 24), tetapi rentangnya 69% sampai 96%, jadi target 85% belum terbukti tercapai. Rinciannya di `SEARCH.md`.
   - Putusan MK atas UU 13/2003 sebelum 2020 belum dimuat. Kunci `locked-043` bersandar pada UU ini dan perlu dicek terhadap putusan itu sebelum Tahap 8.

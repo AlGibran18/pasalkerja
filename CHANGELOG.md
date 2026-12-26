@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
 Search by date. PasalKerja still cannot answer questions.
 
