@@ -15,6 +15,7 @@ DOCUMENTS = (
     "docs/PROGRESS.md",
     "data/README.md",
     "docs/DATA_QUALITY.md",
+    "docs/SEARCH.md",
     "eval/README.md",
 )
 

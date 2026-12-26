@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add keyword, semantic, and fused search, with a comparison on 18 development questions.
+- Add `pasalkerja search`, which shows the five closest articles.
+- Stop a change in CI when it lowers Recall@5.
+
 ## 0.3.0
 
 The question set. PasalKerja still cannot answer questions.

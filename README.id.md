@@ -6,7 +6,7 @@
 
 PasalKerja akan menjawab pertanyaan tentang hukum ketenagakerjaan Indonesia. Sistem mencari pasal yang relevan, menjawab dengan kutipan pasal itu, dan menolak bila peraturan yang dimilikinya tidak mendukung jawaban.
 
-> **Status: data siap, belum bisa menjawab.** Repo ini berisi naskah UU 27/2026 dan PP 35/2021 yang sudah dicocokkan dengan PDF resmi. [Set uji](eval/README.md) beserta kunci jawabannya sudah disetujui. Pencarian dan hasil evaluasi belum ada.
+> **Status: data siap, belum bisa menjawab.** Repo ini berisi naskah UU 27/2026 dan PP 35/2021 yang sudah dicocokkan dengan PDF resmi. [Set uji](eval/README.md) beserta kunci jawabannya sudah disetujui. Pencarian semantik menemukan semua pasal yang dibutuhkan dalam lima hasil teratas untuk [15 dari 18 soal pengembangan](docs/SEARCH.md). Sistem belum bisa menulis jawaban atau memakai tanggal.
 
 > **Ini alat informasi, bukan nasihat hukum.** Periksa naskah resmi atau tanyakan kepada ahlinya sebelum mengambil keputusan.
 
@@ -44,6 +44,12 @@ uv sync
 uv run pasalkerja --version
 ```
 
+Cari pasal yang paling dekat dengan sebuah pertanyaan. Pemakaian pertama mengunduh model 570 MB dan menyiapkan indeks, sekitar satu sampai dua menit:
+
+```bash
+uv run pasalkerja search "Kalau mau resign, harus bilang berapa lama sebelumnya?"
+```
+
 Jalankan pemeriksaan yang sama dengan CI:
 
 ```bash
@@ -68,8 +74,8 @@ uv run pytest
 | --- | --- | --- |
 | 0 | Fondasi proyek dan CI | Selesai |
 | 1 | UU 27/2026 dan PP 35/2021 dipecah per pasal dan dicocokkan dengan PDF resmi | [Selesai](docs/DATA_QUALITY.md) |
-| 2 | 100 soal uji dengan kunci jawaban yang sudah diperiksa | [Selesai](eval/README.md) |
-| 3 | Perbandingan metode pencarian | Direncanakan |
+| 2 | 116 soal uji dengan kunci jawaban yang sudah diperiksa | [Selesai](eval/README.md) |
+| 3 | Perbandingan metode pencarian | [Selesai](docs/SEARCH.md) |
 | 4 | Peraturan lama dan jawaban menurut tanggal | Direncanakan |
 | 5 | Jawaban berkutipan dan penolakan | Direncanakan |
 | 6 | API dan pemantauan | Direncanakan |
