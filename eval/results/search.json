@@ -1,0 +1,386 @@
+{
+ "keyword": {
+  "dev-001": [
+   "pp-35-2021/pasal-12/ayat-2",
+   "uu-27-2026/pasal-86/ayat-2",
+   "uu-27-2026/pasal-92/ayat-5",
+   "pp-35-2021/pasal-37/ayat-4",
+   "uu-27-2026/pasal-195/ayat-2"
+  ],
+  "dev-002": [
+   "uu-27-2026/pasal-217/ayat-1",
+   "pp-35-2021/pasal-39/ayat-1",
+   "pp-35-2021/pasal-5/ayat-1",
+   "uu-27-2026/pasal-121/ayat-2",
+   "uu-27-2026/pasal-92/ayat-4"
+  ],
+  "dev-003": [
+   "uu-27-2026/pasal-78/ayat-1",
+   "uu-27-2026/pasal-50/ayat-1",
+   "uu-27-2026/pasal-151/ayat-2",
+   "uu-27-2026/pasal-157/ayat-1",
+   "uu-27-2026/pasal-195/ayat-2"
+  ],
+  "dev-004": [
+   "uu-27-2026/pasal-125/ayat-3",
+   "pp-35-2021/pasal-31/ayat-2",
+   "pp-35-2021/pasal-1",
+   "uu-27-2026/pasal-168/ayat-1",
+   "pp-35-2021/pasal-33/ayat-1"
+  ],
+  "dev-005": [
+   "uu-27-2026/pasal-181/ayat-2",
+   "pp-35-2021/pasal-26/ayat-2",
+   "pp-35-2021/pasal-22",
+   "pp-35-2021/pasal-21/ayat-2",
+   "uu-27-2026/pasal-115/ayat-2"
+  ],
+  "dev-006": [
+   "uu-27-2026/pasal-202/ayat-2",
+   "uu-27-2026/pasal-168/ayat-1",
+   "uu-27-2026/pasal-149/ayat-3",
+   "uu-27-2026/pasal-195/ayat-2",
+   "uu-27-2026/pasal-231"
+  ],
+  "dev-007": [
+   "pp-35-2021/pasal-26/ayat-2",
+   "uu-27-2026/pasal-211",
+   "uu-27-2026/pasal-125/ayat-1",
+   "uu-27-2026/pasal-149/ayat-4",
+   "pp-35-2021/pasal-31/ayat-2"
+  ],
+  "dev-008": [
+   "uu-27-2026/pasal-77/ayat-2",
+   "uu-27-2026/pasal-195/ayat-2",
+   "uu-27-2026/pasal-179/ayat-2",
+   "uu-27-2026/pasal-92/ayat-2",
+   "uu-27-2026/pasal-202/ayat-2"
+  ],
+  "dev-009": [
+   "uu-27-2026/pasal-312",
+   "uu-27-2026/pasal-228/ayat-4",
+   "pp-35-2021/pasal-14/ayat-1",
+   "pp-35-2021/pasal-39/ayat-1",
+   "uu-27-2026/pasal-38"
+  ],
+  "dev-010": [
+   "uu-27-2026/pasal-114/ayat-2",
+   "uu-27-2026/pasal-280",
+   "uu-27-2026/pasal-211",
+   "uu-27-2026/pasal-230/ayat-1",
+   "uu-27-2026/pasal-1"
+  ],
+  "dev-011": [
+   "uu-27-2026/pasal-92/ayat-1",
+   "uu-27-2026/pasal-121/ayat-2",
+   "uu-27-2026/pasal-28/ayat-3",
+   "uu-27-2026/pasal-302",
+   "uu-27-2026/pasal-38"
+  ],
+  "dev-012": [
+   "uu-27-2026/pasal-234/ayat-2",
+   "pp-35-2021/pasal-32/ayat-2",
+   "uu-27-2026/pasal-116/ayat-3",
+   "uu-27-2026/pasal-125/ayat-5",
+   "pp-35-2021/pasal-33/ayat-3"
+  ],
+  "dev-013": [
+   "uu-27-2026/pasal-77/ayat-2",
+   "uu-27-2026/pasal-113/ayat-1",
+   "uu-27-2026/pasal-112/ayat-2",
+   "uu-27-2026/pasal-97/ayat-3",
+   "uu-27-2026/pasal-195/ayat-2"
+  ],
+  "dev-014": [
+   "uu-27-2026/pasal-92/ayat-1",
+   "uu-27-2026/pasal-121/ayat-2",
+   "uu-27-2026/pasal-28/ayat-3",
+   "uu-27-2026/pasal-38",
+   "uu-27-2026/pasal-245/ayat-2"
+  ],
+  "dev-015": [
+   "uu-27-2026/pasal-149/ayat-3",
+   "uu-27-2026/pasal-123/ayat-3",
+   "pp-35-2021/pasal-58/ayat-1",
+   "pp-35-2021/pasal-31/ayat-2",
+   "pp-35-2021/pasal-52/ayat-1"
+  ],
+  "dev-022": [
+   "pp-35-2021/pasal-52/ayat-1",
+   "uu-27-2026/pasal-7/ayat-1",
+   "uu-27-2026/pasal-121/ayat-2",
+   "uu-27-2026/pasal-149/ayat-3",
+   "uu-27-2026/pasal-231"
+  ],
+  "dev-023": [
+   "uu-27-2026/pasal-234/ayat-2",
+   "uu-27-2026/pasal-82/ayat-2",
+   "uu-27-2026/pasal-231",
+   "uu-27-2026/pasal-179/ayat-3",
+   "pp-35-2021/pasal-56"
+  ],
+  "dev-024": [
+   "pp-35-2021/pasal-31/ayat-3",
+   "pp-35-2021/pasal-21/ayat-2",
+   "uu-27-2026/pasal-115/ayat-2",
+   "uu-27-2026/pasal-125/ayat-4",
+   "pp-35-2021/pasal-1"
+  ]
+ },
+ "semantic": {
+  "dev-001": [
+   "uu-27-2026/pasal-86/ayat-1",
+   "uu-27-2026/pasal-92/ayat-4",
+   "pp-35-2021/pasal-12/ayat-2",
+   "pp-35-2021/pasal-37/ayat-4",
+   "uu-27-2026/pasal-274/ayat-1"
+  ],
+  "dev-002": [
+   "uu-27-2026/pasal-92/ayat-5",
+   "uu-27-2026/pasal-86/ayat-1",
+   "uu-27-2026/pasal-94/ayat-1",
+   "uu-27-2026/pasal-93/ayat-2",
+   "pp-35-2021/pasal-14/ayat-2"
+  ],
+  "dev-003": [
+   "uu-27-2026/pasal-78/ayat-1",
+   "uu-27-2026/pasal-50/ayat-1",
+   "uu-27-2026/pasal-79/ayat-2",
+   "uu-27-2026/pasal-161",
+   "uu-27-2026/pasal-52/ayat-2"
+  ],
+  "dev-004": [
+   "pp-35-2021/pasal-26/ayat-1",
+   "uu-27-2026/pasal-115/ayat-2",
+   "pp-35-2021/pasal-21/ayat-2",
+   "uu-27-2026/pasal-116/ayat-1",
+   "pp-35-2021/pasal-31/ayat-2"
+  ],
+  "dev-005": [
+   "uu-27-2026/pasal-118/ayat-5",
+   "pp-35-2021/pasal-22",
+   "pp-35-2021/pasal-21/ayat-2",
+   "uu-27-2026/pasal-285/ayat-1",
+   "uu-27-2026/pasal-282/ayat-1"
+  ],
+  "dev-006": [
+   "uu-27-2026/pasal-149/ayat-2",
+   "uu-27-2026/pasal-120/ayat-1",
+   "uu-27-2026/pasal-230/ayat-1",
+   "uu-27-2026/pasal-121/ayat-2",
+   "uu-27-2026/pasal-246"
+  ],
+  "dev-007": [
+   "uu-27-2026/pasal-124/ayat-1",
+   "uu-27-2026/pasal-121/ayat-2",
+   "uu-27-2026/pasal-284/ayat-1",
+   "uu-27-2026/pasal-118/ayat-2",
+   "pp-35-2021/pasal-22"
+  ],
+  "dev-008": [
+   "uu-27-2026/pasal-140/ayat-4",
+   "uu-27-2026/pasal-143",
+   "uu-27-2026/pasal-134/ayat-4",
+   "uu-27-2026/pasal-144/ayat-3",
+   "uu-27-2026/pasal-135/ayat-4"
+  ],
+  "dev-009": [
+   "uu-27-2026/pasal-231",
+   "pp-35-2021/pasal-36",
+   "uu-27-2026/pasal-223/ayat-1",
+   "pp-35-2021/pasal-37/ayat-3",
+   "uu-27-2026/pasal-82/ayat-3"
+  ],
+  "dev-010": [
+   "uu-27-2026/pasal-284/ayat-1",
+   "uu-27-2026/pasal-114/ayat-2",
+   "uu-27-2026/pasal-230/ayat-1",
+   "uu-27-2026/pasal-280",
+   "pp-35-2021/pasal-36"
+  ],
+  "dev-011": [
+   "uu-27-2026/pasal-92/ayat-1",
+   "uu-27-2026/pasal-28/ayat-3",
+   "pp-35-2021/pasal-15/ayat-3",
+   "uu-27-2026/pasal-232/ayat-3",
+   "uu-27-2026/pasal-245/ayat-2"
+  ],
+  "dev-012": [
+   "pp-35-2021/pasal-31/ayat-2",
+   "uu-27-2026/pasal-116/ayat-2",
+   "pp-35-2021/pasal-32/ayat-4",
+   "uu-27-2026/pasal-125/ayat-3",
+   "pp-35-2021/pasal-1"
+  ],
+  "dev-013": [
+   "uu-27-2026/pasal-63/ayat-1",
+   "uu-27-2026/pasal-106",
+   "uu-27-2026/pasal-112/ayat-3",
+   "uu-27-2026/pasal-111",
+   "uu-27-2026/pasal-277"
+  ],
+  "dev-014": [
+   "uu-27-2026/pasal-38",
+   "pp-35-2021/pasal-40/ayat-2",
+   "uu-27-2026/pasal-92/ayat-1",
+   "uu-27-2026/pasal-232/ayat-2",
+   "uu-27-2026/pasal-28/ayat-3"
+  ],
+  "dev-015": [
+   "uu-27-2026/pasal-149/ayat-3",
+   "uu-27-2026/pasal-246",
+   "uu-27-2026/pasal-123/ayat-3",
+   "pp-35-2021/pasal-55/ayat-2",
+   "pp-35-2021/pasal-58/ayat-1"
+  ],
+  "dev-022": [
+   "uu-27-2026/pasal-245/ayat-4",
+   "uu-27-2026/pasal-237",
+   "pp-35-2021/pasal-51",
+   "pp-35-2021/pasal-54/ayat-1",
+   "pp-35-2021/pasal-45/ayat-1"
+  ],
+  "dev-023": [
+   "pp-35-2021/pasal-58/ayat-1",
+   "uu-27-2026/pasal-247",
+   "pp-35-2021/pasal-56",
+   "uu-27-2026/pasal-232/ayat-3",
+   "pp-35-2021/pasal-40/ayat-2"
+  ],
+  "dev-024": [
+   "uu-27-2026/pasal-285/ayat-1",
+   "uu-27-2026/pasal-117/ayat-1",
+   "uu-27-2026/pasal-125/ayat-4",
+   "pp-35-2021/pasal-31/ayat-3",
+   "uu-27-2026/pasal-281/ayat-1"
+  ]
+ },
+ "combined": {
+  "dev-001": [
+   "pp-35-2021/pasal-12/ayat-2",
+   "uu-27-2026/pasal-86/ayat-1",
+   "uu-27-2026/pasal-92/ayat-4",
+   "pp-35-2021/pasal-37/ayat-4",
+   "uu-27-2026/pasal-274/ayat-1"
+  ],
+  "dev-002": [
+   "uu-27-2026/pasal-86/ayat-1",
+   "pp-35-2021/pasal-39/ayat-1",
+   "uu-27-2026/pasal-92/ayat-5",
+   "uu-27-2026/pasal-93/ayat-2",
+   "uu-27-2026/pasal-94/ayat-1"
+  ],
+  "dev-003": [
+   "uu-27-2026/pasal-78/ayat-1",
+   "uu-27-2026/pasal-50/ayat-1",
+   "uu-27-2026/pasal-79/ayat-2",
+   "uu-27-2026/pasal-157/ayat-1",
+   "uu-27-2026/pasal-52/ayat-2"
+  ],
+  "dev-004": [
+   "pp-35-2021/pasal-31/ayat-2",
+   "uu-27-2026/pasal-125/ayat-3",
+   "pp-35-2021/pasal-26/ayat-1",
+   "pp-35-2021/pasal-33/ayat-1",
+   "uu-27-2026/pasal-115/ayat-2"
+  ],
+  "dev-005": [
+   "pp-35-2021/pasal-22",
+   "pp-35-2021/pasal-21/ayat-2",
+   "uu-27-2026/pasal-118/ayat-2",
+   "uu-27-2026/pasal-115/ayat-2",
+   "pp-35-2021/pasal-31/ayat-2"
+  ],
+  "dev-006": [
+   "uu-27-2026/pasal-149/ayat-2",
+   "uu-27-2026/pasal-230/ayat-1",
+   "uu-27-2026/pasal-120/ayat-1",
+   "uu-27-2026/pasal-246",
+   "uu-27-2026/pasal-121/ayat-2"
+  ],
+  "dev-007": [
+   "uu-27-2026/pasal-149/ayat-4",
+   "uu-27-2026/pasal-124/ayat-1",
+   "pp-35-2021/pasal-26/ayat-2",
+   "pp-35-2021/pasal-31/ayat-2",
+   "uu-27-2026/pasal-125/ayat-3"
+  ],
+  "dev-008": [
+   "uu-27-2026/pasal-140/ayat-4",
+   "uu-27-2026/pasal-135/ayat-4",
+   "uu-27-2026/pasal-143",
+   "uu-27-2026/pasal-77/ayat-2",
+   "uu-27-2026/pasal-202/ayat-2"
+  ],
+  "dev-009": [
+   "pp-35-2021/pasal-39/ayat-1",
+   "pp-35-2021/pasal-36",
+   "uu-27-2026/pasal-231",
+   "uu-27-2026/pasal-228/ayat-4",
+   "pp-35-2021/pasal-14/ayat-1"
+  ],
+  "dev-010": [
+   "uu-27-2026/pasal-114/ayat-2",
+   "uu-27-2026/pasal-280",
+   "uu-27-2026/pasal-230/ayat-1",
+   "uu-27-2026/pasal-211",
+   "uu-27-2026/pasal-1"
+  ],
+  "dev-011": [
+   "uu-27-2026/pasal-92/ayat-1",
+   "uu-27-2026/pasal-28/ayat-3",
+   "uu-27-2026/pasal-245/ayat-2",
+   "pp-35-2021/pasal-53/ayat-2",
+   "uu-27-2026/pasal-82/ayat-2"
+  ],
+  "dev-012": [
+   "pp-35-2021/pasal-31/ayat-2",
+   "uu-27-2026/pasal-116/ayat-2",
+   "uu-27-2026/pasal-125/ayat-3",
+   "pp-35-2021/pasal-32/ayat-2",
+   "pp-35-2021/pasal-33/ayat-3"
+  ],
+  "dev-013": [
+   "uu-27-2026/pasal-112/ayat-3",
+   "uu-27-2026/pasal-113/ayat-1",
+   "uu-27-2026/pasal-97/ayat-3",
+   "uu-27-2026/pasal-111",
+   "uu-27-2026/pasal-63/ayat-1"
+  ],
+  "dev-014": [
+   "uu-27-2026/pasal-92/ayat-1",
+   "uu-27-2026/pasal-38",
+   "uu-27-2026/pasal-28/ayat-3",
+   "uu-27-2026/pasal-245/ayat-2",
+   "pp-35-2021/pasal-53/ayat-2"
+  ],
+  "dev-015": [
+   "uu-27-2026/pasal-149/ayat-3",
+   "uu-27-2026/pasal-123/ayat-3",
+   "pp-35-2021/pasal-58/ayat-1",
+   "pp-35-2021/pasal-55/ayat-2",
+   "uu-27-2026/pasal-230/ayat-1"
+  ],
+  "dev-022": [
+   "pp-35-2021/pasal-54/ayat-1",
+   "uu-27-2026/pasal-245/ayat-3",
+   "pp-35-2021/pasal-51",
+   "pp-35-2021/pasal-55/ayat-2",
+   "pp-35-2021/pasal-52/ayat-1"
+  ],
+  "dev-023": [
+   "pp-35-2021/pasal-58/ayat-1",
+   "pp-35-2021/pasal-56",
+   "uu-27-2026/pasal-247",
+   "uu-27-2026/pasal-232/ayat-3",
+   "uu-27-2026/pasal-246"
+  ],
+  "dev-024": [
+   "pp-35-2021/pasal-31/ayat-3",
+   "uu-27-2026/pasal-125/ayat-4",
+   "pp-35-2021/pasal-1",
+   "uu-27-2026/pasal-116/ayat-1",
+   "pp-35-2021/pasal-26/ayat-1"
+  ]
+ }
+}

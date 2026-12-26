@@ -182,10 +182,10 @@ flowchart LR
 | --- | --- |
 | Bahasa | Python 3.12 |
 | Baca PDF | Tesseract (OCR), karena teks bawaan PDF buruk; teks bawaan jadi pembanding lewat PyMuPDF |
-| Penyimpanan | PostgreSQL + pgvector |
+| Penyimpanan | Berkas JSONL dan vektor di berkas. PostgreSQL + pgvector hanya bila datanya jauh lebih besar |
 | Kata kunci | BM25 |
 | Semantik | Model embedding multibahasa terbuka yang sanggup jalan di CPU |
-| Gabungan | Reciprocal Rank Fusion |
+| Gabungan | Reciprocal Rank Fusion; tidak dipakai karena kalah dari semantik saja di Tahap 3 |
 | LLM | Lewat satu antarmuka agar mudah diganti; dipilih di Tahap 5 |
 | API dan tampilan | FastAPI dan React |
 | Operasi | Docker Compose, GitHub Actions, Prometheus, Grafana |

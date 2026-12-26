@@ -33,3 +33,25 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest
+
+  search:
+    name: Compare search methods
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/huggingface
+          key: model-${{ hashFiles('src/pasalkerja/search/semantic.py') }}
+          restore-keys: model-
+      # Without the development packages, to show that search runs on its own.
+      - run: uv sync --no-dev
+      - run: uv run --no-dev python -m pasalkerja.search.compare --check
+      - run: uv run pasalkerja search "Kalau mau resign, harus bilang berapa lama sebelumnya?"
