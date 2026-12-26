@@ -18,7 +18,7 @@
 - Masalah terbuka:
   - Pada tingkat gratis, Google memakai isi pertanyaan untuk memperbaiki produknya. Demo publik harus memperingatkan pengguna agar tidak menulis data pribadi.
   - Tingkat gratis dibatasi 15 permintaan per menit (dari pesan galat Google), dan kadang menolak karena sibuk. Batas harian tidak diumumkan resmi (laporan pihak ketiga: sekitar 500 permintaan) dan bisa berubah.
-  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.4.0` sudah terbit; `v0.5.0` menunggu.
+  - Rilis dibuat Al, karena sesi cloud tidak boleh membuatnya. `v0.1.0` sampai `v0.5.0` sudah terbit.
   - Situs BPK menolak akses otomatis. PDF diambil dari JDIH Kemnaker.
   - Semua target tercapai pada 30 soal pengembangan, tetapi soalnya sedikit, jadi belum terbukti. Rinciannya di `ANSWERS.md`.
   - Ambang skor tidak dipakai, karena skor soal sah dan jebakan bertumpang tindih. Model yang memutuskan, lalu kode memeriksa kutipannya.
