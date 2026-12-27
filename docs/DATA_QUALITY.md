@@ -13,7 +13,7 @@ This page records how the text of the six regulations was checked, what was wron
 | Random articles compared with the page image | 20 | 5 |
 | Articles whose words and numbers match | 20 | 5 |
 
-The samples come from `random.Random(20261226).sample`. They were read by Claude, not yet by a person.
+The samples come from `random.Random(20261226).sample`. They were read by an AI assistant, not yet by a person.
 
 - Law 27/2026: 5, 23, 40, 51, 54, 57, 82, 105, 154, 194, 208, 211, 215, 221, 227, 237, 267, 292, 308, 309
 - Regulation 35/2021: 15, 21, 39, 52, 56
@@ -37,7 +37,7 @@ Law 13/2003 is complete. From the three Job Creation laws, only Article 81 is in
 | Random articles compared with the page image | 6 | 2 | See below | 6 |
 | Articles whose words and numbers match | 6 | 2 | | 6 |
 
-- The sample comes from `random.Random(20261226).sample`: Law 13/2003 Articles 29, 41, 77, 111, 167, 181; Law 11/2020 Articles 154A, 188; Law 6/2023 Articles 45, 49, 64, 88D, 88E, 156. Claude read it.
+- The sample comes from `random.Random(20261226).sample`: Law 13/2003 Articles 29, 41, 77, 111, 167, 181; Law 11/2020 Articles 154A, 188; Law 6/2023 Articles 45, 49, 64, 88D, 88E, 156. The AI assistant read it.
 - The PDF of Law 6/2023 contains the same scan as Perppu 2/2022, so the two cannot check each other. Their records are identical.
 - Law 6/2023 was therefore compared word by word with the typed text of Law 11/2020. Of the fields that both have, 233 are the same. Every difference was read. Two were reading errors, now corrected: "&" for 6 in Article 79(2), and "lan" for "lain" in the elucidation of Article 88(3). The rest are changes in the law or misprints in the typed PDF.
 

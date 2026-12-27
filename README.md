@@ -39,7 +39,7 @@ The final evaluation asked 86 questions once. They were locked before the search
 | Traps that were refused | 28/30 (93%) | 79% to 98% | 80% |
 | Valid questions that were refused | 2/56 (4%) | 1% to 12% | at most 10% |
 
-Every target is met, but none is proven, because each interval still crosses its target. Claude wrote the questions and also built the system, so real questions may be harder.
+Every target is met, but none is proven, because each interval still crosses its target. The AI assistant that wrote the questions also built the system, so real questions may be harder.
 
 Read against the key, 48 of 56 answers were right and complete, 5 left something out, 1 was wrong, and 2 were refusals. [The failures are described one by one](docs/ANSWERS.md#what-fails).
 
@@ -92,7 +92,7 @@ flowchart LR
 - An answer can leave out a right, and the reader is not told.
 - The check covers the quote, not the explanation. A true quote can still be explained wrongly.
 - Ministerial and regional regulations are missing, and so are Constitutional Court rulings on Law 13/2003 from before 2020.
-- Claude wrote the test questions and also built the system, so real questions may be harder. No lawyer has reviewed the answers.
+- The AI assistant that wrote the test questions also built the system, so real questions may be harder. No lawyer has reviewed the answers.
 - The date must be filled in. It is not read from the question.
 
 ## Quick start

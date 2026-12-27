@@ -13,7 +13,7 @@
   - Sesi cloud memakai environment `pasalkerja` yang boleh mengunduh model dari Hugging Face.
   - Hasil Tahap 3 disetujui, Tahap 4 dimulai. Indeks disimpan di berkas, tanpa PostgreSQL.
   - Hasil Tahap 4 disetujui, Tahap 5 dimulai dengan usulan model bahasa dan anggaran.
-  - Anggaran proyek nol. Al menyerahkan pilihan model gratis ke Claude; dipakai Gemini 3.5 Flash-Lite.
+  - Anggaran proyek nol. Al menyerahkan pilihan model gratis ke asisten AI; dipakai Gemini 3.5 Flash-Lite.
   - Sebelum mulai tahap baru, hasil tahap sebelumnya dicek ulang dari salinan bersih.
   - Hasil Tahap 5 disetujui, Tahap 6 dimulai.
   - Hasil Tahap 6 disetujui, Tahap 7 dimulai dengan dua rancangan: "Naskah" dan "Garis waktu".

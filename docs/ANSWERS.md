@@ -4,7 +4,7 @@
 
 ## Results
 
-Measured once on the 86 locked questions, with [rules fixed beforehand](../eval/README.md#the-final-evaluation). Claude wrote the questions and also built the system, so real questions may be harder.
+Measured once on the 86 locked questions, with [rules fixed beforehand](../eval/README.md#the-final-evaluation). The AI assistant that wrote the questions also built the system, so real questions may be harder.
 
 | Measure | Result | 95% interval | Target | 30 development questions |
 | --- | ---: | --- | ---: | ---: |
@@ -19,7 +19,7 @@ Recall@5 is uneven: 34 of 35 direct questions, 12 of 14 with a date, and only 4 
 
 ### Read against the key
 
-The measures count articles, not whether an answer is right. So Claude read every answer against the key. No lawyer has done so.
+The measures count articles, not whether an answer is right. So the AI assistant read every answer against the key. No lawyer has done so.
 
 | Of 56 questions with an answer | |
 | --- | ---: |

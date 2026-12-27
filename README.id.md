@@ -39,7 +39,7 @@ Ujian akhir menanyakan 86 soal satu kali. Soalnya dikunci sebelum pencariannya d
 | Jebakan yang ditolak | 28/30 (93%) | 79% sampai 98% | 80% |
 | Soal sah yang ikut ditolak | 2/56 (4%) | 1% sampai 12% | paling banyak 10% |
 
-Semua target tercapai, tetapi belum terbukti, karena setiap rentangnya masih melewati target. Soalnya ditulis Claude, yang juga membangun sistemnya, jadi pertanyaan nyata bisa lebih sulit.
+Semua target tercapai, tetapi belum terbukti, karena setiap rentangnya masih melewati target. Soalnya ditulis asisten AI, yang juga membangun sistemnya, jadi pertanyaan nyata bisa lebih sulit.
 
 Setelah dibaca di samping kuncinya, 48 dari 56 jawaban benar dan lengkap, 5 kurang lengkap, 1 salah, dan 2 berupa penolakan. [Kegagalannya diuraikan satu per satu](docs/ANSWERS.md#what-fails) (bahasa Inggris).
 
@@ -92,7 +92,7 @@ flowchart LR
 - Jawaban bisa melewatkan suatu hak, dan pembaca tidak diberi tahu.
 - Yang diperiksa kutipannya, bukan penjelasannya. Kutipan yang benar masih bisa dijelaskan dengan keliru.
 - Peraturan menteri dan peraturan daerah belum ada, begitu juga putusan MK atas UU 13/2003 dari sebelum 2020.
-- Soal ujinya ditulis Claude, yang juga membangun sistemnya, jadi pertanyaan nyata bisa lebih sulit. Jawabannya belum diperiksa ahli hukum.
+- Soal ujinya ditulis asisten AI, yang juga membangun sistemnya, jadi pertanyaan nyata bisa lebih sulit. Jawabannya belum diperiksa ahli hukum.
 - Tanggal harus diisi sendiri, karena tidak dibaca dari pertanyaan.
 
 ## Mencoba sendiri
