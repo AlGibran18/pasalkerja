@@ -84,19 +84,7 @@ git config user.name "Al Gibran"
 git config user.email "<email akun GitHub Al>"
 ```
 
-Al meminta commit dan PR tanpa baris atribusi tambahan. Pengaturan Claude Code untuk itu:
-
-```json
-{
-  "attribution": {
-    "commit": "",
-    "pr": "",
-    "sessionUrl": false
-  }
-}
-```
-
-Simpan di `~/.claude/settings.json`, atau gabungkan ke isi yang sudah ada. Di sesi cloud, pakai `.claude/settings.json` di repo. Sebelum setiap push, jalankan `git log origin/main..HEAD --format=full` dan pastikan penulis, committer, dan isi pesannya benar.
+Al meminta commit dan PR tanpa baris atribusi tambahan. Sebelum setiap push, jalankan `git log origin/main..HEAD --format=full` dan pastikan penulis, committer, dan isi pesannya benar.
 
 - **Branch:** satu per bagian tahap, misalnya `phase-1a/uu-27-2026-text`. Jangan commit langsung ke `main`, kecuali commit pertama repo.
 - **Commit:** kecil dan berawalan `feat:`, `fix:`, `test:`, `docs:`, atau `chore:`. Contoh: `feat: split UU 27/2026 into articles`.
@@ -228,7 +216,7 @@ Tanggal kejadian berarti tanggal kontrak dibuat atau diperpanjang untuk soal kon
 
 Aturannya:
 
-- Semua soal ditulis Claude, yang juga membangun sistemnya. Al memilih tidak menulis soal sendiri. Sebutkan keterbatasan ini setiap kali hasilnya dilaporkan.
+- Semua soal ditulis asisten AI, yang juga membangun sistemnya. Al memilih tidak menulis soal sendiri. Sebutkan keterbatasan ini setiap kali hasilnya dilaporkan.
 - Tulis soal seperti orang awam bertanya. Jangan menyalin kata-kata pasal, karena itu membuat pencarian kata kunci tampak lebih hebat dari kenyataannya.
 - Setiap soal menyimpan pasal jawaban, jawaban singkat, jenis, dan tanggal bila ada.
 - Setelah Al menyetujui kunci jawaban, catat SHA-256 berkas 86 soal.

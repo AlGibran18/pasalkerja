@@ -58,7 +58,7 @@ uv run python -m pasalkerja.evaluation.review
 
 ## Limits
 
-- Claude wrote all the questions and also builds the system, so the questions may suit the system better than real ones would. The project owner approved the key.
+- An AI assistant wrote all the questions and also built the system, so the questions may suit the system better than real ones would. The project owner approved the key.
 - The key covers what the law says, not how courts apply it.
 
 ## The final evaluation

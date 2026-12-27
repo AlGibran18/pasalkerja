@@ -94,7 +94,8 @@ export function EvaluationPage() {
         <p className="lead">
           Ini ujian akhir dengan {QUESTIONS.length} soal yang tidak pernah dipakai saat program
           dibuat. Aturannya ditetapkan lebih dulu, lalu ujiannya dijalankan satu kali. Soalnya
-          ditulis Claude, yang juga membangun programnya, jadi pertanyaan nyata bisa lebih sulit.
+          ditulis asisten AI, yang juga membangun programnya, jadi pertanyaan nyata bisa lebih
+          sulit.
         </p>
       </div>
 
@@ -174,7 +175,7 @@ export function EvaluationPage() {
           </h2>
           <p>
             Ini hasil membaca setiap jawaban di samping kuncinya, bukan hitungan otomatis. Yang
-            membaca Claude, belum ahli hukum.
+            membaca asisten AI, belum ahli hukum.
           </p>
         </div>
         <ul className="weak">
