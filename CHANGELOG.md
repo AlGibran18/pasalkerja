@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
+
+The final evaluation. All four targets are met on 86 locked questions, but the ranges are wide and still cross them.
 
 - Run the final evaluation once on the 86 locked questions, and publish every answer.
 - Show the final evaluation on the web page, with a note for each answer that is wrong or incomplete.
 - Explain the results, the architecture, the decisions, and the weaknesses in the README.
+- Rebuild and print the published figures with one command, which CI checks.
+- Add a short recording of the demo.
 
 ## 0.8.0
 

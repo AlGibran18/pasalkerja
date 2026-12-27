@@ -10,7 +10,7 @@ PasalKerja menjawab pertanyaan tentang hukum ketenagakerjaan Indonesia. Sistem m
 
 > **Ini alat informasi, bukan nasihat hukum.** Periksa naskah resmi atau tanyakan kepada ahlinya sebelum mengambil keputusan.
 
-**[Buka demonya](https://algibran18.github.io/pasalkerja/)**: 19 pertanyaan dengan jawaban tersimpan untuk lima masa berlaku undang-undang, tanpa akun. Untuk bertanya bebas, [jalankan sendiri](#mencoba-sendiri).
+**[Buka demonya](https://algibran18.github.io/pasalkerja/)**: 19 pertanyaan dengan jawaban tersimpan untuk lima masa berlaku undang-undang, tanpa akun. [Tonton rekamannya, 46 detik](docs/demo.mp4). Untuk bertanya bebas, [jalankan sendiri](#mencoba-sendiri).
 
 ![Halaman dengan pertanyaan, garis waktu undang-undang, jawaban, dan baris yang distabilo di PDF resmi](docs/images/ask.png)
 
@@ -179,7 +179,7 @@ uv run pytest
 | 5 | Jawaban berkutipan dan penolakan | [Selesai](docs/ANSWERS.md) |
 | 6 | API dan pemantauan | [Selesai](docs/SERVICE.md) |
 | 7 | Dashboard web dan demo publik | [Selesai](https://algibran18.github.io/pasalkerja/) |
-| 8 | Evaluasi akhir dan versi 1.0 | Sedang dikerjakan |
+| 8 | Evaluasi akhir dan versi 1.0 | [Selesai](docs/ANSWERS.md) |
 
 Baca juga [rencana lengkap](docs/PLAN.md), [catatan kemajuan](docs/PROGRESS.md), dan [riwayat versi](CHANGELOG.md) (bahasa Inggris).
 

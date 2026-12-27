@@ -10,7 +10,7 @@ PasalKerja answers questions about Indonesian labor law. It finds the relevant a
 
 > **This is an information tool, not legal advice.** Check the official text or ask a professional before you act on it.
 
-**[Open the demo](https://algibran18.github.io/pasalkerja/)**: 19 questions with stored answers for five periods of the law, without an account. To ask your own question, [run it yourself](#quick-start).
+**[Open the demo](https://algibran18.github.io/pasalkerja/)**: 19 questions with stored answers for five periods of the law, without an account. [Watch it in 46 seconds](docs/demo.mp4). To ask your own question, [run it yourself](#quick-start).
 
 ![The page with a question, a timeline of the laws, the answer, and the marked lines in the official PDF](docs/images/ask.png)
 
@@ -22,7 +22,7 @@ An answer that was right in September 2026 can therefore be wrong today, and old
 
 ## What sets it apart
 
-| Goal | How it will be shown |
+| Goal | How it is shown |
 | --- | --- |
 | **Aware of time** | The same question gets the rule that applied on the date of the event |
 | **Measured** | Keyword, semantic, and combined search are compared on the same questions, with their failures published |
@@ -179,7 +179,7 @@ uv run pytest
 | 5 | Cited answers and refusals | [Done](docs/ANSWERS.md) |
 | 6 | API and monitoring | [Done](docs/SERVICE.md) |
 | 7 | Web dashboard and public demo | [Done](https://algibran18.github.io/pasalkerja/) |
-| 8 | Final evaluation and version 1.0 | In progress |
+| 8 | Final evaluation and version 1.0 | [Done](docs/ANSWERS.md) |
 
 The [full plan](docs/PLAN.md) and the [progress notes](docs/PROGRESS.md) are in Indonesian. Released changes are in the [changelog](CHANGELOG.md).
 
