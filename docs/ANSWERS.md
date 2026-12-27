@@ -28,6 +28,8 @@ The measures count articles, not whether an answer is right. So the AI assistant
 | Wrong | 1 |
 | Refused | 2 |
 
+The project owner, who is not a lawyer, then checked ten of the 80 citations, drawn at random. All ten quotes support the answer they belong to.
+
 The notes are in [`final-review.json`](../eval/results/final-review.json) and the answers in [`final-answers.jsonl`](../eval/results/final-answers.jsonl).
 
 ### The answers vary
