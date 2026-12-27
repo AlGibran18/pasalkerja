@@ -1,18 +1,37 @@
-# PasalKerja
+<p align="center">
+  <img src="docs/images/banner.png" alt="PasalKerja. How long can a job contract last? On 3 March 2025, five years in total. On 20 December 2026, two years plus at most two one-year extensions.">
+</p>
 
-[![CI](https://github.com/AlGibran18/pasalkerja/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AlGibran18/pasalkerja/actions/workflows/ci.yml)
+<p align="center">
+  <a href="https://algibran18.github.io/pasalkerja/"><img src="https://img.shields.io/badge/live_demo-open-111111" alt="live demo: open"></a>
+  <a href="https://github.com/AlGibran18/pasalkerja/actions/workflows/ci.yml"><img src="https://github.com/AlGibran18/pasalkerja/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
+  <a href="https://github.com/AlGibran18/pasalkerja/releases/latest"><img src="https://img.shields.io/github/v/release/AlGibran18/pasalkerja?color=111111" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/python-3.12-111111" alt="Python 3.12">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111" alt="MIT license"></a>
+</p>
 
-[Bahasa Indonesia](README.id.md)
+**PasalKerja** answers questions about Indonesian labor law. It uses only the rules in force on the date of the event, quotes the article, marks the lines in the official PDF, and refuses when the law it holds has no answer.
 
-PasalKerja answers questions about Indonesian labor law. It finds the relevant articles, answers with citations to them, and refuses when the law it holds does not support an answer.
+**[Open the live demo](https://algibran18.github.io/pasalkerja/)** to try 19 questions with stored answers for five periods of the law, without an account. To ask your own question, [run it yourself](#quick-start).
 
-> **Status: answers with citations work on a web page, through an API, and on the command line.** The repository holds six regulations, from Law 13/2003 to Law 27/2026, [checked against the official PDFs](docs/DATA_QUALITY.md). Answers use only the law in force on the date of the event, and code checks every quote. In the final test, [48 of 56 answers were right and complete, and 28 of 30 traps were refused](#results).
+[Results](#results) · [How it works](#how-it-works) · [Decisions](#decisions) · [Weaknesses](#weaknesses) · [Quick start](#quick-start) · [Documentation](#documentation) · [Bahasa Indonesia](README.id.md)
+
+![Tour of the demo: the date changes from March 2025 to December 2026 and the answer changes with it, then a question without a legal basis is refused](docs/images/demo.gif)
+
+The [full recording](docs/demo.mp4) takes 53 seconds and has captions.
 
 > **This is an information tool, not legal advice.** Check the official text or ask a professional before you act on it.
 
-**[Open the demo](https://algibran18.github.io/pasalkerja/)**: 19 questions with stored answers for five periods of the law, without an account. [Watch it in 53 seconds, with captions](docs/demo.mp4). To ask your own question, [run it yourself](#quick-start).
+## At a glance
 
-![The page with a question, a timeline of the laws, the answer, and the marked lines in the official PDF](docs/images/ask.png)
+| | |
+| --- | --- |
+| **Result** | 48 of 56 answers right and complete, and 28 of 30 traps refused, in one final test on locked questions |
+| **Data** | Six regulations, from Law 13/2003 to Law 27/2026, as 1,851 dated records [checked against the official PDFs](docs/DATA_QUALITY.md) |
+| **Search** | BGE-M3 by meaning, on an ordinary processor, after the date removes what did not apply |
+| **Answers** | Gemini 3.5 Flash-Lite, with every quote checked word for word by plain code |
+| **Service** | FastAPI, a React page, Docker Compose, Prometheus, and Grafana |
+| **Main weakness** | The AI assistant that wrote the questions also built the system, and no lawyer has reviewed the answers |
 
 ## The problem
 
@@ -20,13 +39,7 @@ On 28 October 2026, Law 27/2026 replaced the 2003 Manpower Law and the labor art
 
 An answer that was right in September 2026 can therefore be wrong today, and older articles online still describe the old rules. A language model that learned from them can repeat an outdated rule with confidence.
 
-## What sets it apart
-
-| Goal | How it is shown |
-| --- | --- |
-| **Aware of time** | The same question gets the rule that applied on the date of the event |
-| **Measured** | Keyword, semantic, and combined search are compared on the same questions, with their failures published |
-| **Willing to refuse** | Questions the law does not cover are part of the test, and the refusal rate is reported |
+![The same question on 3 March 2025 and on 26 December 2026, with a different answer and a different marked article](docs/images/compare.png)
 
 ## Results
 
@@ -50,6 +63,10 @@ The search alone, before the model rewords the question:
 | Keywords (BM25) | 31/56 (55%) |
 | **Meaning (BGE-M3)** | **47/56 (84%)** |
 | Both together | 39/56 (70%) |
+
+![The four measures of the final test, each with its range and its target](docs/images/evaluation.png)
+
+The upper line of each pair is the final test, the lower one the 30 development questions, and the upright mark is the target. The page is in Indonesian.
 
 One command rebuilds these figures from the saved answers, without a key:
 
@@ -84,6 +101,21 @@ flowchart LR
 | Code checks the quotes, not a second model | The check gives the same result every time and costs nothing |
 | Files instead of a vector database | A search over 2,214 passages takes about 60 ms |
 | The public demo shows stored answers | It stays free, and no visitor's question leaves the browser |
+
+## Engineering quality
+
+- **Tests.** CI runs more than 450 Python tests and 30 browser tests on every change, after an installation from scratch.
+- **Repeatable results.** CI rebuilds the published figures from the saved answers and fails if one of them changes. It also repeats the comparison of the search methods.
+- **Working instructions.** A test checks that CI runs every command of the quick start, except the ones that need a key.
+- **The whole system.** CI starts every service with Docker Compose and checks the monitoring.
+- **Fixed rules.** The questions, the targets, and the rules of the final test were in the repository before the test ran.
+
+<details>
+<summary><b>Monitoring</b>: refusals, response time, and tokens in Grafana</summary>
+
+![Grafana dashboard with answers by outcome, refusal rate, response time, and price](docs/images/grafana.png)
+
+</details>
 
 ## Weaknesses
 
@@ -149,7 +181,8 @@ docker compose up --build --wait
 
 Then open http://localhost:8000, try the API at http://localhost:8000/docs, and see the numbers at http://localhost:3000.
 
-Run the same checks as CI:
+<details>
+<summary><b>Run the same checks as CI</b></summary>
 
 ```bash
 uv run ruff check .
@@ -167,21 +200,18 @@ uv run mypy
 uv run pytest
 ```
 
-## Roadmap
+</details>
 
-| Stage | Result | Status |
-| --- | --- | --- |
-| 0 | Project foundation and CI | Done |
-| 1 | Law 27/2026 and Regulation 35/2021 split into articles and checked against the official PDFs | [Done](docs/DATA_QUALITY.md) |
-| 2 | 116 test questions with reviewed answers | [Done](eval/README.md) |
-| 3 | Search methods compared | [Done](docs/SEARCH.md) |
-| 4 | Older laws and search by date | [Done](docs/SEARCH.md) |
-| 5 | Cited answers and refusals | [Done](docs/ANSWERS.md) |
-| 6 | API and monitoring | [Done](docs/SERVICE.md) |
-| 7 | Web dashboard and public demo | [Done](https://algibran18.github.io/pasalkerja/) |
-| 8 | Final evaluation and version 1.0 | [Done](docs/ANSWERS.md) |
+## Documentation
 
-The [full plan](docs/PLAN.md) and the [progress notes](docs/PROGRESS.md) are in Indonesian. Released changes are in the [changelog](CHANGELOG.md).
+| Topic | Guide |
+| --- | --- |
+| Data | [Sources](data/README.md) · [How the text was checked](docs/DATA_QUALITY.md) |
+| Search | [Methods compared, and search by date](docs/SEARCH.md) |
+| Answers | [Quotes, refusals, and every failure of the final test](docs/ANSWERS.md) |
+| Test questions | [How they were written and locked](eval/README.md) |
+| Service | [API, Docker, and monitoring](docs/SERVICE.md) |
+| Project | [Changelog](CHANGELOG.md) · [Plan](docs/PLAN.md) and [progress notes](docs/PROGRESS.md), both in Indonesian |
 
 ## Sources
 
@@ -190,3 +220,5 @@ The laws come from the official [JDIH Kemnaker](https://jdih.kemnaker.go.id/pera
 ## License
 
 The code is under the [MIT license](LICENSE). The page uses Mona Sans (SIL Open Font License) and TeX Gyre Bonum ([GUST Font License](web/src/fonts/GUST-FONT-LICENSE.txt)).
+
+Built by [Al Gibran](https://github.com/AlGibran18).

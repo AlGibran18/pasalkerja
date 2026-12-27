@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Add captions to the recording of the demo, in English and Indonesian.
+- Open the README with a banner, an animated tour, and a summary, and refresh the screenshots.
 
 ## 1.0.0
 

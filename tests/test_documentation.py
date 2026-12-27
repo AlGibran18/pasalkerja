@@ -34,7 +34,7 @@ def commands(path: str) -> list[str]:
 
 @pytest.mark.parametrize("path", DOCUMENTS)
 def test_relative_links_exist(path: str) -> None:
-    targets = re.findall(r"\]\(([^)#\s]+)", read(path))
+    targets = re.findall(r"(?:\]\(|src=\"|href=\")([^)#\s\"]+)", read(path))
     local = [target for target in targets if "://" not in target]
     missing = [target for target in local if not (ROOT / path).parent.joinpath(target).exists()]
     assert not missing

@@ -1,18 +1,37 @@
-# PasalKerja
+<p align="center">
+  <img src="docs/images/banner.id.png" alt="PasalKerja. Kontrak kerja paling lama berapa tahun? Pada 3 Maret 2025, total lima tahun. Pada 20 Desember 2026, dua tahun ditambah paling banyak dua perpanjangan satu tahun.">
+</p>
 
-[![CI](https://github.com/AlGibran18/pasalkerja/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AlGibran18/pasalkerja/actions/workflows/ci.yml)
+<p align="center">
+  <a href="https://algibran18.github.io/pasalkerja/"><img src="https://img.shields.io/badge/demo-buka-111111" alt="demo: buka"></a>
+  <a href="https://github.com/AlGibran18/pasalkerja/actions/workflows/ci.yml"><img src="https://github.com/AlGibran18/pasalkerja/actions/workflows/ci.yml/badge.svg?branch=main" alt="Status tes"></a>
+  <a href="https://github.com/AlGibran18/pasalkerja/releases/latest"><img src="https://img.shields.io/github/v/release/AlGibran18/pasalkerja?color=111111&amp;label=rilis" alt="Rilis terbaru"></a>
+  <img src="https://img.shields.io/badge/python-3.12-111111" alt="Python 3.12">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/lisensi-MIT-111111" alt="Lisensi MIT"></a>
+</p>
 
-[English](README.md)
+**PasalKerja** menjawab pertanyaan tentang hukum ketenagakerjaan Indonesia. Sistem hanya memakai aturan yang berlaku pada tanggal kejadian, mengutip pasalnya, menandai barisnya di PDF resmi, dan menolak bila peraturan yang dimilikinya tidak memuat jawabannya.
 
-PasalKerja menjawab pertanyaan tentang hukum ketenagakerjaan Indonesia. Sistem mencari pasal yang relevan, menjawab dengan kutipan pasal itu, dan menolak bila peraturan yang dimilikinya tidak mendukung jawaban.
+**[Buka demonya](https://algibran18.github.io/pasalkerja/)** untuk mencoba 19 pertanyaan dengan jawaban tersimpan untuk lima masa berlaku undang-undang, tanpa akun. Untuk bertanya bebas, [jalankan sendiri](#mencoba-sendiri).
 
-> **Status: sudah bisa menjawab dengan kutipan lewat halaman web, API, dan baris perintah.** Repo ini berisi enam peraturan, dari UU 13/2003 sampai UU 27/2026, yang sudah [dicocokkan dengan PDF resmi](docs/DATA_QUALITY.md). Jawaban hanya memakai aturan yang berlaku pada tanggal kejadian, dan setiap kutipan diperiksa oleh kode. Di ujian akhir, [48 dari 56 jawaban benar dan lengkap, dan 28 dari 30 jebakan ditolak](#hasil).
+[Hasil](#hasil) · [Cara kerjanya](#cara-kerjanya) · [Keputusan penting](#keputusan-penting) · [Kelemahan](#kelemahan) · [Mencoba sendiri](#mencoba-sendiri) · [Dokumentasi](#dokumentasi) · [English](README.md)
+
+![Rekaman demo: tanggal diganti dari Maret 2025 ke Desember 2026 dan jawabannya ikut berubah, lalu pertanyaan tanpa dasar hukum ditolak](docs/images/demo.id.gif)
+
+[Rekaman lengkapnya](docs/demo.id.mp4) berdurasi 53 detik dan berketerangan.
 
 > **Ini alat informasi, bukan nasihat hukum.** Periksa naskah resmi atau tanyakan kepada ahlinya sebelum mengambil keputusan.
 
-**[Buka demonya](https://algibran18.github.io/pasalkerja/)**: 19 pertanyaan dengan jawaban tersimpan untuk lima masa berlaku undang-undang, tanpa akun. [Tonton rekamannya, 53 detik, dengan keterangan](docs/demo.id.mp4). Untuk bertanya bebas, [jalankan sendiri](#mencoba-sendiri).
+## Sekilas
 
-![Halaman dengan pertanyaan, garis waktu undang-undang, jawaban, dan baris yang distabilo di PDF resmi](docs/images/ask.png)
+| | |
+| --- | --- |
+| **Hasil** | 48 dari 56 jawaban benar dan lengkap, dan 28 dari 30 jebakan ditolak, dalam satu ujian akhir dengan soal terkunci |
+| **Data** | Enam peraturan, dari UU 13/2003 sampai UU 27/2026, menjadi 1.851 potongan bertanggal yang [dicocokkan dengan PDF resmi](docs/DATA_QUALITY.md) |
+| **Pencarian** | BGE-M3 menurut makna, di prosesor biasa, setelah tanggal menyingkirkan aturan yang tidak berlaku |
+| **Jawaban** | Gemini 3.5 Flash-Lite, dan setiap kutipan dicocokkan kata demi kata oleh kode biasa |
+| **Layanan** | FastAPI, halaman React, Docker Compose, Prometheus, dan Grafana |
+| **Kelemahan utama** | Soalnya ditulis asisten AI yang juga membangun sistemnya, dan jawabannya belum diperiksa ahli hukum |
 
 ## Masalahnya
 
@@ -20,13 +39,7 @@ Pada 28 Oktober 2026, UU 27/2026 menggantikan UU Ketenagakerjaan 2003 dan pasal-
 
 Jawaban yang benar pada September 2026 bisa keliru hari ini, sementara artikel lama di internet masih menjelaskan aturan lama. Model bahasa yang belajar dari artikel itu bisa menyebut aturan usang dengan yakin.
 
-## Pembedanya
-
-| Tujuan | Cara membuktikannya |
-| --- | --- |
-| **Sadar waktu** | Pertanyaan yang sama dijawab dengan aturan yang berlaku pada tanggal kejadian |
-| **Terukur** | Pencarian kata kunci, semantik, dan gabungan dibandingkan dengan soal yang sama, dan kegagalannya diterbitkan |
-| **Berani menolak** | Pertanyaan di luar cakupan peraturan ikut diuji, dan tingkat penolakannya dilaporkan |
+![Pertanyaan yang sama pada 3 Maret 2025 dan 26 Desember 2026, dengan jawaban dan pasal yang berbeda](docs/images/compare.png)
 
 ## Hasil
 
@@ -50,6 +63,10 @@ Pencariannya saja, sebelum pertanyaan ditulis ulang oleh model:
 | Kata kunci (BM25) | 31/56 (55%) |
 | **Makna (BGE-M3)** | **47/56 (84%)** |
 | Gabungan keduanya | 39/56 (70%) |
+
+![Empat ukuran di ujian akhir, masing-masing dengan rentang dan targetnya](docs/images/evaluation.png)
+
+Baris atas adalah ujian akhir, baris bawah 30 soal pengembangan, dan garis tegak adalah target.
 
 Satu perintah menyusun ulang angka ini dari jawaban yang tersimpan, tanpa kunci API:
 
@@ -84,6 +101,21 @@ flowchart LR
 | Kutipan diperiksa kode, bukan model kedua | Hasilnya selalu sama dan tidak ada biayanya |
 | Berkas, bukan basis data vektor | Mencari di 2.214 potongan teks hanya perlu sekitar 60 ms |
 | Demo publik menampilkan jawaban tersimpan | Tetap gratis, dan pertanyaan pengunjung tidak keluar dari peramban |
+
+## Mutu pengerjaan
+
+- **Tes.** CI menjalankan lebih dari 450 tes Python dan 30 tes browser pada setiap perubahan, setelah memasang semuanya dari nol.
+- **Hasil bisa diulang.** CI menyusun ulang angka yang diterbitkan dari jawaban tersimpan dan gagal bila ada yang berubah. Perbandingan metode pencarian juga diulang.
+- **Petunjuk yang berfungsi.** Sebuah tes memastikan CI menjalankan setiap perintah di bagian Mencoba sendiri, kecuali yang memerlukan kunci API.
+- **Seluruh sistem.** CI menyalakan semua layanan dengan Docker Compose dan memeriksa pemantauannya.
+- **Aturan tetap.** Soal, target, dan aturan ujian akhir sudah ada di repo sebelum ujiannya dijalankan.
+
+<details>
+<summary><b>Pemantauan</b>: penolakan, waktu jawab, dan token di Grafana</summary>
+
+![Dashboard Grafana dengan jawaban menurut hasilnya, tingkat penolakan, waktu jawab, dan harga](docs/images/grafana.png)
+
+</details>
 
 ## Kelemahan
 
@@ -149,7 +181,8 @@ docker compose up --build --wait
 
 Lalu buka http://localhost:8000, coba API-nya di http://localhost:8000/docs, dan lihat angkanya di http://localhost:3000.
 
-Jalankan pemeriksaan yang sama dengan CI:
+<details>
+<summary><b>Jalankan pemeriksaan yang sama dengan CI</b></summary>
 
 ```bash
 uv run ruff check .
@@ -167,21 +200,18 @@ uv run mypy
 uv run pytest
 ```
 
-## Tahapan
+</details>
 
-| Tahap | Hasil | Status |
-| --- | --- | --- |
-| 0 | Fondasi proyek dan CI | Selesai |
-| 1 | UU 27/2026 dan PP 35/2021 dipecah per pasal dan dicocokkan dengan PDF resmi | [Selesai](docs/DATA_QUALITY.md) |
-| 2 | 116 soal uji dengan kunci jawaban yang sudah diperiksa | [Selesai](eval/README.md) |
-| 3 | Perbandingan metode pencarian | [Selesai](docs/SEARCH.md) |
-| 4 | Peraturan lama dan pencarian menurut tanggal | [Selesai](docs/SEARCH.md) |
-| 5 | Jawaban berkutipan dan penolakan | [Selesai](docs/ANSWERS.md) |
-| 6 | API dan pemantauan | [Selesai](docs/SERVICE.md) |
-| 7 | Dashboard web dan demo publik | [Selesai](https://algibran18.github.io/pasalkerja/) |
-| 8 | Evaluasi akhir dan versi 1.0 | [Selesai](docs/ANSWERS.md) |
+## Dokumentasi
 
-Baca juga [rencana lengkap](docs/PLAN.md), [catatan kemajuan](docs/PROGRESS.md), dan [riwayat versi](CHANGELOG.md) (bahasa Inggris).
+| Topik | Panduan (bahasa Inggris, kecuali yang ditandai) |
+| --- | --- |
+| Data | [Sumber](data/README.md) · [Cara memeriksa teksnya](docs/DATA_QUALITY.md) |
+| Pencarian | [Perbandingan metode dan pencarian menurut tanggal](docs/SEARCH.md) |
+| Jawaban | [Kutipan, penolakan, dan semua kegagalan di ujian akhir](docs/ANSWERS.md) |
+| Soal uji | [Cara menulis dan menguncinya](eval/README.md) |
+| Layanan | [API, Docker, dan pemantauan](docs/SERVICE.md) |
+| Proyek | [Riwayat versi](CHANGELOG.md) · [Rencana](docs/PLAN.md) dan [catatan kemajuan](docs/PROGRESS.md), keduanya bahasa Indonesia |
 
 ## Sumber
 
@@ -190,3 +220,5 @@ Naskah peraturan berasal dari publikasi resmi [JDIH Kemnaker](https://jdih.kemna
 ## Lisensi
 
 Kode berlisensi [MIT](LICENSE). Halamannya memakai huruf Mona Sans (SIL Open Font License) dan TeX Gyre Bonum ([GUST Font License](web/src/fonts/GUST-FONT-LICENSE.txt)).
+
+Dibuat oleh [Al Gibran](https://github.com/AlGibran18).

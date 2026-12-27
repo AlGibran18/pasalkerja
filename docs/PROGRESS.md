@@ -2,7 +2,7 @@
 
 - Tahap sekarang: 8
 - Status: selesai. Versi 1.0.0 terbit pada 27 Desember 2026
-- PR terakhir: catatan pemeriksaan kutipan
+- PR terakhir: README dengan banner, rekaman bergerak, dan ringkasan
 - Keputusan Al:
   - 26 Desember 2026: rencana dan hasil Tahap 0 disetujui, Tahap 1 dimulai.
   - `PLAN.md` masuk repo tanpa email, dengan koreksi dari PDF resmi.
