@@ -5,8 +5,7 @@ import { placeOf } from "./laws";
 
 type Rate = { hits: number; total: number; low: number; high: number };
 type Problems = { missed?: string[][]; extra?: string[]; refused?: boolean; answered?: boolean };
-type Run = { text: string; refused: boolean; cited: string[]; seconds: number; problems: Problems };
-type Entry = Omit<(typeof data.questions)[number], "runs"> & { runs: Run[] };
+type Entry = Omit<(typeof data.questions)[number], "problems"> & { problems: Problems };
 
 const QUESTIONS = data.questions as Entry[];
 const RESULTS = "https://github.com/AlGibran18/pasalkerja/tree/main/eval/results";
@@ -47,8 +46,8 @@ const decimal = (value: number) =>
   value.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const count = ({ hits, total }: Rate) => `${hits} dari ${total}`;
 const best = data.search.reduce((a, b) => (b.rate.hits > a.rate.hits ? b : a));
-const measure = (name: string) => data.measures.find((entry) => entry.name === name)?.runs[0];
-const failed = (entry: Entry) => entry.runs.some((run) => Object.keys(run.problems).length > 0);
+const measure = (name: string) => data.measures.find((entry) => entry.name === name)?.final;
+const failed = (entry: Entry) => Object.keys(entry.problems).length > 0 || entry.note !== "";
 
 /** A share as a point, its 95% interval as a line, and the target as a notch. */
 function Scale(props: { runs: Rate[]; target?: number; strong?: boolean }) {
@@ -93,9 +92,9 @@ export function EvaluationPage() {
           {count(recall)} soal mendapat semua pasal yang dibutuhkan. {count(traps)} jebakan ditolak.
         </h1>
         <p className="lead">
-          Ini {QUESTIONS.length} soal pengembangan, yaitu soal yang juga dipakai saat program
-          dibuat. Ujian akhir dengan {data.locked} soal lain belum dilakukan, jadi angkanya masih
-          bisa turun.
+          Ini ujian akhir dengan {QUESTIONS.length} soal yang tidak pernah dipakai saat program
+          dibuat. Aturannya ditetapkan lebih dulu, lalu ujiannya dijalankan satu kali. Soalnya
+          ditulis Claude, yang juga membangun programnya, jadi pertanyaan nyata bisa lebih sulit.
         </p>
       </div>
 
@@ -139,43 +138,68 @@ export function EvaluationPage() {
 
       <section>
         <div>
-          <h2>Semua target tercapai di soal ini, tapi belum terbukti.</h2>
+          <h2>Semua target tercapai, tapi belum terbukti.</h2>
           <p>
-            Setiap soal dijawab dua kali, karena model bahasa tidak selalu menulis hal yang sama.
-            Hampir semua rentangnya masih menyentuh sisi yang gagal dari target, jadi hasilnya bisa
-            saja kebetulan.
+            Setiap rentangnya masih menyentuh sisi yang gagal dari target. Keempat angkanya juga
+            lebih rendah mutunya daripada di soal pengembangan, yang dipakai saat program dibuat.
           </p>
         </div>
         <div>
-          {data.measures.map(({ name, target, runs }) => (
+          {data.measures.map(({ name, target, final, development }) => (
             <div className="row" key={name}>
               <h3>{MEASURES[name]?.name}</h3>
               <p>{MEASURES[name]?.about}</p>
               <strong>
-                {runs.map(count).join(", lalu ")}
+                {count(final)}
                 <small>
                   target {MEASURES[name]?.limit ? "paling banyak" : "paling sedikit"}{" "}
                   {percent(target)}
                 </small>
               </strong>
-              <Scale runs={runs} target={target} />
+              <Scale runs={[final, development]} target={target} />
             </div>
           ))}
           <Axis />
           <p className="legend">
-            Baris atas percobaan pertama, baris bawah percobaan kedua. Garis tegak adalah target.
+            Baris atas ujian akhir, baris bawah {data.development} soal pengembangan. Garis tegak
+            adalah target.
           </p>
         </div>
+      </section>
+
+      <section>
+        <div>
+          <h2>
+            {data.reading.right} dari {data.reading.valid} soal sah dijawab benar dan lengkap.
+          </h2>
+          <p>
+            Ini hasil membaca setiap jawaban di samping kuncinya, bukan hitungan otomatis. Yang
+            membaca Claude, belum ahli hukum.
+          </p>
+        </div>
+        <ul className="weak">
+          <li>
+            <b>{data.reading.incomplete} kurang lengkap.</b> Bagian yang disebut benar, tetapi ada
+            yang terlewat. Tiga di antaranya mengatakan sendiri apa yang tidak ditemukan.
+          </li>
+          <li>
+            <b>{data.reading.wrong} salah.</b> Kontrak November 2026 dijawab dengan PP 35/2021,
+            padahal UU 27/2026 sudah berlaku.
+          </li>
+          <li>
+            <b>{data.reading.refused} ditolak,</b> padahal seharusnya dijawab.
+          </li>
+        </ul>
       </section>
 
       <Times />
 
       <section>
         <div>
-          <h2>{failures.length} soal meleset di salah satu percobaan.</h2>
+          <h2>{failures.length} soal bermasalah, termasuk yang jawabannya hanya kurang lengkap.</h2>
           <p>
-            Dihitung otomatis dari pasalnya, bukan dari isi jawabannya. Jawaban bisa benar walau
-            pasalnya kurang, dan sebaliknya.
+            Yang ditandai kuning dihitung otomatis dari pasalnya. Catatan ditulis saat jawabannya
+            dibaca.
           </p>
         </div>
         <ul className="failures">
@@ -213,7 +237,7 @@ export function EvaluationPage() {
 }
 
 function outcome(entry: Entry): string {
-  if (failed(entry)) return "Meleset";
+  if (failed(entry)) return "Bermasalah";
   return entry.trap ? "Ditolak" : "Pasal lengkap";
 }
 
@@ -239,24 +263,20 @@ function Detail({ entry }: { entry: Entry }) {
           {entry.trap && `: ${entry.trap.toLowerCase()}`}. Tanggal kejadian {longDate(entry.date)}
         </small>
       </dd>
-      {entry.runs.map((run, i) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: the runs keep their order
-        <div key={i}>
-          <dt>Percobaan {i + 1}</dt>
-          <dd>
-            {describe(run.problems).map((problem) => (
-              <p key={problem}>
-                <mark>{problem}</mark>
-              </p>
-            ))}
-            {run.text}
-            <small>
-              {run.refused ? "Ditolak" : [...new Set(run.cited.map(placeOf))].join(", ")}.{" "}
-              {decimal(run.seconds)} detik
-            </small>
-          </dd>
-        </div>
-      ))}
+      <dt>Jawaban</dt>
+      <dd>
+        {describe(entry.problems).map((problem) => (
+          <p key={problem}>
+            <mark>{problem}</mark>
+          </p>
+        ))}
+        {entry.text}
+        {entry.note && <p>Catatan: {entry.note}</p>}
+        <small>
+          {entry.refused ? "Ditolak" : [...new Set(entry.cited.map(placeOf))].join(", ")}.{" "}
+          {decimal(entry.seconds)} detik
+        </small>
+      </dd>
     </dl>
   );
 }
@@ -266,62 +286,56 @@ const BIN = 0.5; // seconds
 /** Every answer is one dot. Dots with about the same time are stacked. */
 function Times() {
   const [shown, setShown] = useState("");
-  const all = QUESTIONS.flatMap((entry) => entry.runs.map((run) => run.seconds));
+  const all = QUESTIONS.map((entry) => entry.seconds);
   const slowest = Math.max(...all);
   const end = Math.ceil(slowest / 2) * 2;
-  const [first, second] = data.median_seconds;
+  const median = data.median_seconds;
+  const stacks = new Map<number, number>();
+  const counts = new Map<number, number>();
+  for (const seconds of all) {
+    const bin = Math.floor(seconds / BIN);
+    counts.set(bin, (counts.get(bin) ?? 0) + 1);
+  }
+  // Room for the highest stack, and above it for the label of the median.
+  const room = Math.max(...counts.values()) * 13 + 26;
   const ticks = Array.from({ length: end / 2 + 1 }, (_, i) => i * 2);
   return (
     <section>
       <div>
-        <h2>
-          Separuh jawaban selesai dalam {decimal(first ?? 0)} detik. Di percobaan kedua,{" "}
-          {decimal(second ?? 0)} detik.
-        </h2>
+        <h2>Separuh jawaban selesai dalam {decimal(median)} detik.</h2>
         <p>
           Yang paling lama {decimal(slowest)} detik. Ini waktu model bahasanya saja, tanpa antre
           saat layanan Google sedang ramai.
         </p>
       </div>
       <div>
-        {data.median_seconds.map((median, run) => {
-          const stacks = new Map<number, number>();
-          return (
-            <div
-              className="times"
-              // biome-ignore lint/suspicious/noArrayIndexKey: the runs keep their order
-              key={run}
-              role="img"
-              aria-label={`Percobaan ${run + 1}: ${QUESTIONS.length} jawaban, waktu tengah ${decimal(median)} detik`}
-            >
-              <h3>Percobaan {run + 1}</h3>
-              <div className="dots">
-                {QUESTIONS.map((entry) => {
-                  const seconds = entry.runs[run]?.seconds ?? 0;
-                  const bin = Math.floor(seconds / BIN);
-                  const height = stacks.get(bin) ?? 0;
-                  stacks.set(bin, height + 1);
-                  return (
-                    <i
-                      key={entry.id}
-                      style={{
-                        left: `${(100 * (bin + 0.5) * BIN) / end}%`,
-                        bottom: `${height * 13}px`,
-                      }}
-                      onPointerEnter={() =>
-                        setShown(`${decimal(seconds)} detik: ${entry.question}`)
-                      }
-                      onPointerLeave={() => setShown("")}
-                    />
-                  );
-                })}
-                <b style={{ left: `${(100 * median) / end}%` }}>
-                  <span>tengah {decimal(median)}</span>
-                </b>
-              </div>
-            </div>
-          );
-        })}
+        <div
+          className="times"
+          role="img"
+          aria-label={`${QUESTIONS.length} jawaban, waktu tengah ${decimal(median)} detik`}
+        >
+          <div className="dots" style={{ height: `${room}px` }}>
+            {QUESTIONS.map(({ id, question, seconds }) => {
+              const bin = Math.floor(seconds / BIN);
+              const height = stacks.get(bin) ?? 0;
+              stacks.set(bin, height + 1);
+              return (
+                <i
+                  key={id}
+                  style={{
+                    left: `${(100 * (bin + 0.5) * BIN) / end}%`,
+                    bottom: `${height * 13}px`,
+                  }}
+                  onPointerEnter={() => setShown(`${decimal(seconds)} detik: ${question}`)}
+                  onPointerLeave={() => setShown("")}
+                />
+              );
+            })}
+            <b style={{ left: `${(100 * median) / end}%` }}>
+              <span>tengah {decimal(median)}</span>
+            </b>
+          </div>
+        </div>
         <div className="axis" aria-hidden="true">
           {ticks.map((value) => (
             <span key={value} style={{ left: `${(100 * value) / end}%` }}>

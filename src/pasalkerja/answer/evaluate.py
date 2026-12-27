@@ -1,9 +1,12 @@
-"""Answer the development questions and save every answer for review.
+"""Answer a question set and save every answer for review.
 
 uv run --env-file .env python -m pasalkerja.answer.evaluate
 
 This makes two requests to the model per question, at the pace of the free tier. Replies are kept
-in build/replies, so an unchanged request is not sent twice. The locked questions are not used.
+in build/replies, so an unchanged request is not sent twice.
+
+With --locked it answers the 86 locked questions. That happens once, in stage 8, and the program
+refuses to replace a saved result.
 """
 
 import argparse
@@ -17,13 +20,15 @@ from typing import Any
 
 from pasalkerja.answer import llm
 from pasalkerja.answer.answer import Answer, Answerer
-from pasalkerja.evaluation.questions import EVAL_DIR, load_questions
+from pasalkerja.evaluation.questions import EVAL_DIR, check_lock, load_questions
 from pasalkerja.evaluation.score import TOP, Result, report
 from pasalkerja.search.compare import TODAY
 from pasalkerja.search.engine import SearchEngine
 
 REPORT = EVAL_DIR / "results" / "answers.jsonl"
+FINAL_REPORT = EVAL_DIR / "results" / "final-answers.jsonl"
 REPLIES = EVAL_DIR.parent / "build" / "replies"
+FINAL_REPLIES = EVAL_DIR / "results" / "final-replies"  # kept in Git, so the run can continue
 INTERVAL = 4.2  # seconds between requests; the free tier allows about 15 a minute
 
 
@@ -75,11 +80,20 @@ def usage(answers: list[Answer]) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Answer the development questions.")
+    parser = argparse.ArgumentParser(description="Answer a question set.")
     parser.add_argument("--output", type=Path, default=REPORT)
+    parser.add_argument(
+        "--locked", action="store_true", help="use the locked questions; only once, in stage 8"
+    )
     options = parser.parse_args()
-    questions = load_questions("dev")
-    answerer = Answerer(SearchEngine(), Remembering(llm.Gemini()))
+    if options.locked:
+        check_lock()
+        options.output = FINAL_REPORT
+        if FINAL_REPORT.exists():
+            raise SystemExit("The locked questions were already answered. They are used once.")
+    replies = FINAL_REPLIES if options.locked else REPLIES
+    questions = load_questions("locked" if options.locked else "dev")
+    answerer = Answerer(SearchEngine(), Remembering(llm.Gemini(), replies))
     answers = []
     for question in questions:
         answers.append(answerer.answer(question.question, question.date or TODAY))

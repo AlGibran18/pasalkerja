@@ -34,6 +34,9 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest
+      - run: uv run python -m pasalkerja.evaluation.summary
+      # The published results must be the ones the command gives.
+      - run: git diff --exit-code
 
   search:
     name: Compare search methods

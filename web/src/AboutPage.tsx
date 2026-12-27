@@ -95,6 +95,10 @@ export function AboutPage() {
             lain. Kamu tidak diberi tahu kalau ada yang terlewat.
           </li>
           <li>
+            <b>Aturan lama kadang masih terpilih.</b> Di ujian akhir, satu soal tentang kontrak
+            November 2026 dijawab dengan PP 35/2021, padahal UU 27/2026 sudah berlaku.
+          </li>
+          <li>
             <b>Yang diperiksa kutipannya, bukan penjelasannya.</b> Kutipan yang benar masih bisa
             diartikan keliru, dan hitungan di jawaban tidak diperiksa.
           </li>

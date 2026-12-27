@@ -6,7 +6,7 @@
 
 PasalKerja answers questions about Indonesian labor law. It finds the relevant articles, answers with citations to them, and refuses when the law it holds does not support an answer.
 
-> **Status: answers with citations work on a web page, through an API, and on the command line.** The repository holds six regulations, from Law 13/2003 to Law 27/2026, [checked against the official PDFs](docs/DATA_QUALITY.md). Answers use only the law in force on the date of the event, and code checks every quote. On 30 development questions, [33 of 34 citations were right, all 6 traps were refused, and no valid question was](docs/ANSWERS.md). The final test on 86 other questions is still to come.
+> **Status: answers with citations work on a web page, through an API, and on the command line.** The repository holds six regulations, from Law 13/2003 to Law 27/2026, [checked against the official PDFs](docs/DATA_QUALITY.md). Answers use only the law in force on the date of the event, and code checks every quote. In the final test, [48 of 56 answers were right and complete, and 28 of 30 traps were refused](#results).
 
 > **This is an information tool, not legal advice.** Check the official text or ask a professional before you act on it.
 
@@ -27,6 +27,73 @@ An answer that was right in September 2026 can therefore be wrong today, and old
 | **Aware of time** | The same question gets the rule that applied on the date of the event |
 | **Measured** | Keyword, semantic, and combined search are compared on the same questions, with their failures published |
 | **Willing to refuse** | Questions the law does not cover are part of the test, and the refusal rate is reported |
+
+## Results
+
+The final evaluation asked 86 questions once. They were locked before the search was built, and [its rules were fixed beforehand](eval/README.md#the-final-evaluation).
+
+| Measure | Result | 95% interval | Target |
+| --- | ---: | --- | ---: |
+| Every needed article is in the first five results | 50/56 (89%) | 79% to 95% | 85% |
+| Citations that are in the answer key | 74/80 (92%) | 85% to 97% | 90% |
+| Traps that were refused | 28/30 (93%) | 79% to 98% | 80% |
+| Valid questions that were refused | 2/56 (4%) | 1% to 12% | at most 10% |
+
+Every target is met, but none is proven, because each interval still crosses its target. Claude wrote the questions and also built the system, so real questions may be harder.
+
+Read against the key, 48 of 56 answers were right and complete, 5 left something out, 1 was wrong, and 2 were refusals. [The failures are described one by one](docs/ANSWERS.md#what-fails).
+
+The search alone, before the model rewords the question:
+
+| Method | Found |
+| --- | ---: |
+| Keywords (BM25) | 31/56 (55%) |
+| **Meaning (BGE-M3)** | **47/56 (84%)** |
+| Both together | 39/56 (70%) |
+
+One command rebuilds these figures from the saved answers, without a key:
+
+```bash
+uv run python -m pasalkerja.evaluation.summary
+```
+
+## How it works
+
+```mermaid
+flowchart LR
+  Q["Question and date"] --> R["Model rewrites it<br>in legal terms"]
+  R --> S["Search the articles<br>in force on that date"]
+  S --> A["Model answers with quotes,<br>or refuses"]
+  A --> C{"Code finds every<br>quote in the law?"}
+  C -- yes --> Y["Answer, with the lines<br>marked in the official PDF"]
+  C -- no --> N["Refusal"]
+```
+
+1. **Data.** Six official PDFs become 1,851 records, one per paragraph (or per article without paragraphs), each with the dates between which it applied. [How they were checked](docs/DATA_QUALITY.md).
+2. **Search.** The date first removes what did not apply. BGE-M3 then compares the meaning of the question with the rest, on an ordinary processor. [How it was chosen](docs/SEARCH.md).
+3. **Answer.** Gemini 3.5 Flash-Lite sees only the eight closest articles. It answers with quotes or refuses, and plain code checks each quote word for word. [How it is measured](docs/ANSWERS.md).
+4. **Service.** FastAPI serves the answers and the React page. Prometheus and Grafana show the refusals, the response time, and the tokens. [How to run it](docs/SERVICE.md).
+
+## Decisions
+
+| Decision | Reason |
+| --- | --- |
+| Search by meaning, not by keywords or both | It found 21 of 24 development questions. Keywords found 13, and both together 20 |
+| The date filters before the search ranks | Without it, the first result was outdated for 7 to 10 of 24 questions |
+| No score threshold for refusals | The scores of valid questions and traps overlap, so a threshold would refuse valid ones |
+| Code checks the quotes, not a second model | The check gives the same result every time and costs nothing |
+| Files instead of a vector database | A search over 2,214 passages takes about 60 ms |
+| The public demo shows stored answers | It stays free, and no visitor's question leaves the browser |
+
+## Weaknesses
+
+- An old rule can still win. In the final test, a contract of November 2026 was answered with Regulation 35/2021, although Law 27/2026 already applied.
+- Severance amounts can be missed, because they need two articles at once. It happened twice in the final test.
+- An answer can leave out a right, and the reader is not told.
+- The check covers the quote, not the explanation. A true quote can still be explained wrongly.
+- Ministerial and regional regulations are missing, and so are Constitutional Court rulings on Law 13/2003 from before 2020.
+- Claude wrote the test questions and also built the system, so real questions may be harder. No lawyer has reviewed the answers.
+- The date must be filled in. It is not read from the question.
 
 ## Quick start
 
@@ -112,7 +179,7 @@ uv run pytest
 | 5 | Cited answers and refusals | [Done](docs/ANSWERS.md) |
 | 6 | API and monitoring | [Done](docs/SERVICE.md) |
 | 7 | Web dashboard and public demo | [Done](https://algibran18.github.io/pasalkerja/) |
-| 8 | Final evaluation and version 1.0 | Planned |
+| 8 | Final evaluation and version 1.0 | In progress |
 
 The [full plan](docs/PLAN.md) and the [progress notes](docs/PROGRESS.md) are in Indonesian. Released changes are in the [changelog](CHANGELOG.md).
 

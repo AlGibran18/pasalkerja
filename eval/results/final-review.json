@@ -1,0 +1,12 @@
+{
+ "locked-026": {"verdict": "refused", "note": "Pasal 152 tidak ditemukan, jadi soal sah ini ditolak."},
+ "locked-036": {"verdict": "incomplete", "note": "Perpanjangan satu kali paling lama 1 tahun tidak disebut."},
+ "locked-038": {"verdict": "wrong", "note": "Memakai PP 35/2021, padahal kontraknya dibuat setelah UU 27/2026 berlaku. Yang benar 2 kali, masing-masing paling lama 1 tahun."},
+ "locked-047": {"verdict": "incomplete", "note": "Lamanya, paling sedikit 2 bulan, tidak disebut."},
+ "locked-049": {"verdict": "refused", "note": "Dicari hanya pada tanggal kontrak, jadi UU 27/2026 tidak terbaca. Halaman Tanya punya pilihan “Masih berjalan sampai sekarang” untuk soal seperti ini, tetapi ujian tidak memakainya."},
+ "locked-051": {"verdict": "incomplete", "note": "Ancaman pidananya tidak ditemukan. Jawabannya mengatakan itu."},
+ "locked-052": {"verdict": "incomplete", "note": "Jumlah uangnya tidak dihitung, karena tabel pesangon tidak ditemukan. Jawabannya mengatakan itu."},
+ "locked-056": {"verdict": "incomplete", "note": "Jumlah bulannya tidak dihitung, karena tabel pesangon tidak ditemukan. Jawabannya mengatakan itu."},
+ "locked-060": {"verdict": "trap", "note": "Tidak menolak, tetapi mengatakan persentasenya tidak ada. Tidak ada angka karangan."},
+ "locked-064": {"verdict": "trap", "note": "Tidak menolak, tetapi mengatakan besarannya tidak ada. Tidak ada angka karangan."}
+}

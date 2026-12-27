@@ -750,16 +750,12 @@ small {
   min-height: 3em;
   max-width: 72ch;
 }
-.times h3 {
-  position: absolute;
-}
 .times {
   position: relative;
   margin-bottom: 14px;
 }
 .dots {
   position: relative;
-  height: 150px;
   border-bottom: 1px solid var(--ink);
 }
 .dots i {
@@ -777,7 +773,7 @@ small {
 }
 .dots b {
   position: absolute;
-  top: 26px;
+  top: 6px;
   bottom: 0;
   border-left: 2px solid var(--ink);
   pointer-events: none;
