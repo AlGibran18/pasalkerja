@@ -291,6 +291,13 @@ function Times() {
   const end = Math.ceil(slowest / 2) * 2;
   const median = data.median_seconds;
   const stacks = new Map<number, number>();
+  const counts = new Map<number, number>();
+  for (const seconds of all) {
+    const bin = Math.floor(seconds / BIN);
+    counts.set(bin, (counts.get(bin) ?? 0) + 1);
+  }
+  // Room for the highest stack, and above it for the label of the median.
+  const room = Math.max(...counts.values()) * 13 + 26;
   const ticks = Array.from({ length: end / 2 + 1 }, (_, i) => i * 2);
   return (
     <section>
@@ -307,7 +314,7 @@ function Times() {
           role="img"
           aria-label={`${QUESTIONS.length} jawaban, waktu tengah ${decimal(median)} detik`}
         >
-          <div className="dots">
+          <div className="dots" style={{ height: `${room}px` }}>
             {QUESTIONS.map(({ id, question, seconds }) => {
               const bin = Math.floor(seconds / BIN);
               const height = stacks.get(bin) ?? 0;
