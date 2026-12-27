@@ -1,8 +1,8 @@
 # Progress
 
 - Tahap sekarang: 8
-- Status: ujian akhir selesai, menunggu ACC Al
-- PR terakhir: rilis 0.8.0. Tahap 8 dikerjakan di `phase-8/final-evaluation`
+- Status: rilis 1.0.0 dan studi kasus menunggu ACC Al
+- PR terakhir: ujian akhir. Rilis 1.0.0 dikerjakan di `phase-8/version-1`
 - Keputusan Al:
   - 26 Desember 2026: rencana dan hasil Tahap 0 disetujui, Tahap 1 dimulai.
   - `PLAN.md` masuk repo tanpa email, dengan koreksi dari PDF resmi.
@@ -20,6 +20,7 @@
   - Kedua rancangan ditolak karena kurang menarik. Rancangan ketiga, "Stabilo", disetujui dan dibangun.
   - Halaman Tanya dan Bandingkan (7b) disetujui, 7c dimulai.
   - Halaman Evaluasi dan Tentang (7c) disetujui. Demo publik memakai GitHub Pages dengan jawaban tersimpan, tanpa pertanyaan bebas.
+  - Hasil ujian akhir disetujui. Rekaman demo, studi kasus, dan rilis 1.0.0 dimulai.
 - Masalah terbuka:
   - Sekitar 2% kutipan tidak bisa ditandai di gambar halaman karena teks pindaiannya rusak. Halamannya tetap tampil, tanpa stabilo.
   - PDF Perppu 2/2022 tidak ada di repo, jadi kutipannya tampil sebagai teks saja.
@@ -35,4 +36,4 @@
   - Putusan MK atas UU 13/2003 sebelum 2020 belum dimuat. Kunci `locked-043` sudah dicek terhadap putusan 19/PUU-IX/2011 dan tidak berubah.
   - Unduhan model lewat jalur `xet` diblokir jaringan sesi cloud. Pakai `HF_HUB_DISABLE_XET=1`.
   - Demo tidak punya jawaban untuk dua masa peralihan (2 November 2020 sampai 1 Februari 2021, dan 30 Desember 2022 sampai 30 Maret 2023). Halamannya mengatakan itu.
-- Langkah berikutnya: Al memeriksa contoh kutipan. Lalu rekaman demo, studi kasus portofolio, dan rilis 1.0.0.
+- Langkah berikutnya: setelah ACC, Al menerbitkan `v1.0.0`. Contoh 10 kutipan menunggu diperiksa Al.
