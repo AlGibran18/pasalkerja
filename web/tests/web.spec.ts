@@ -191,9 +191,9 @@ test("the text is shown when the page picture is missing", async ({ page }) => {
 
 test("the evaluation shows every question, and opens with the keyboard", async ({ page }) => {
   await page.goto("/evaluasi");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("22 dari 24 soal");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("50 dari 56 soal");
   await expect(page.locator("details")).toHaveCount(evaluation.questions.length);
-  await expect(page.locator(".failures > li")).toHaveCount(3);
+  await expect(page.locator(".failures > li")).toHaveCount(11);
   const [first] = evaluation.questions;
   await page.locator("summary").first().focus();
   await page.keyboard.press("Enter");

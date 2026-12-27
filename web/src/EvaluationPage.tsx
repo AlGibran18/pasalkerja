@@ -47,7 +47,7 @@ const decimal = (value: number) =>
 const count = ({ hits, total }: Rate) => `${hits} dari ${total}`;
 const best = data.search.reduce((a, b) => (b.rate.hits > a.rate.hits ? b : a));
 const measure = (name: string) => data.measures.find((entry) => entry.name === name)?.final;
-const failed = (entry: Entry) => Object.keys(entry.problems).length > 0;
+const failed = (entry: Entry) => Object.keys(entry.problems).length > 0 || entry.note !== "";
 
 /** A share as a point, its 95% interval as a line, and the target as a notch. */
 function Scale(props: { runs: Rate[]; target?: number; strong?: boolean }) {
@@ -92,9 +92,9 @@ export function EvaluationPage() {
           {count(recall)} soal mendapat semua pasal yang dibutuhkan. {count(traps)} jebakan ditolak.
         </h1>
         <p className="lead">
-          Ini {QUESTIONS.length} soal pengembangan, yaitu soal yang juga dipakai saat program
-          dibuat. Ujian akhir dengan {data.locked} soal lain belum dilakukan, jadi angkanya masih
-          bisa turun.
+          Ini ujian akhir dengan {QUESTIONS.length} soal yang tidak pernah dipakai saat program
+          dibuat. Aturannya ditetapkan lebih dulu, lalu ujiannya dijalankan satu kali. Soalnya
+          ditulis Claude, yang juga membangun programnya, jadi pertanyaan nyata bisa lebih sulit.
         </p>
       </div>
 
@@ -138,11 +138,10 @@ export function EvaluationPage() {
 
       <section>
         <div>
-          <h2>Semua target tercapai di soal ini, tapi belum terbukti.</h2>
+          <h2>Semua target tercapai, tapi belum terbukti.</h2>
           <p>
-            Setiap soal dijawab dua kali, karena model bahasa tidak selalu menulis hal yang sama.
-            Hampir semua rentangnya masih menyentuh sisi yang gagal dari target, jadi hasilnya bisa
-            saja kebetulan.
+            Setiap rentangnya masih menyentuh sisi yang gagal dari target. Keempat angkanya juga
+            lebih rendah mutunya daripada di soal pengembangan, yang dipakai saat program dibuat.
           </p>
         </div>
         <div>
@@ -162,20 +161,45 @@ export function EvaluationPage() {
           ))}
           <Axis />
           <p className="legend">
-            Baris atas ujian akhir, baris bawah {data.development} soal pengembangan. Garis tegak adalah
-            target.
+            Baris atas ujian akhir, baris bawah {data.development} soal pengembangan. Garis tegak
+            adalah target.
           </p>
         </div>
+      </section>
+
+      <section>
+        <div>
+          <h2>
+            {data.reading.right} dari {data.reading.valid} soal sah dijawab benar dan lengkap.
+          </h2>
+          <p>
+            Ini hasil membaca setiap jawaban di samping kuncinya, bukan hitungan otomatis. Yang
+            membaca Claude, belum ahli hukum.
+          </p>
+        </div>
+        <ul className="weak">
+          <li>
+            <b>{data.reading.incomplete} kurang lengkap.</b> Bagian yang disebut benar, tetapi ada
+            yang terlewat. Tiga di antaranya mengatakan sendiri apa yang tidak ditemukan.
+          </li>
+          <li>
+            <b>{data.reading.wrong} salah.</b> Kontrak November 2026 dijawab dengan PP 35/2021,
+            padahal UU 27/2026 sudah berlaku.
+          </li>
+          <li>
+            <b>{data.reading.refused} ditolak,</b> padahal seharusnya dijawab.
+          </li>
+        </ul>
       </section>
 
       <Times />
 
       <section>
         <div>
-          <h2>{failures.length} soal meleset di salah satu percobaan.</h2>
+          <h2>{failures.length} soal bermasalah, termasuk yang jawabannya hanya kurang lengkap.</h2>
           <p>
-            Dihitung otomatis dari pasalnya, bukan dari isi jawabannya. Jawaban bisa benar walau
-            pasalnya kurang, dan sebaliknya.
+            Yang ditandai kuning dihitung otomatis dari pasalnya. Catatan ditulis saat jawabannya
+            dibaca.
           </p>
         </div>
         <ul className="failures">
@@ -213,7 +237,7 @@ export function EvaluationPage() {
 }
 
 function outcome(entry: Entry): string {
-  if (failed(entry)) return "Meleset";
+  if (failed(entry)) return "Bermasalah";
   return entry.trap ? "Ditolak" : "Pasal lengkap";
 }
 
@@ -247,6 +271,7 @@ function Detail({ entry }: { entry: Entry }) {
           </p>
         ))}
         {entry.text}
+        {entry.note && <p>Catatan: {entry.note}</p>}
         <small>
           {entry.refused ? "Ditolak" : [...new Set(entry.cited.map(placeOf))].join(", ")}.{" "}
           {decimal(entry.seconds)} detik
@@ -270,9 +295,7 @@ function Times() {
   return (
     <section>
       <div>
-        <h2>
-          Separuh jawaban selesai dalam {decimal(median)} detik.
-        </h2>
+        <h2>Separuh jawaban selesai dalam {decimal(median)} detik.</h2>
         <p>
           Yang paling lama {decimal(slowest)} detik. Ini waktu model bahasanya saja, tanpa antre
           saat layanan Google sedang ramai.

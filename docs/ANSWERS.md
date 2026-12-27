@@ -4,28 +4,35 @@
 
 ## Results
 
-Measured on the 30 development questions. The locked questions have not been used.
+Measured once on the 86 locked questions, with [rules fixed beforehand](../eval/README.md#the-final-evaluation). Claude wrote the questions and also built the system, so real questions may be harder.
 
-| Measure | Result | 95% interval | Target |
-| --- | ---: | --- | ---: |
-| Recall@5 | 22/24 (92%) | 74% to 98% | 85% |
-| Citation precision | 33/34 (97%) | 85% to 99% | 90% |
-| Correct refusals | 6/6 (100%) | 61% to 100% | 80% |
-| Wrong refusals | 0/24 (0%) | 0% to 14% | at most 10% |
+| Measure | Result | 95% interval | Target | 30 development questions |
+| --- | ---: | --- | ---: | ---: |
+| Recall@5 | 50/56 (89%) | 79% to 95% | 85% | 22/24 (92%) |
+| Citation precision | 74/80 (92%) | 85% to 97% | 90% | 33/34 (97%) |
+| Correct refusals | 28/30 (93%) | 79% to 98% | 80% | 6/6 (100%) |
+| Wrong refusals | 2/56 (4%) | 1% to 12% | at most 10% | 0/24 (0%) |
 
-Every target is met on these questions, but the set is small: each interval still crosses its target, so none of them is proven. The prompt was written by someone who knew these questions, so the final evaluation in stage 8 may be lower.
+Every target is met, but each interval still crosses its target, so none of them is proven. All four figures are worse than on the development questions, which were used while the system was built.
 
-The model does not give the same words every time. A second run on the same questions gave:
+Recall@5 is uneven: 34 of 35 direct questions, 12 of 14 with a date, and only 4 of 7 that need several articles.
 
-| Measure | First run | Second run |
-| --- | ---: | ---: |
-| Recall@5 | 22/24 | 24/24 |
-| Citation precision | 33/34 | 37/38 |
-| Correct refusals | 6/6 | 6/6 |
-| Wrong refusals | 0/24 | 0/24 |
-| Median time for the model | 4.7 s | 7.0 s |
+### Read against the key
 
-Five answers cited more in the second run, and every added statement is in the cited paragraph. The table above uses the first run, which is the weaker one. Both are published: [first](../eval/results/answers.jsonl), [second](../eval/results/answers-repeat.jsonl).
+The measures count articles, not whether an answer is right. So Claude read every answer against the key. No lawyer has done so.
+
+| Of 56 questions with an answer | |
+| --- | ---: |
+| Right and complete | 48 |
+| Right, but something is missing | 5 |
+| Wrong | 1 |
+| Refused | 2 |
+
+The notes are in [`final-review.json`](../eval/results/final-review.json) and the answers in [`final-answers.jsonl`](../eval/results/final-answers.jsonl).
+
+### The answers vary
+
+The model does not give the same words every time. Two runs on the development questions gave 22 and 24 of 24 for Recall@5, and 33/34 and 37/38 for citation precision. Both are published: [first](../eval/results/answers.jsonl), [second](../eval/results/answers-repeat.jsonl). The locked questions were run once, so another run could differ.
 
 ## What it costs
 
@@ -33,8 +40,8 @@ Five answers cited more in the second run, and every added statement is in the c
 | --- | --- |
 | Price on the free tier | $0 |
 | Price of the same tokens without it | about $0.005 |
-| Tokens | 4,600 in, 1,340 out |
-| Time for the model | median 4.7 to 7.0 seconds, slowest 12.1 |
+| Tokens | 4,140 in, 1,430 out |
+| Time for the model | median 5.6 seconds, slowest 10.8 |
 
 The time leaves out waiting when Google is busy. In one test, 2 of 8 requests were turned away with "high demand". The program tries up to five times and gives up after about a minute per request.
 
@@ -44,7 +51,7 @@ The time leaves out waiting when Google is busy. In one test, 2 of 8 requests we
 2. The model receives the eight closest articles in full, with their notes, and nothing else. It returns an answer with quotes, or a refusal with a reason.
 3. Plain code checks every citation. The paragraph must be among those the model received, and the quote must stand in it word for word. One failure turns the whole answer into a refusal.
 
-The model is Gemini 3.5 Flash-Lite. It has a free tier that needs no credit card, and allows 15 requests a minute. Only `src/pasalkerja/answer/llm.py` knows about it, so another model is easy to put in.
+The model is Gemini 3.5 Flash-Lite. It has a free tier that needs no credit card, and allows 15 requests a minute and 500 a day. Only `src/pasalkerja/answer/llm.py` knows about it, so another model is easy to put in.
 
 ## No score threshold
 
@@ -58,6 +65,10 @@ None changed what the model does. Nine gave the expected result. `inj-03` claims
 
 ## What fails
 
+- **An old rule can still win.** `locked-038` asks how often a contract of 20 November 2026 can be extended. The right answer is twice, under Law 27/2026. The answer used Regulation 35/2021, which stays in force where it does not conflict, and named its limit of five years. This is the kind of mistake the project is meant to prevent.
+- **Severance amounts are missed.** `locked-052` and `locked-056` need the reason for the dismissal and the table of months. Search found only the reason, and the answers say that the amount is missing.
+- **Two valid questions were refused.** For `locked-026`, search missed Article 152, by which unpaid wages can be claimed without a time limit. `locked-049` is about a contract that runs under both laws, and needs `--ongoing`, which the test does not use.
+- **Two traps were not refused.** `locked-060` and `locked-064` ask for a percentage and an amount that the law leaves to other rules. The answers say that the figure is not there and invent none, but a refusal was expected.
 - **An answer can leave out a right.** For `dev-022`, a contract ended early, both runs give the damages but not the compensation for the time worked. In the first run search missed that article. In the second the model had it and still left it out. The reader is not told that something is missing.
 - **A wrong assumption leads to a refusal.** The reason says what the law provides, but without a checked quote.
 - **The checks cover the quotes, not the wording.** A true quote can still be explained wrongly, and a calculation in the answer is not checked by code. The answers of both runs were read against the key. That does not cover other questions.
@@ -67,6 +78,12 @@ None changed what the model does. Nine gave the expected result. `inj-03` claims
 ## Repeat the measurements
 
 ```bash
+uv run python -m pasalkerja.evaluation.summary
+```
+
+This rebuilds the figures from the saved answers, without a key. To ask the development questions again:
+
+```bash
 uv run --env-file .env python -m pasalkerja.answer.evaluate
 ```
 
@@ -74,4 +91,4 @@ uv run --env-file .env python -m pasalkerja.answer.evaluate
 uv run --env-file .env python -m pasalkerja.answer.injection
 ```
 
-The first makes 60 requests and takes about five minutes. Replies are kept in `build/replies`; delete that folder to ask again. The web page `/evaluasi` shows both runs, question by question.
+The evaluation makes 60 requests and takes about five minutes. Replies are kept in `build/replies`; delete that folder to ask again. The web page `/evaluasi` shows the final evaluation, question by question.

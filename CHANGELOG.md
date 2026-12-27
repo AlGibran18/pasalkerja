@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Run the final evaluation once on the 86 locked questions, and publish every answer.
+- Show the final evaluation on the web page, with a note for each answer that is wrong or incomplete.
+- Explain the results, the architecture, the decisions, and the weaknesses in the README.
+
 ## 0.8.0
 
 A web page and a public demo.

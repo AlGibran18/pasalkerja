@@ -6,7 +6,7 @@
 
 PasalKerja answers questions about Indonesian labor law. It finds the relevant articles, answers with citations to them, and refuses when the law it holds does not support an answer.
 
-> **Status: answers with citations work on a web page, through an API, and on the command line.** The repository holds six regulations, from Law 13/2003 to Law 27/2026, [checked against the official PDFs](docs/DATA_QUALITY.md). Answers use only the law in force on the date of the event, and code checks every quote. On 30 development questions, [33 of 34 citations were right, all 6 traps were refused, and no valid question was](docs/ANSWERS.md). The final test on 86 other questions is still to come.
+> **Status: answers with citations work on a web page, through an API, and on the command line.** The repository holds six regulations, from Law 13/2003 to Law 27/2026, [checked against the official PDFs](docs/DATA_QUALITY.md). Answers use only the law in force on the date of the event, and code checks every quote. In the final test, [48 of 56 answers were right and complete, and 28 of 30 traps were refused](#results).
 
 > **This is an information tool, not legal advice.** Check the official text or ask a professional before you act on it.
 
@@ -27,6 +27,35 @@ An answer that was right in September 2026 can therefore be wrong today, and old
 | **Aware of time** | The same question gets the rule that applied on the date of the event |
 | **Measured** | Keyword, semantic, and combined search are compared on the same questions, with their failures published |
 | **Willing to refuse** | Questions the law does not cover are part of the test, and the refusal rate is reported |
+
+## Results
+
+The final evaluation asked 86 questions once. They were locked before the search was built, and [its rules were fixed beforehand](eval/README.md#the-final-evaluation).
+
+| Measure | Result | 95% interval | Target |
+| --- | ---: | --- | ---: |
+| Every needed article is in the first five results | 50/56 (89%) | 79% to 95% | 85% |
+| Citations that are in the answer key | 74/80 (92%) | 85% to 97% | 90% |
+| Traps that were refused | 28/30 (93%) | 79% to 98% | 80% |
+| Valid questions that were refused | 2/56 (4%) | 1% to 12% | at most 10% |
+
+Every target is met, but none is proven, because each interval still crosses its target. Claude wrote the questions and also built the system, so real questions may be harder.
+
+Read against the key, 48 of 56 answers were right and complete, 5 left something out, 1 was wrong, and 2 were refusals. [The failures are described one by one](docs/ANSWERS.md#what-fails).
+
+The search alone, before the model rewords the question:
+
+| Method | Found |
+| --- | ---: |
+| Keywords (BM25) | 31/56 (55%) |
+| **Meaning (BGE-M3)** | **47/56 (84%)** |
+| Both together | 39/56 (70%) |
+
+One command rebuilds these figures from the saved answers, without a key:
+
+```bash
+uv run python -m pasalkerja.evaluation.summary
+```
 
 ## How it works
 
@@ -58,6 +87,8 @@ flowchart LR
 
 ## Weaknesses
 
+- An old rule can still win. In the final test, a contract of November 2026 was answered with Regulation 35/2021, although Law 27/2026 already applied.
+- Severance amounts are often missed, because they need two articles at once.
 - An answer can leave out a right, and the reader is not told.
 - The check covers the quote, not the explanation. A true quote can still be explained wrongly.
 - Ministerial and regional regulations are missing, and so are Constitutional Court rulings on Law 13/2003 from before 2020.

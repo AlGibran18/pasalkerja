@@ -6,7 +6,7 @@
 
 PasalKerja menjawab pertanyaan tentang hukum ketenagakerjaan Indonesia. Sistem mencari pasal yang relevan, menjawab dengan kutipan pasal itu, dan menolak bila peraturan yang dimilikinya tidak mendukung jawaban.
 
-> **Status: sudah bisa menjawab dengan kutipan lewat halaman web, API, dan baris perintah.** Repo ini berisi enam peraturan, dari UU 13/2003 sampai UU 27/2026, yang sudah [dicocokkan dengan PDF resmi](docs/DATA_QUALITY.md). Jawaban hanya memakai aturan yang berlaku pada tanggal kejadian, dan setiap kutipan diperiksa oleh kode. Pada 30 soal pengembangan, [33 dari 34 kutipan tepat, 6 jebakan ditolak semua, dan tidak ada soal sah yang ditolak](docs/ANSWERS.md). Ujian akhir dengan 86 soal lain belum dilakukan.
+> **Status: sudah bisa menjawab dengan kutipan lewat halaman web, API, dan baris perintah.** Repo ini berisi enam peraturan, dari UU 13/2003 sampai UU 27/2026, yang sudah [dicocokkan dengan PDF resmi](docs/DATA_QUALITY.md). Jawaban hanya memakai aturan yang berlaku pada tanggal kejadian, dan setiap kutipan diperiksa oleh kode. Di ujian akhir, [48 dari 56 jawaban benar dan lengkap, dan 28 dari 30 jebakan ditolak](#hasil).
 
 > **Ini alat informasi, bukan nasihat hukum.** Periksa naskah resmi atau tanyakan kepada ahlinya sebelum mengambil keputusan.
 
@@ -27,6 +27,35 @@ Jawaban yang benar pada September 2026 bisa keliru hari ini, sementara artikel l
 | **Sadar waktu** | Pertanyaan yang sama dijawab dengan aturan yang berlaku pada tanggal kejadian |
 | **Terukur** | Pencarian kata kunci, semantik, dan gabungan dibandingkan dengan soal yang sama, dan kegagalannya diterbitkan |
 | **Berani menolak** | Pertanyaan di luar cakupan peraturan ikut diuji, dan tingkat penolakannya dilaporkan |
+
+## Hasil
+
+Ujian akhir menanyakan 86 soal satu kali. Soalnya dikunci sebelum pencariannya dibuat, dan [aturannya ditetapkan lebih dulu](eval/README.md#the-final-evaluation).
+
+| Ukuran | Hasil | Rentang 95% | Target |
+| --- | ---: | --- | ---: |
+| Semua pasal yang dibutuhkan ada di lima hasil teratas | 50/56 (89%) | 79% sampai 95% | 85% |
+| Kutipan yang ada di kunci jawaban | 74/80 (92%) | 85% sampai 97% | 90% |
+| Jebakan yang ditolak | 28/30 (93%) | 79% sampai 98% | 80% |
+| Soal sah yang ikut ditolak | 2/56 (4%) | 1% sampai 12% | paling banyak 10% |
+
+Semua target tercapai, tetapi belum terbukti, karena setiap rentangnya masih melewati target. Soalnya ditulis Claude, yang juga membangun sistemnya, jadi pertanyaan nyata bisa lebih sulit.
+
+Setelah dibaca di samping kuncinya, 48 dari 56 jawaban benar dan lengkap, 5 kurang lengkap, 1 salah, dan 2 berupa penolakan. [Kegagalannya diuraikan satu per satu](docs/ANSWERS.md#what-fails) (bahasa Inggris).
+
+Pencariannya saja, sebelum pertanyaan ditulis ulang oleh model:
+
+| Cara | Ditemukan |
+| --- | ---: |
+| Kata kunci (BM25) | 31/56 (55%) |
+| **Makna (BGE-M3)** | **47/56 (84%)** |
+| Gabungan keduanya | 39/56 (70%) |
+
+Satu perintah menyusun ulang angka ini dari jawaban yang tersimpan, tanpa kunci API:
+
+```bash
+uv run python -m pasalkerja.evaluation.summary
+```
 
 ## Cara kerjanya
 
@@ -58,6 +87,8 @@ flowchart LR
 
 ## Kelemahan
 
+- Aturan lama kadang masih terpilih. Di ujian akhir, kontrak November 2026 dijawab dengan PP 35/2021, padahal UU 27/2026 sudah berlaku.
+- Jumlah pesangon sering tidak ditemukan, karena perlu dua pasal sekaligus.
 - Jawaban bisa melewatkan suatu hak, dan pembaca tidak diberi tahu.
 - Yang diperiksa kutipannya, bukan penjelasannya. Kutipan yang benar masih bisa dijelaskan dengan keliru.
 - Peraturan menteri dan peraturan daerah belum ada, begitu juga putusan MK atas UU 13/2003 dari sebelum 2020.

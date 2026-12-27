@@ -2,6 +2,20 @@
 
 Search takes a question and the date of the event, and looks only at the law in force on that date. Without a date it uses today and says so.
 
+## Final result
+
+Measured once on the 56 locked questions that have an answer, without help from the language model.
+
+| Method | Recall@5 | 95% interval | Direct | Time-aware | Several articles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Keyword (BM25) | 55% (31/56) | 42% to 68% | 23/35 | 8/14 | 0/7 |
+| **Semantic (BGE-M3)** | **84% (47/56)** | 72% to 91% | 32/35 | 11/14 | 4/7 |
+| Keyword and semantic, fused | 70% (39/56) | 57% to 80% | 28/35 | 10/14 | 1/7 |
+
+The order is the same as on the development questions, so the choice of semantic search holds. Its 84% is just below the target of 85%. With the model's rewording of the question, as in the real system, [it reaches 89%](ANSWERS.md). Without the date, the first result was not in force for 21 of 56 questions.
+
+## How the method was chosen
+
 Three methods were compared on the 24 development questions that have an answer. A question counts as found when every article its answer needs is in the first five results.
 
 | Method | Recall@5 | 95% interval | Direct | Time-aware | Several articles |
@@ -12,7 +26,7 @@ Three methods were compared on the 24 development questions that have an answer.
 
 Semantic search is the default: it finds the most, and it is simpler than the fused method. The gap to the fused method is one question, which proves little.
 
-The rise from 83% in version 0.4.0 comes from adding the six time-aware questions. On the 18 older questions the result is still 15. The target is 85%, and the interval is too wide to say that it is met. These questions were also used to choose the model, so the final figure on the locked questions may be lower.
+The rise from 83% in version 0.4.0 comes from adding the six time-aware questions. On the 18 older questions the result is still 15. The target is 85%, and the interval is too wide to say that it is met. These questions were also used to choose the model.
 
 ## One question, two dates
 

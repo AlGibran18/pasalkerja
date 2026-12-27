@@ -67,9 +67,10 @@ Fixed before the locked questions were used:
 
 - The system is the one released as 0.8.0. The commit that adds these rules changes only the commands that run the evaluation.
 - One run. If the connection fails, the run continues with the replies it already has. No question is asked twice for a better answer.
-- The run stopped at question 33 of 86 on 26 December 2026, when the free tier reached its 500 requests for the day. It continues when the quota resets. The replies so far are in `results/final-replies`, and the system stays the same.
+- The run stopped at question 33 of 86 on 26 December 2026, when the free tier reached its 500 requests for the day. It continued the next day, after the quota was reset, with the same system. All replies are in `results/final-replies`.
 - The targets are those in the [plan](../docs/PLAN.md): Recall@5 at least 85%, citation precision at least 90%, correct refusals at least 80%, wrong refusals at most 10%.
 - The four measures are scored as above, by code. The answers are then read against the key, and that count is reported apart from them.
+- The run was finished on 27 December 2026. [Results](../docs/ANSWERS.md).
 - `locked-043` rests on Article 164(3) of Law 13/2003. [Constitutional Court ruling 19/PUU-IX/2011](https://jdih.kemnaker.go.id/putusan/detail/3) limits "the company closes" to a permanent closure. The question is about a factory that closed, so its key did not change.
 
 ```bash
