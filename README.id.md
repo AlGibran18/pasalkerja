@@ -10,7 +10,7 @@ PasalKerja menjawab pertanyaan tentang hukum ketenagakerjaan Indonesia. Sistem m
 
 > **Ini alat informasi, bukan nasihat hukum.** Periksa naskah resmi atau tanyakan kepada ahlinya sebelum mengambil keputusan.
 
-**[Buka demonya](https://algibran18.github.io/pasalkerja/)**: 19 pertanyaan dengan jawaban tersimpan untuk lima masa berlaku undang-undang, tanpa akun. [Tonton rekamannya, 46 detik](docs/demo.mp4). Untuk bertanya bebas, [jalankan sendiri](#mencoba-sendiri).
+**[Buka demonya](https://algibran18.github.io/pasalkerja/)**: 19 pertanyaan dengan jawaban tersimpan untuk lima masa berlaku undang-undang, tanpa akun. [Tonton rekamannya, 53 detik, dengan keterangan](docs/demo.id.mp4). Untuk bertanya bebas, [jalankan sendiri](#mencoba-sendiri).
 
 ![Halaman dengan pertanyaan, garis waktu undang-undang, jawaban, dan baris yang distabilo di PDF resmi](docs/images/ask.png)
 

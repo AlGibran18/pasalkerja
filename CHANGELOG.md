@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add captions to the recording of the demo, in English and Indonesian.
+
 ## 1.0.0
 
 The final evaluation. All four targets are met on 86 locked questions, but the ranges are wide and still cross them.
