@@ -88,7 +88,7 @@ flowchart LR
 ## Weaknesses
 
 - An old rule can still win. In the final test, a contract of November 2026 was answered with Regulation 35/2021, although Law 27/2026 already applied.
-- Severance amounts are often missed, because they need two articles at once.
+- Severance amounts can be missed, because they need two articles at once. It happened twice in the final test.
 - An answer can leave out a right, and the reader is not told.
 - The check covers the quote, not the explanation. A true quote can still be explained wrongly.
 - Ministerial and regional regulations are missing, and so are Constitutional Court rulings on Law 13/2003 from before 2020.

@@ -88,7 +88,7 @@ flowchart LR
 ## Kelemahan
 
 - Aturan lama kadang masih terpilih. Di ujian akhir, kontrak November 2026 dijawab dengan PP 35/2021, padahal UU 27/2026 sudah berlaku.
-- Jumlah pesangon sering tidak ditemukan, karena perlu dua pasal sekaligus.
+- Jumlah pesangon bisa tidak ditemukan, karena perlu dua pasal sekaligus. Itu terjadi dua kali di ujian akhir.
 - Jawaban bisa melewatkan suatu hak, dan pembaca tidak diberi tahu.
 - Yang diperiksa kutipannya, bukan penjelasannya. Kutipan yang benar masih bisa dijelaskan dengan keliru.
 - Peraturan menteri dan peraturan daerah belum ada, begitu juga putusan MK atas UU 13/2003 dari sebelum 2020.
